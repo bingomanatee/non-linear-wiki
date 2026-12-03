@@ -1,10 +1,11 @@
-# Proposed authoring MCP
+# Authoring MCP
 
-**Status: specification draft, not an implemented service.** This is the
-proposed external editing contract, not a list of endpoints currently running
-on Non Linear. [Download all tool input and output JSON
-Schemas](/specifications/mcp-tools.json). The eight requested tools are the
-core proposal; creation and movement are separately identified extensions.
+**Status: eight core tools implemented for universal containment v3;
+production deployment pending.** This page specifies the external editing
+contract. The implementation includes story-scoped author tokens and a ChatGPT
+OAuth connection flow. Do not assume a public MCP URL is running yet.
+[Download all tool input and output JSON Schemas](/specifications/mcp-tools.json).
+Creation and movement remain separately identified optional extensions.
 
 The server exposes a small tool interface over authenticated HTTPS using the
 standard MCP SDK. Application Socket.IO connections are not required. ChatGPT,
@@ -12,9 +13,18 @@ Codex, or another compatible client can use the same service. A tool must use
 supported application services; it receives no database, schema, shell, or
 administration capability.
 
+OAuth uses public dynamic client registration and authorization-code flow with
+S256 PKCE. Access is bound to this MCP resource and the source story token.
+Scopes are `story:read`, `story:edit`, and `edition:capture`. Expiry or revocation
+of the source token disconnects derived OAuth access. Refresh tokens are not
+issued; reconnect after expiry. Named unpublished snapshots are permitted;
+publication and numbered HTTP edition capture remain forbidden to bearer users.
+
 ## Author workflow
 
-1. Connect the author account through the client's authentication system.
+1. Create an author token in the story's Access tab. Configure it in an
+   editor's HTTP authentication settings, or enter it on the Non Linear OAuth
+   consent page when connecting ChatGPT. Never paste it into tool arguments.
 2. Supply a story ID and inspect its structural map, defaulting to live.
 3. Explicitly read `editing` before modifying the working draft.
 4. Fetch selected block contents and, only when needed, selected images.
@@ -27,7 +37,7 @@ for reads never grants permission to change that edition.
 
 ## Wire protocol
 
-The implementation should use the standard MCP SDK with Streamable HTTP, not
+The implementation uses the standard MCP SDK with Streamable HTTP, not
 application Socket.IO. Initialization negotiates the protocol; clients discover
 tools through `tools/list` and invoke them through `tools/call`. Credentials
 stay in HTTP authentication headers. The SDK handles session/protocol headers
@@ -194,6 +204,7 @@ export interface GetStoryStructureOutput {
       "name": "main",
       "title": "Main",
       "parent_id": null,
+      "placement_id": null,
       "position": 0,
       "content_id": null,
       "jumps": [],
@@ -204,6 +215,7 @@ export interface GetStoryStructureOutput {
           "name": "arrival",
           "title": "Arrival",
           "parent_id": "00000000-0000-4000-8000-000000000002",
+          "placement_id": "00000000-0000-4000-8000-000000000020",
           "position": 0,
           "content_id": null,
           "jumps": [],
@@ -261,7 +273,23 @@ Full [input types](/specifications/mcp-get_story_structure-input.d.ts) · [outpu
 
 
 
+
+
+
+
+
+
+
+
+
 **Input:** `story_id`; optional `version`.
+
+Flow item `id` identifies its native node for `preview_flow`.
+`placement_id` identifies the containment occurrence for `get_blocks`, updates,
+and record-target jump resolution. The root has `placement_id: null`. Content
+item IDs already identify their placement. Names are labels; IDs identify
+content. Capture accepts a unique name without reserving “Edition N.” Renaming
+an existing immutable snapshot is outside the eight-tool contract.
 
 **Output:** the root tree; `node_count`; the current `editing_revision`; and the
 shared version fields. Each tree item has `id`, `kind`, `name`, `title`,
@@ -346,6 +374,15 @@ export interface GetImagesOutput {
 
 Full [input types](/specifications/mcp-get_images-input.d.ts) · [output types](/specifications/mcp-get_images-output.d.ts).
 <!-- /generated-mcp:get_images -->
+
+
+
+
+
+
+
+
+
 
 
 
@@ -532,6 +569,15 @@ Full [input types](/specifications/mcp-get_blocks-input.d.ts) · [output types](
 
 
 
+
+
+
+
+
+
+
+
+
 **Input:** `story_id`, `ids`; optional `version` and `cursor`.
 
 **Output:** a `blocks` array in requested order and shared version fields.
@@ -626,6 +672,15 @@ export interface UpdateBlocksOutput {
 
 Full [input types](/specifications/mcp-update_blocks-input.d.ts) · [output types](/specifications/mcp-update_blocks-output.d.ts).
 <!-- /generated-mcp:update_blocks -->
+
+
+
+
+
+
+
+
+
 
 
 
@@ -806,6 +861,15 @@ Full [input types](/specifications/mcp-delete_blocks-input.d.ts) · [output type
 
 
 
+
+
+
+
+
+
+
+
+
 **Input:** `story_id`, `base_revision`, `request_id`, and `blocks` (1–50), each
 with `id` and `expected_revision`.
 
@@ -867,6 +931,15 @@ export interface CreateBranchEditionOutput {
 
 Full [input types](/specifications/mcp-create_branch_edition-input.d.ts) · [output types](/specifications/mcp-create_branch_edition-output.d.ts).
 <!-- /generated-mcp:create_branch_edition -->
+
+
+
+
+
+
+
+
+
 
 
 
@@ -991,6 +1064,15 @@ export interface ListEditionsOutput {
 
 Full [input types](/specifications/mcp-list_editions-input.d.ts) · [output types](/specifications/mcp-list_editions-output.d.ts).
 <!-- /generated-mcp:list_editions -->
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1168,6 +1250,15 @@ Full [input types](/specifications/mcp-preview_flow-input.d.ts) · [output types
 
 
 
+
+
+
+
+
+
+
+
+
 **Input:** `story_id`, `flow_id`; optional `version`, `format` (`markdown` or
 `html`, default `markdown`), `include_ids` (default false), `cursor`, and
 `max_characters` (1,000–20,000, default 10,000).
@@ -1222,7 +1313,8 @@ resource IDs/versions, without dumping the whole story. Re-read the affected
 records, reconcile the author's intent, and submit a new deliberate change.
 Never replace an expected revision merely to force an old edit through.
 
-MCP protocol/schema errors use standard JSON-RPC errors. Application failures
+Malformed MCP envelopes use standard JSON-RPC errors. Tool argument and
+native content validation failures use the application error codes below. Application failures
 return a tool result with `isError: true` and structured error content:
 
 ```json
@@ -1442,6 +1534,15 @@ Full [input types](/specifications/mcp-create_blocks-input.d.ts) · [output type
 
 
 
+
+
+
+
+
+
+
+
+
 ## Optional extension: `move_blocks`
 
 <!-- generated-mcp:move_blocks -->
@@ -1513,46 +1614,3 @@ export interface MoveBlocksOutput {
 
 Full [input types](/specifications/mcp-move_blocks-input.d.ts) · [output types](/specifications/mcp-move_blocks-output.d.ts).
 <!-- /generated-mcp:move_blocks -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

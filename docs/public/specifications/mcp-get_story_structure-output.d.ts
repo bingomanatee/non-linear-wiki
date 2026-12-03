@@ -17,6 +17,7 @@ export interface StoryStructureItem {
   name: string;
   title: string;
   parent_id: string | null;
+  placement_id: string | null;
   position: number;
   content_id: string | null;
   jumps: {
@@ -33,6 +34,7 @@ export interface StoryStructureItem1 {
   name: string;
   title: string;
   parent_id: string | null;
+  placement_id: string | null;
   position: number;
   content_id: string | null;
   jumps: {

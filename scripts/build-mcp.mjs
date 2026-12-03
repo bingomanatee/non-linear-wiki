@@ -94,7 +94,7 @@ function add(
     inputSchema,
     outputSchema,
     annotations: annotation(readOnly),
-    'x-status': extension ? 'proposed-optional-extension' : 'proposed-core',
+    'x-status': extension ? 'proposed-optional-extension' : 'implemented-core',
   });
 }
 const treeItem = {
@@ -106,6 +106,7 @@ const treeItem = {
     name: string(),
     title: string(),
     parent_id: nullable(uuid),
+    placement_id: nullable(uuid),
     position: integer(0),
     content_id: nullable(uuid),
     jumps: array(
@@ -447,11 +448,11 @@ for (const tool of tools) {
   }
 }
 const resultObject = {
-  contract_version: '0.1.0-draft',
-  status: 'proposal-not-implemented',
+  contract_version: '0.1.0',
+  status: 'implemented-v3-not-deployed',
   description:
-    'External authoring MCP proposal. No Socket.IO dependency. ' +
-    'Native JSON mutations only. Proposed limits require implementation tests.',
+    'Eight core authoring tools implemented for universal containment v3. ' +
+    'Native JSON mutations only; production deployment pending.',
   tools,
   components: { schemas: used },
   errors: [
@@ -480,5 +481,5 @@ writeFileSync(
   JSON.stringify(resultObject, null, 2) + '\n',
 );
 console.log(
-  'Built ' + tools.length + ' proposed tools; eight core, two optional',
+  'Built eight implemented core tools and two optional proposals',
 );

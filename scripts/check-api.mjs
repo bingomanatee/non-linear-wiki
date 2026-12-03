@@ -92,9 +92,9 @@ for (const profile of ['main', 'compatible']) {
 }
 const mcp = read('docs/public/specifications/mcp-tools.json');
 const cases = read('docs/public/specifications/mcp.examples.json');
-assert.equal(mcp.status, 'proposal-not-implemented');
+assert.equal(mcp.status, 'implemented-v3-not-deployed');
 assert.equal(
-  mcp.tools.filter((t) => t['x-status'] === 'proposed-core').length,
+  mcp.tools.filter((t) => t['x-status'] === 'implemented-core').length,
   8,
 );
 const ajv = new Ajv({ strict: false, allErrors: true });

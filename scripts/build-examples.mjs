@@ -387,7 +387,7 @@ for (const tool of mcp.tools) {
   if (core.test(guide)) guide = guide.replace(core, '$1' + block + '$2');
   else guide += '\n## Optional extension: `' + tool.name + '`\n' + block;
 }
-write('docs/api/mcp.md', guide);
+write('docs/api/mcp.md', guide.trimEnd() + '\n');
 write('docs/public/specifications/mcp.examples.json', cases);
 write('verification/api-example-checks.json', {
   http: results,

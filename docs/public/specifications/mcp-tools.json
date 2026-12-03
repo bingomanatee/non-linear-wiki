@@ -1,7 +1,7 @@
 {
-  "contract_version": "0.1.0-draft",
-  "status": "proposal-not-implemented",
-  "description": "External authoring MCP proposal. No Socket.IO dependency. Native JSON mutations only. Proposed limits require implementation tests.",
+  "contract_version": "0.1.0",
+  "status": "implemented-v3-not-deployed",
+  "description": "Eight core authoring tools implemented for universal containment v3. Native JSON mutations only; production deployment pending.",
   "tools": [
     {
       "name": "get_story_structure",
@@ -130,6 +130,17 @@
                   }
                 ]
               },
+              "placement_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "position": {
                 "type": "integer",
                 "minimum": 0
@@ -186,6 +197,7 @@
               "name",
               "title",
               "parent_id",
+              "placement_id",
               "position",
               "content_id",
               "jumps"
@@ -245,6 +257,17 @@
                   }
                 ]
               },
+              "placement_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "position": {
                 "type": "integer",
                 "minimum": 0
@@ -301,6 +324,7 @@
               "name",
               "title",
               "parent_id",
+              "placement_id",
               "position",
               "content_id",
               "jumps"
@@ -315,7 +339,7 @@
         "idempotentHint": true,
         "openWorldHint": false
       },
-      "x-status": "proposed-core"
+      "x-status": "implemented-core"
     },
     {
       "name": "get_images",
@@ -514,7 +538,7 @@
         "idempotentHint": true,
         "openWorldHint": false
       },
-      "x-status": "proposed-core"
+      "x-status": "implemented-core"
     },
     {
       "name": "get_blocks",
@@ -2089,7 +2113,7 @@
         "idempotentHint": true,
         "openWorldHint": false
       },
-      "x-status": "proposed-core"
+      "x-status": "implemented-core"
     },
     {
       "name": "update_blocks",
@@ -3661,7 +3685,7 @@
         "idempotentHint": false,
         "openWorldHint": false
       },
-      "x-status": "proposed-core"
+      "x-status": "implemented-core"
     },
     {
       "name": "delete_blocks",
@@ -3796,7 +3820,7 @@
         "idempotentHint": false,
         "openWorldHint": false
       },
-      "x-status": "proposed-core"
+      "x-status": "implemented-core"
     },
     {
       "name": "create_branch_edition",
@@ -3911,7 +3935,7 @@
         "idempotentHint": false,
         "openWorldHint": false
       },
-      "x-status": "proposed-core"
+      "x-status": "implemented-core"
     },
     {
       "name": "list_editions",
@@ -4048,7 +4072,7 @@
         "idempotentHint": true,
         "openWorldHint": false
       },
-      "x-status": "proposed-core"
+      "x-status": "implemented-core"
     },
     {
       "name": "preview_flow",
@@ -4245,7 +4269,7 @@
         "idempotentHint": true,
         "openWorldHint": false
       },
-      "x-status": "proposed-core"
+      "x-status": "implemented-core"
     },
     {
       "name": "create_blocks",
@@ -5511,6 +5535,17 @@
               }
             ]
           },
+          "placement_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "position": {
             "type": "integer",
             "minimum": 0
@@ -5567,6 +5602,7 @@
           "name",
           "title",
           "parent_id",
+          "placement_id",
           "position",
           "content_id",
           "jumps"
