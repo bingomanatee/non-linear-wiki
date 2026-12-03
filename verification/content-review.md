@@ -19,7 +19,9 @@ No story records, schemas, application code, or editions were changed.
   StoryAuth and the shared auth/session implementation in the compatible
   story-server source. Preview routes were reviewed against PlayerController
   and ReaderController. New development-only resource APIs were not advertised.
-- Author access tokens and the dedicated API-only authoring agent are planned.
+- Author-token source is implemented on its separate feature branch; the wiki
+  distinguishes that contract from unverified production rollout. OAuth/MCP
+  integration is separately proposed.
   The docs do not invent token endpoints or instruct authors to use database
   writers, administrator cookies, or server signing secrets.
 - Principles articles are newly written practical advice. External references
@@ -49,3 +51,11 @@ Verified HTTPS GET `/studio-api/session` on both `api.nonlinearstory.com`
 and `nonlinearstory.com`: both reject unauthenticated requests with HTTP 401.
 The API overview now distinguishes the direct host from Studio's same-origin
 proxy and relative browser examples. No credentials were used for this check.
+
+## Expanded external API pass
+
+External-only HTTP source inventory is now covered by OpenAPI, TypeScript,
+and JSON examples. Current source and compatible source remain separate.
+The eight-tool MCP draft includes native-only writes and read-only previews;
+creation and movement remain separately marked recommendations. Internal
+system and Socket.IO APIs are excluded. See `api-contract-review.md`.

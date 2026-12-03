@@ -1,0 +1,908 @@
+{
+  "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+  "operations": [
+    {
+      "id": "server_SessionController_command",
+      "method": "POST",
+      "path": "/stories/{story_id}/playthroughs/{id}/context",
+      "source": "apps/server/src/stories/playthrough/execution/SessionController.ts",
+      "line": 12
+    },
+    {
+      "id": "server_SessionController_history",
+      "method": "GET",
+      "path": "/stories/{story_id}/playthroughs/{id}/context/history/{entry_index}",
+      "source": "apps/server/src/stories/playthrough/execution/SessionController.ts",
+      "line": 18
+    },
+    {
+      "id": "server_StateTypesController_list",
+      "method": "GET",
+      "path": "/state-types",
+      "source": "apps/server/src/stories/state/StateTypesController.ts",
+      "line": 28
+    },
+    {
+      "id": "server_StateTypesController_save",
+      "method": "POST",
+      "path": "/state-types",
+      "source": "apps/server/src/stories/state/StateTypesController.ts",
+      "line": 37
+    },
+    {
+      "id": "server_ContentIndexController_read",
+      "method": "GET",
+      "path": "/stories/{story_id}/content-index",
+      "source": "apps/server/src/stories/content-search/ContentIndexController.ts",
+      "line": 30
+    },
+    {
+      "id": "server_ContentIndexController_pages",
+      "method": "GET",
+      "path": "/stories/{story_id}/content-index/pages",
+      "source": "apps/server/src/stories/content-search/ContentIndexController.ts",
+      "line": 40
+    },
+    {
+      "id": "server_ContentIndexController_appearances",
+      "method": "GET",
+      "path": "/stories/{story_id}/content-index/chapters/{chapter_id}/appearances",
+      "source": "apps/server/src/stories/content-search/ContentIndexController.ts",
+      "line": 50
+    },
+    {
+      "id": "server_ContentIndexController_info",
+      "method": "GET",
+      "path": "/stories/{story_id}/content-index/info/{category}/{id}",
+      "source": "apps/server/src/stories/content-search/ContentIndexController.ts",
+      "line": 61
+    },
+    {
+      "id": "server_ContentIndexController_match",
+      "method": "POST",
+      "path": "/stories/{story_id}/content-index/match",
+      "source": "apps/server/src/stories/content-search/ContentIndexController.ts",
+      "line": 73
+    },
+    {
+      "id": "server_ContentIndexController_search",
+      "method": "GET",
+      "path": "/stories/{story_id}/content-index/search",
+      "source": "apps/server/src/stories/content-search/ContentIndexController.ts",
+      "line": 85
+    },
+    {
+      "id": "server_ConversationAiController_generate",
+      "method": "POST",
+      "path": "/stories/{story_id}/conversations/assist/generate",
+      "source": "apps/server/src/stories/conversation/ai/ConversationAiController.ts",
+      "line": 16
+    },
+    {
+      "id": "server_CharacterAiController_generate",
+      "method": "POST",
+      "path": "/stories/{story_id}/characters/generate",
+      "source": "apps/server/src/stories/character/ai/CharacterAiController.ts",
+      "line": 16
+    },
+    {
+      "id": "server_StagingAssistController_generate",
+      "method": "POST",
+      "path": "/stories/{story_id}/assist/staging",
+      "source": "apps/server/src/stories/staging-assist/StagingAssistController.ts",
+      "line": 16
+    },
+    {
+      "id": "server_AssistController_generate",
+      "method": "POST",
+      "path": "/stories/{story_id}/assist/generate",
+      "source": "apps/server/src/stories/assist/AssistController.ts",
+      "line": 16
+    },
+    {
+      "id": "server_AssistController_apply",
+      "method": "POST",
+      "path": "/stories/{story_id}/assist/apply",
+      "source": "apps/server/src/stories/assist/AssistController.ts",
+      "line": 25
+    },
+    {
+      "id": "server_ConditionsController_read",
+      "method": "GET",
+      "path": "/stories/{story_id}/conditions/{section_id}",
+      "source": "apps/server/src/stories/condition/ConditionsController.ts",
+      "line": 23
+    },
+    {
+      "id": "server_ConditionsController_usages",
+      "method": "GET",
+      "path": "/stories/{story_id}/conditions/{section_id}/usages",
+      "source": "apps/server/src/stories/condition/ConditionsController.ts",
+      "line": 32
+    },
+    {
+      "id": "server_ConditionsController_remove",
+      "method": "DELETE",
+      "path": "/stories/{story_id}/conditions/{section_id}",
+      "source": "apps/server/src/stories/condition/ConditionsController.ts",
+      "line": 41
+    },
+    {
+      "id": "server_ConditionsController_save",
+      "method": "PUT",
+      "path": "/stories/{story_id}/conditions/{section_id}",
+      "source": "apps/server/src/stories/condition/ConditionsController.ts",
+      "line": 50
+    },
+    {
+      "id": "server_RelationshipsController_read",
+      "method": "GET",
+      "path": "/stories/{story_id}/relationships",
+      "source": "apps/server/src/stories/relationship/RelationshipsController.ts",
+      "line": 20
+    },
+    {
+      "id": "server_RelationshipsController_configuration",
+      "method": "GET",
+      "path": "/stories/{story_id}/relationships/configuration",
+      "source": "apps/server/src/stories/relationship/RelationshipsController.ts",
+      "line": 25
+    },
+    {
+      "id": "server_RelationshipsController_save_configuration",
+      "method": "PUT",
+      "path": "/stories/{story_id}/relationships/configuration",
+      "source": "apps/server/src/stories/relationship/RelationshipsController.ts",
+      "line": 30
+    },
+    {
+      "id": "server_RelationshipsController_reputation",
+      "method": "PUT",
+      "path": "/stories/{story_id}/relationships/reputation/{subject_id}",
+      "source": "apps/server/src/stories/relationship/RelationshipsController.ts",
+      "line": 37
+    },
+    {
+      "id": "server_RelationshipsController_behavior",
+      "method": "PUT",
+      "path": "/stories/{story_id}/relationships/{observer_id}/{subject_id}/behavior",
+      "source": "apps/server/src/stories/relationship/RelationshipsController.ts",
+      "line": 47
+    },
+    {
+      "id": "server_RelationshipsController_notes",
+      "method": "PUT",
+      "path": "/stories/{story_id}/relationships/{observer_id}/{subject_id}/notes",
+      "source": "apps/server/src/stories/relationship/RelationshipsController.ts",
+      "line": 59
+    },
+    {
+      "id": "server_RelationshipsController_save",
+      "method": "PUT",
+      "path": "/stories/{story_id}/relationships/{observer_id}/{subject_id}",
+      "source": "apps/server/src/stories/relationship/RelationshipsController.ts",
+      "line": 70
+    },
+    {
+      "id": "server_CharactersController_list",
+      "method": "GET",
+      "path": "/stories/{story_id}/characters",
+      "source": "apps/server/src/stories/character/CharactersController.ts",
+      "line": 25
+    },
+    {
+      "id": "server_CharactersController_read",
+      "method": "GET",
+      "path": "/stories/{story_id}/characters/{character_id}",
+      "source": "apps/server/src/stories/character/CharactersController.ts",
+      "line": 36
+    },
+    {
+      "id": "server_CharactersController_create",
+      "method": "POST",
+      "path": "/stories/{story_id}/characters",
+      "source": "apps/server/src/stories/character/CharactersController.ts",
+      "line": 45
+    },
+    {
+      "id": "server_CharactersController_save",
+      "method": "PUT",
+      "path": "/stories/{story_id}/characters/{character_id}",
+      "source": "apps/server/src/stories/character/CharactersController.ts",
+      "line": 54
+    },
+    {
+      "id": "server_CharactersController_convert",
+      "method": "PUT",
+      "path": "/stories/{story_id}/characters/{character_id}/playability",
+      "source": "apps/server/src/stories/character/CharactersController.ts",
+      "line": 66
+    },
+    {
+      "id": "server_CharactersController_remove",
+      "method": "DELETE",
+      "path": "/stories/{story_id}/characters/{character_id}",
+      "source": "apps/server/src/stories/character/CharactersController.ts",
+      "line": 78
+    },
+    {
+      "id": "server_ConversationsController_list",
+      "method": "GET",
+      "path": "/stories/{story_id}/conversations",
+      "source": "apps/server/src/stories/conversation/ConversationsController.ts",
+      "line": 29
+    },
+    {
+      "id": "server_ConversationsController_play",
+      "method": "GET",
+      "path": "/stories/{story_id}/conversations/play",
+      "source": "apps/server/src/stories/conversation/ConversationsController.ts",
+      "line": 37
+    },
+    {
+      "id": "server_ConversationsController_read",
+      "method": "GET",
+      "path": "/stories/{story_id}/conversations/{conversation_id}",
+      "source": "apps/server/src/stories/conversation/ConversationsController.ts",
+      "line": 51
+    },
+    {
+      "id": "server_ConversationsController_layout",
+      "method": "GET",
+      "path": "/stories/{story_id}/conversations/{conversation_id}/layout",
+      "source": "apps/server/src/stories/conversation/ConversationsController.ts",
+      "line": 62
+    },
+    {
+      "id": "server_ConversationsController_restore",
+      "method": "POST",
+      "path": "/stories/{story_id}/conversations/{conversation_id}/layout/{direction}",
+      "source": "apps/server/src/stories/conversation/ConversationsController.ts",
+      "line": 73
+    },
+    {
+      "id": "server_ConversationsController_duplicate",
+      "method": "POST",
+      "path": "/stories/{story_id}/conversations/{conversation_id}/duplicate",
+      "source": "apps/server/src/stories/conversation/ConversationsController.ts",
+      "line": 85
+    },
+    {
+      "id": "server_ConversationsController_create",
+      "method": "POST",
+      "path": "/stories/{story_id}/conversations",
+      "source": "apps/server/src/stories/conversation/ConversationsController.ts",
+      "line": 96
+    },
+    {
+      "id": "server_ConversationsController_save",
+      "method": "PUT",
+      "path": "/stories/{story_id}/conversations/{conversation_id}",
+      "source": "apps/server/src/stories/conversation/ConversationsController.ts",
+      "line": 107
+    },
+    {
+      "id": "server_ConversationsController_read_statement",
+      "method": "GET",
+      "path": "/stories/{story_id}/conversations/{conversation_id}/nodes/{node_id}/text",
+      "source": "apps/server/src/stories/conversation/ConversationsController.ts",
+      "line": 119
+    },
+    {
+      "id": "server_ConversationsController_save_statement",
+      "method": "PUT",
+      "path": "/stories/{story_id}/conversations/{conversation_id}/nodes/{node_id}/text",
+      "source": "apps/server/src/stories/conversation/ConversationsController.ts",
+      "line": 131
+    },
+    {
+      "id": "server_ConversationsController_remove",
+      "method": "DELETE",
+      "path": "/stories/{story_id}/conversations/{conversation_id}",
+      "source": "apps/server/src/stories/conversation/ConversationsController.ts",
+      "line": 144
+    },
+    {
+      "id": "server_ReviewMessagesController_list",
+      "method": "GET",
+      "path": "/stories/{story_id}/review-messages",
+      "source": "apps/server/src/stories/edition/ReviewMessagesController.ts",
+      "line": 16
+    },
+    {
+      "id": "server_ReviewMessagesController_send",
+      "method": "POST",
+      "path": "/stories/{story_id}/editions/{edition_id}/review-messages",
+      "source": "apps/server/src/stories/edition/ReviewMessagesController.ts",
+      "line": 24
+    },
+    {
+      "id": "server_ReviewMessagesController_block",
+      "method": "POST",
+      "path": "/stories/{story_id}/editions/{edition_id}/block",
+      "source": "apps/server/src/stories/edition/ReviewMessagesController.ts",
+      "line": 36
+    },
+    {
+      "id": "server_ReviewMessagesController_remove_action",
+      "method": "POST",
+      "path": "/stories/{story_id}/editions/{edition_id}/review-messages/{message_id}/remove",
+      "source": "apps/server/src/stories/edition/ReviewMessagesController.ts",
+      "line": 48
+    },
+    {
+      "id": "server_ReviewMessagesController_edition_messages",
+      "method": "GET",
+      "path": "/stories/{story_id}/editions/{edition_id}/review-messages",
+      "source": "apps/server/src/stories/edition/ReviewMessagesController.ts",
+      "line": 60
+    },
+    {
+      "id": "server_EditionOutlineController_outline",
+      "method": "GET",
+      "path": "/stories/{story_id}/editions/{edition_id}/outline",
+      "source": "apps/server/src/stories/edition/EditionOutlineController.ts",
+      "line": 14
+    },
+    {
+      "id": "server_EditionOutlineController_preview",
+      "method": "GET",
+      "path": "/stories/{story_id}/editions/{edition_id}/preview/{section_id}",
+      "source": "apps/server/src/stories/edition/EditionOutlineController.ts",
+      "line": 23
+    },
+    {
+      "id": "server_EditionsController_list",
+      "method": "GET",
+      "path": "/stories/{story_id}/editions",
+      "source": "apps/server/src/stories/edition/EditionsController.ts",
+      "line": 24
+    },
+    {
+      "id": "server_EditionsController_submit",
+      "method": "POST",
+      "path": "/stories/{story_id}/editions",
+      "source": "apps/server/src/stories/edition/EditionsController.ts",
+      "line": 32
+    },
+    {
+      "id": "server_EditionsController_privacy",
+      "method": "PUT",
+      "path": "/stories/{story_id}/editions/{edition_id}",
+      "source": "apps/server/src/stories/edition/EditionsController.ts",
+      "line": 40
+    },
+    {
+      "id": "server_EditionsController_approve",
+      "method": "POST",
+      "path": "/stories/{story_id}/editions/{edition_id}/approve",
+      "source": "apps/server/src/stories/edition/EditionsController.ts",
+      "line": 52
+    },
+    {
+      "id": "server_EditionsController_disapprove",
+      "method": "POST",
+      "path": "/stories/{story_id}/editions/{edition_id}/disapprove",
+      "source": "apps/server/src/stories/edition/EditionsController.ts",
+      "line": 63
+    },
+    {
+      "id": "server_EditionsController_review",
+      "method": "POST",
+      "path": "/stories/{story_id}/editions/{edition_id}/review",
+      "source": "apps/server/src/stories/edition/EditionsController.ts",
+      "line": 74
+    },
+    {
+      "id": "server_EditionsController_publish",
+      "method": "POST",
+      "path": "/stories/{story_id}/editions/{edition_id}/publish",
+      "source": "apps/server/src/stories/edition/EditionsController.ts",
+      "line": 86
+    },
+    {
+      "id": "server_EditionsController_unpublish",
+      "method": "POST",
+      "path": "/stories/{story_id}/editions/{edition_id}/unpublish",
+      "source": "apps/server/src/stories/edition/EditionsController.ts",
+      "line": 98
+    },
+    {
+      "id": "server_EditionsController_access",
+      "method": "GET",
+      "path": "/stories/{story_id}/access",
+      "source": "apps/server/src/stories/edition/EditionsController.ts",
+      "line": 110
+    },
+    {
+      "id": "server_EditionsController_save_access",
+      "method": "PUT",
+      "path": "/stories/{story_id}/access",
+      "source": "apps/server/src/stories/edition/EditionsController.ts",
+      "line": 118
+    },
+    {
+      "id": "server_EditionsController_invite",
+      "method": "POST",
+      "path": "/stories/{story_id}/invites",
+      "source": "apps/server/src/stories/edition/EditionsController.ts",
+      "line": 127
+    },
+    {
+      "id": "server_EditionsController_revoke",
+      "method": "DELETE",
+      "path": "/stories/{story_id}/invites/{invite_id}",
+      "source": "apps/server/src/stories/edition/EditionsController.ts",
+      "line": 136
+    },
+    {
+      "id": "server_StoryExportController_download",
+      "method": "GET",
+      "path": "/stories/{story_id}/export.zip",
+      "source": "apps/server/src/stories/export/StoryExportController.ts",
+      "line": 19
+    },
+    {
+      "id": "server_PlaythroughController_open",
+      "method": "POST",
+      "path": "/stories/{story_id}/playthroughs",
+      "source": "apps/server/src/stories/playthrough/PlaythroughController.ts",
+      "line": 16
+    },
+    {
+      "id": "server_PlaythroughController_save",
+      "method": "PUT",
+      "path": "/stories/{story_id}/playthroughs/{id}",
+      "source": "apps/server/src/stories/playthrough/PlaythroughController.ts",
+      "line": 27
+    },
+    {
+      "id": "server_PlaythroughController_relationships",
+      "method": "GET",
+      "path": "/stories/{story_id}/playthroughs/{id}/relationships",
+      "source": "apps/server/src/stories/playthrough/PlaythroughController.ts",
+      "line": 37
+    },
+    {
+      "id": "server_PlaythroughController_reset",
+      "method": "POST",
+      "path": "/stories/{story_id}/playthroughs/{id}/reset",
+      "source": "apps/server/src/stories/playthrough/PlaythroughController.ts",
+      "line": 46
+    },
+    {
+      "id": "server_CommentsController_send",
+      "method": "POST",
+      "path": "/stories/{story_id}/comments",
+      "source": "apps/server/src/stories/comments/CommentsController.ts",
+      "line": 16
+    },
+    {
+      "id": "server_CommentsController_list",
+      "method": "GET",
+      "path": "/stories/{story_id}/comments",
+      "source": "apps/server/src/stories/comments/CommentsController.ts",
+      "line": 27
+    },
+    {
+      "id": "server_CommentsController_policy",
+      "method": "GET",
+      "path": "/stories/{story_id}/comments/policy",
+      "source": "apps/server/src/stories/comments/CommentsController.ts",
+      "line": 35
+    },
+    {
+      "id": "server_CommentsController_set_policy",
+      "method": "PATCH",
+      "path": "/stories/{story_id}/comments/policy",
+      "source": "apps/server/src/stories/comments/CommentsController.ts",
+      "line": 45
+    },
+    {
+      "id": "server_CreationPortraitController_generate",
+      "method": "POST",
+      "path": "/stories/creation/portrait",
+      "source": "apps/server/src/stories/creation/CreationPortraitController.ts",
+      "line": 23
+    },
+    {
+      "id": "server_TrashController_read",
+      "method": "GET",
+      "path": "/stories/{story_id}/trash",
+      "source": "apps/server/src/stories/trash/TrashController.ts",
+      "line": 17
+    },
+    {
+      "id": "server_TrashController_counts",
+      "method": "GET",
+      "path": "/stories/{story_id}/trash/counts",
+      "source": "apps/server/src/stories/trash/TrashController.ts",
+      "line": 28
+    },
+    {
+      "id": "server_TrashController_restore",
+      "method": "POST",
+      "path": "/stories/{story_id}/trash/restore",
+      "source": "apps/server/src/stories/trash/TrashController.ts",
+      "line": 39
+    },
+    {
+      "id": "server_StoriesController_list",
+      "method": "GET",
+      "path": "/stories",
+      "source": "apps/server/src/stories/stories.controller.ts",
+      "line": 30
+    },
+    {
+      "id": "server_StoriesController_duplicate_page",
+      "method": "POST",
+      "path": "/stories/{story_id}/pages/{section_id}/duplicate",
+      "source": "apps/server/src/stories/stories.controller.ts",
+      "line": 35
+    },
+    {
+      "id": "server_StoriesController_delete_page",
+      "method": "DELETE",
+      "path": "/stories/{story_id}/pages/{section_id}",
+      "source": "apps/server/src/stories/stories.controller.ts",
+      "line": 46
+    },
+    {
+      "id": "server_StoriesController_set_cover_record",
+      "method": "POST",
+      "path": "/stories/{story_id}/cover/record",
+      "source": "apps/server/src/stories/stories.controller.ts",
+      "line": 57
+    },
+    {
+      "id": "server_StoriesController_upload_cover",
+      "method": "POST",
+      "path": "/stories/{story_id}/cover",
+      "source": "apps/server/src/stories/stories.controller.ts",
+      "line": 68
+    },
+    {
+      "id": "server_StoriesController_image",
+      "method": "GET",
+      "path": "/stories/{story_id}/images/{image_id}.webp",
+      "source": "apps/server/src/stories/stories.controller.ts",
+      "line": 83
+    },
+    {
+      "id": "server_StoriesController_author_image",
+      "method": "GET",
+      "path": "/stories/authors/{author_id}/images/{image_id}.webp",
+      "source": "apps/server/src/stories/stories.controller.ts",
+      "line": 107
+    },
+    {
+      "id": "server_StoryStatesController_selection",
+      "method": "GET",
+      "path": "/stories/{story_id}/states/selection/{section_id}",
+      "source": "apps/server/src/stories/state/StoryStatesController.ts",
+      "line": 31
+    },
+    {
+      "id": "server_StoryStatesController_select",
+      "method": "PUT",
+      "path": "/stories/{story_id}/states/selection/{section_id}/{state_id}",
+      "source": "apps/server/src/stories/state/StoryStatesController.ts",
+      "line": 40
+    },
+    {
+      "id": "server_StoryStatesController_options",
+      "method": "GET",
+      "path": "/stories/{story_id}/states/options",
+      "source": "apps/server/src/stories/state/StoryStatesController.ts",
+      "line": 58
+    },
+    {
+      "id": "server_StoryStatesController_usage_summary",
+      "method": "GET",
+      "path": "/stories/{story_id}/states/{state_id}/usage-summary",
+      "source": "apps/server/src/stories/state/StoryStatesController.ts",
+      "line": 66
+    },
+    {
+      "id": "server_StoryStatesController_usage_details",
+      "method": "GET",
+      "path": "/stories/{story_id}/states/{state_id}/usages/{kind}",
+      "source": "apps/server/src/stories/state/StoryStatesController.ts",
+      "line": 75
+    },
+    {
+      "id": "server_StoryStatesController_associations",
+      "method": "GET",
+      "path": "/stories/{story_id}/states/{state_id}/associations",
+      "source": "apps/server/src/stories/state/StoryStatesController.ts",
+      "line": 89
+    },
+    {
+      "id": "server_StoryStatesController_list",
+      "method": "GET",
+      "path": "/stories/{story_id}/states",
+      "source": "apps/server/src/stories/state/StoryStatesController.ts",
+      "line": 98
+    },
+    {
+      "id": "server_StoryStatesController_save",
+      "method": "PUT",
+      "path": "/stories/{story_id}/states",
+      "source": "apps/server/src/stories/state/StoryStatesController.ts",
+      "line": 111
+    },
+    {
+      "id": "server_StoryStatesController_analyze",
+      "method": "POST",
+      "path": "/stories/{story_id}/states/analyze",
+      "source": "apps/server/src/stories/state/StoryStatesController.ts",
+      "line": 120
+    },
+    {
+      "id": "server_StoryStatesController_remove",
+      "method": "DELETE",
+      "path": "/stories/{story_id}/states/{state_id}",
+      "source": "apps/server/src/stories/state/StoryStatesController.ts",
+      "line": 129
+    },
+    {
+      "id": "server_ImageInputController_catalog",
+      "method": "GET",
+      "path": "/image-input/catalog",
+      "source": "apps/server/src/stories/image-catalog/ImageInputController.ts",
+      "line": 33
+    },
+    {
+      "id": "server_ImageInputController_generate",
+      "method": "POST",
+      "path": "/image-input/generate",
+      "source": "apps/server/src/stories/image-catalog/ImageInputController.ts",
+      "line": 38
+    },
+    {
+      "id": "server_ImageRecordsController_catalog",
+      "method": "GET",
+      "path": "/image-input/records",
+      "source": "apps/server/src/stories/image-catalog/ImageRecordsController.ts",
+      "line": 29
+    },
+    {
+      "id": "server_ImageRecordsController_create",
+      "method": "POST",
+      "path": "/image-input/records",
+      "source": "apps/server/src/stories/image-catalog/ImageRecordsController.ts",
+      "line": 34
+    },
+    {
+      "id": "server_ImageRecordsController_read",
+      "method": "GET",
+      "path": "/image-input/records/{image_id}",
+      "source": "apps/server/src/stories/image-catalog/ImageRecordsController.ts",
+      "line": 41
+    },
+    {
+      "id": "server_ImageRecordsController_events",
+      "method": "GET",
+      "path": "/image-input/records/{image_id}/events",
+      "source": "apps/server/src/stories/image-catalog/ImageRecordsController.ts",
+      "line": 47
+    },
+    {
+      "id": "server_ImageRecordsController_write",
+      "method": "PATCH",
+      "path": "/image-input/records/{image_id}",
+      "source": "apps/server/src/stories/image-catalog/ImageRecordsController.ts",
+      "line": 55
+    },
+    {
+      "id": "server_ImageRecordsController_lease",
+      "method": "POST",
+      "path": "/image-input/records/{image_id}/lease",
+      "source": "apps/server/src/stories/image-catalog/ImageRecordsController.ts",
+      "line": 63
+    },
+    {
+      "id": "server_ImageRecordsController_generate",
+      "method": "POST",
+      "path": "/image-input/records/{image_id}/generate",
+      "source": "apps/server/src/stories/image-catalog/ImageRecordsController.ts",
+      "line": 72
+    },
+    {
+      "id": "server_ImageRecordsController_public_file",
+      "method": "GET",
+      "path": "/image-input/records/{image_id}/public",
+      "source": "apps/server/src/stories/image-catalog/ImageRecordsController.ts",
+      "line": 80
+    },
+    {
+      "id": "server_ImageRecordsController_file",
+      "method": "GET",
+      "path": "/image-input/records/{image_id}/file",
+      "source": "apps/server/src/stories/image-catalog/ImageRecordsController.ts",
+      "line": 88
+    },
+    {
+      "id": "server_ImageRecordsController_source",
+      "method": "GET",
+      "path": "/image-input/records/{image_id}/source",
+      "source": "apps/server/src/stories/image-catalog/ImageRecordsController.ts",
+      "line": 95
+    },
+    {
+      "id": "server_ImageRecordsController_release",
+      "method": "DELETE",
+      "path": "/image-input/records/contexts/{context_id}",
+      "source": "apps/server/src/stories/image-catalog/ImageRecordsController.ts",
+      "line": 102
+    },
+    {
+      "id": "story-server_StoriesController_session",
+      "method": "GET",
+      "path": "/studio-api/session",
+      "source": "apps/story-server/src/stories/StoriesController.ts",
+      "line": 22
+    },
+    {
+      "id": "story-server_StoriesController_list",
+      "method": "GET",
+      "path": "/studio-api/stories",
+      "source": "apps/story-server/src/stories/StoriesController.ts",
+      "line": 26
+    },
+    {
+      "id": "story-server_StoriesController_create",
+      "method": "POST",
+      "path": "/studio-api/stories",
+      "source": "apps/story-server/src/stories/StoriesController.ts",
+      "line": 30
+    },
+    {
+      "id": "story-server_StoriesController_edit",
+      "method": "POST",
+      "path": "/studio-api/stories/{id}/edit",
+      "source": "apps/story-server/src/stories/StoriesController.ts",
+      "line": 34
+    },
+    {
+      "id": "story-server_StoriesController_image",
+      "method": "GET",
+      "path": "/studio-api/stories/{id}/images/{type}/{image_id}",
+      "source": "apps/story-server/src/stories/StoriesController.ts",
+      "line": 39
+    },
+    {
+      "id": "story-server_StoriesController_query",
+      "method": "GET",
+      "path": "/studio-api/stories/{id}/query",
+      "source": "apps/story-server/src/stories/StoriesController.ts",
+      "line": 53
+    },
+    {
+      "id": "story-server_StoriesController_read",
+      "method": "GET",
+      "path": "/studio-api/stories/{id}",
+      "source": "apps/story-server/src/stories/StoriesController.ts",
+      "line": 58
+    },
+    {
+      "id": "story-server_StoriesController_initialize",
+      "method": "POST",
+      "path": "/studio-api/stories/{id}/initialize",
+      "source": "apps/story-server/src/stories/StoriesController.ts",
+      "line": 62
+    },
+    {
+      "id": "story-server_StoriesController_save",
+      "method": "PUT",
+      "path": "/studio-api/stories/{id}",
+      "source": "apps/story-server/src/stories/StoriesController.ts",
+      "line": 72
+    },
+    {
+      "id": "story-server_PlayerController_read",
+      "method": "GET",
+      "path": "/story/{story_id}/user/{user_id}",
+      "source": "apps/story-server/src/player/PlayerController.ts",
+      "line": 22
+    },
+    {
+      "id": "story-server_PlayerController_advance",
+      "method": "POST",
+      "path": "/story/{story_id}/user/{user_id}",
+      "source": "apps/story-server/src/player/PlayerController.ts",
+      "line": 37
+    },
+    {
+      "id": "story-server_PlayerController_command",
+      "method": "POST",
+      "path": "/story/{story_id}/user/{user_id}/command",
+      "source": "apps/story-server/src/player/PlayerController.ts",
+      "line": 64
+    },
+    {
+      "id": "story-server_PlayerController_history",
+      "method": "GET",
+      "path": "/story/{story_id}/user/{user_id}/history",
+      "source": "apps/story-server/src/player/PlayerController.ts",
+      "line": 79
+    },
+    {
+      "id": "story-server_ReaderController_session",
+      "method": "GET",
+      "path": "/studio-api/public/stories/{story_id}/session",
+      "source": "apps/story-server/src/reader/ReaderController.ts",
+      "line": 29
+    },
+    {
+      "id": "story-server_ReaderController_read_0_read",
+      "method": "GET",
+      "path": "/studio-api/public/stories/{story_id}/user/{user_id}",
+      "source": "apps/story-server/src/reader/ReaderController.ts",
+      "line": 55
+    },
+    {
+      "id": "story-server_ReaderController_read_0_advance",
+      "method": "POST",
+      "path": "/studio-api/public/stories/{story_id}/user/{user_id}",
+      "source": "apps/story-server/src/reader/ReaderController.ts",
+      "line": 55
+    },
+    {
+      "id": "story-server_ReaderController_read_1_command",
+      "method": "POST",
+      "path": "/studio-api/public/stories/{story_id}/user/{user_id}/command",
+      "source": "apps/story-server/src/reader/ReaderController.ts",
+      "line": 55
+    },
+    {
+      "id": "story-server_ReaderController_read_1_history",
+      "method": "GET",
+      "path": "/studio-api/public/stories/{story_id}/user/{user_id}/history",
+      "source": "apps/story-server/src/reader/ReaderController.ts",
+      "line": 55
+    },
+    {
+      "id": "story-server_ReaderController_image",
+      "method": "GET",
+      "path": "/studio-api/public/stories/{story_id}/images/{type}/{image_id}",
+      "source": "apps/story-server/src/reader/ReaderController.ts",
+      "line": 113
+    },
+    {
+      "id": "story-server_CollectionController_opalfern",
+      "method": "GET",
+      "path": "/studio-api/public/collections/opalfern",
+      "source": "apps/story-server/src/reader/CollectionController.ts",
+      "line": 16
+    },
+    {
+      "id": "story-server_PublicationController_capture",
+      "method": "POST",
+      "path": "/studio-api/stories/{story_id}/editions/{edition_id}/capture",
+      "source": "apps/story-server/src/reader/PublicationController.ts",
+      "line": 12
+    },
+    {
+      "id": "story-server_AccessController_read",
+      "method": "GET",
+      "path": "/studio-api/stories/{story_id}/access",
+      "source": "apps/story-server/src/reader/AccessController.ts",
+      "line": 25
+    },
+    {
+      "id": "story-server_AccessController_edit",
+      "method": "PUT",
+      "path": "/studio-api/stories/{story_id}/access",
+      "source": "apps/story-server/src/reader/AccessController.ts",
+      "line": 30
+    },
+    {
+      "id": "story-server_DeliveryController_read",
+      "method": "GET",
+      "path": "/studio-api/public/stories/{story_id}/delivery",
+      "source": "apps/story-server/src/reader/DeliveryController.ts",
+      "line": 16
+    }
+  ]
+}

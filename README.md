@@ -31,3 +31,20 @@ curated replacement, not a wholesale export.
 
 See `deployment.md` for hosting and release steps. Publishing the website does
 not change story records, application code, databases, or published editions.
+
+## API contracts
+
+`npm run reference:build` regenerates external endpoint pages, OpenAPI,
+TypeScript declarations, and schema-checked JSON examples from the pinned,
+external-only snapshots under `verification/api-sources`. MCP prose remains
+editable; its marked type/example sections regenerate from the tool schemas.
+`npm run check` checks links, route/example coverage, OpenAPI validity, MCP
+schemas, and TypeScript declaration modules. It fails on opaque numbered
+Record aliases and on broadening an empty preview document dictionary.
+
+For a new application release, run `scripts/extract-api.mjs` against the owning
+source checkout, `scripts/enrich-api.mjs` against its built native validators,
+and native source-example checks before updating snapshots with
+`scripts/snapshot-api.mjs`. These are local source inspections, not production
+HTTP tests or story mutations. Inspect changed native contracts and availability
+before regenerating; do not claim a source checkout is the hosted deployment.

@@ -1,0 +1,319 @@
+{
+  "get_story_structure": {
+    "use_case": "Inspect the live story map without downloading prose or images.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001"
+    },
+    "output": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "resolved_version": {
+        "requested": "live",
+        "edition_id": "00000000-0000-4000-8000-000000000010",
+        "editing_revision": null
+      },
+      "schema_profile": "studio-containment-v3",
+      "editing_revision": 42,
+      "node_count": 2,
+      "root": {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "kind": "root",
+        "name": "main",
+        "title": "Main",
+        "parent_id": null,
+        "position": 0,
+        "content_id": null,
+        "jumps": [],
+        "children": [
+          {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "kind": "sequence",
+            "name": "arrival",
+            "title": "Arrival",
+            "parent_id": "00000000-0000-4000-8000-000000000002",
+            "position": 0,
+            "content_id": null,
+            "jumps": [],
+            "children": []
+          }
+        ]
+      }
+    }
+  },
+  "get_images": {
+    "use_case": "Inspect one display image from the live edition.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "ids": "00000000-0000-4000-8000-000000000030",
+      "rendition": "display"
+    },
+    "output": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "resolved_version": {
+        "requested": "live",
+        "edition_id": "00000000-0000-4000-8000-000000000010",
+        "editing_revision": null
+      },
+      "schema_profile": "studio-containment-v3",
+      "images": [
+        {
+          "id": "00000000-0000-4000-8000-000000000030",
+          "status": "found",
+          "content_type": "image/webp",
+          "width": 960,
+          "height": 640,
+          "byte_size": 84210,
+          "url": "https://media.example.invalid/display.webp",
+          "expires_at": "2026-12-02T20:05:00.000Z",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    }
+  },
+  "get_blocks": {
+    "use_case": "Read a conversation block from current edits.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "version": "editing",
+      "ids": [
+        "00000000-0000-4000-8000-000000000020"
+      ]
+    },
+    "output": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "resolved_version": {
+        "requested": "editing",
+        "edition_id": null,
+        "editing_revision": 42
+      },
+      "schema_profile": "studio-containment-v3",
+      "blocks": [
+        {
+          "block_id": "00000000-0000-4000-8000-000000000020",
+          "status": "found",
+          "resources": [
+            {
+              "resource_type": "conversations",
+              "resource_id": "00000000-0000-4000-8000-000000000021",
+              "revision": 7,
+              "data": {
+                "id": "00000000-0000-4000-8000-000000000021",
+                "title": "Arrival",
+                "statements": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000000022",
+                    "person_id": "00000000-0000-4000-8000-000000000023",
+                    "text": "{\"root\":{\"type\":\"root\",\"version\":1,\"format\":\"\",\"indent\":0,\"direction\":null,\"children\":[{\"type\":\"paragraph\",\"version\":1,\"format\":\"\",\"indent\":0,\"direction\":null,\"textFormat\":0,\"textStyle\":\"\",\"children\":[{\"type\":\"text\",\"version\":1,\"text\":\"Welcome to the valley.\",\"detail\":0,\"format\":0,\"mode\":\"normal\",\"style\":\"\"}]}]}}"
+                  }
+                ]
+              },
+              "omitted_fields": [],
+              "complete": true
+            }
+          ],
+          "image_ids": [],
+          "next_cursor": null
+        }
+      ]
+    }
+  },
+  "update_blocks": {
+    "use_case": "Rename the conversation without replacing it.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "base_revision": 42,
+      "request_id": "edit-arrival-001",
+      "updates": [
+        {
+          "block_id": "00000000-0000-4000-8000-000000000020",
+          "resource_type": "conversations",
+          "resource_id": "00000000-0000-4000-8000-000000000021",
+          "expected_revision": 7,
+          "set": {
+            "title": "Arrival at the valley"
+          }
+        }
+      ]
+    },
+    "output": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "editing_revision": 43,
+      "request_id": "edit-arrival-001",
+      "updated_ids": [
+        "00000000-0000-4000-8000-000000000020"
+      ],
+      "deleted_ids": [],
+      "affected_block_ids": [
+        "00000000-0000-4000-8000-000000000020"
+      ],
+      "warnings": []
+    }
+  },
+  "delete_blocks": {
+    "use_case": "Soft-delete an unreferenced draft block.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "base_revision": 42,
+      "request_id": "edit-arrival-001",
+      "blocks": [
+        {
+          "id": "00000000-0000-4000-8000-000000000020",
+          "expected_revision": 7
+        }
+      ]
+    },
+    "output": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "editing_revision": 43,
+      "request_id": "edit-arrival-001",
+      "updated_ids": [],
+      "deleted_ids": [
+        "00000000-0000-4000-8000-000000000020"
+      ],
+      "affected_block_ids": [
+        "00000000-0000-4000-8000-000000000020"
+      ],
+      "warnings": []
+    }
+  },
+  "create_branch_edition": {
+    "use_case": "Capture a named checkpoint server-side.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "base_revision": 42,
+      "request_id": "edit-arrival-001",
+      "name": "Before the arrival revision"
+    },
+    "output": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "request_id": "edit-arrival-001",
+      "edition": {
+        "id": "00000000-0000-4000-8000-000000000010",
+        "name": "Before the arrival revision",
+        "created_at": "2026-12-02T20:00:00.000Z",
+        "source_editing_revision": 42,
+        "state": "unpublished",
+        "publication_status": "unpublished"
+      }
+    }
+  },
+  "list_editions": {
+    "use_case": "Find the live edition and an unpublished checkpoint.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "limit": 25
+    },
+    "output": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "live_edition_id": "00000000-0000-4000-8000-000000000011",
+      "editing_revision": 42,
+      "next_cursor": null,
+      "editions": [
+        {
+          "id": "00000000-0000-4000-8000-000000000010",
+          "name": "Before the arrival revision",
+          "created_at": "2026-12-02T20:00:00.000Z",
+          "source_editing_revision": 42,
+          "state": "unpublished",
+          "publication_status": "unpublished"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000011",
+          "name": "First publication",
+          "created_at": "2026-12-02T20:00:00.000Z",
+          "source_editing_revision": 35,
+          "state": "live",
+          "publication_status": "published"
+        }
+      ]
+    }
+  },
+  "preview_flow": {
+    "use_case": "Review one editing flow with block identifiers.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "version": "editing",
+      "flow_id": "00000000-0000-4000-8000-000000000003",
+      "format": "markdown",
+      "include_ids": true
+    },
+    "output": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "resolved_version": {
+        "requested": "editing",
+        "edition_id": null,
+        "editing_revision": 42
+      },
+      "schema_profile": "studio-containment-v3",
+      "flow_id": "00000000-0000-4000-8000-000000000003",
+      "format": "markdown",
+      "content": "```text\nid: 00000000-0000-4000-8000-000000000020\n```\n\nWelcome to the valley.",
+      "next_cursor": null,
+      "truncated": false,
+      "warnings": []
+    }
+  },
+  "create_blocks": {
+    "use_case": "Optional extension: add one native page block.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "base_revision": 42,
+      "request_id": "edit-arrival-001",
+      "blocks": [
+        {
+          "client_ref": "arrival-page",
+          "parent_id": "00000000-0000-4000-8000-000000000003",
+          "before_id": null,
+          "content": {
+            "description": "",
+            "kind": "panel",
+            "name": "arrival",
+            "title": "Arrival",
+            "options": [],
+            "page_document": "{\"root\":{\"type\":\"root\",\"version\":1,\"format\":\"\",\"indent\":0,\"direction\":null,\"children\":[{\"type\":\"paragraph\",\"version\":1,\"format\":\"\",\"indent\":0,\"direction\":null,\"textFormat\":0,\"textStyle\":\"\",\"children\":[{\"type\":\"text\",\"version\":1,\"text\":\"Welcome to the valley.\",\"detail\":0,\"format\":0,\"mode\":\"normal\",\"style\":\"\"}]}]}}"
+          }
+        }
+      ]
+    },
+    "output": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "editing_revision": 43,
+      "request_id": "edit-arrival-001",
+      "created": [
+        {
+          "client_ref": "arrival-page",
+          "block_id": "00000000-0000-4000-8000-000000000040",
+          "content_id": "00000000-0000-4000-8000-000000000041"
+        }
+      ]
+    }
+  },
+  "move_blocks": {
+    "use_case": "Optional extension: append a block to another flow.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "base_revision": 42,
+      "request_id": "edit-arrival-001",
+      "moves": [
+        {
+          "block_id": "00000000-0000-4000-8000-000000000020",
+          "expected_revision": 7,
+          "parent_id": "00000000-0000-4000-8000-000000000004",
+          "before_id": null
+        }
+      ]
+    },
+    "output": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "editing_revision": 43,
+      "request_id": "edit-arrival-001",
+      "updated_ids": [
+        "00000000-0000-4000-8000-000000000020"
+      ],
+      "deleted_ids": [],
+      "affected_block_ids": [
+        "00000000-0000-4000-8000-000000000020"
+      ],
+      "warnings": []
+    }
+  }
+}

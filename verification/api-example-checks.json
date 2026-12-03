@@ -1,0 +1,1787 @@
+{
+  "http": [
+    {
+      "profile": "main",
+      "operation_id": "server_SessionController_command",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_SessionController_history",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_StateTypesController_list",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_StateTypesController_save",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ContentIndexController_read",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ContentIndexController_pages",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ContentIndexController_appearances",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ContentIndexController_info",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ContentIndexController_match",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ContentIndexController_search",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ConversationAiController_generate",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_CharacterAiController_generate",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_StagingAssistController_generate",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_AssistController_generate",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_AssistController_apply",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ConditionsController_read",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ConditionsController_remove",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ConditionsController_save",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ConditionsController_usages",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_RelationshipsController_read",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_RelationshipsController_configuration",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_RelationshipsController_save_configuration",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_RelationshipsController_reputation",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_RelationshipsController_behavior",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_RelationshipsController_notes",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_RelationshipsController_save",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_CharactersController_list",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_CharactersController_create",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_CharactersController_read",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_CharactersController_save",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_CharactersController_remove",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_CharactersController_convert",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ConversationsController_list",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ConversationsController_create",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ConversationsController_play",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ConversationsController_read",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ConversationsController_save",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ConversationsController_remove",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ConversationsController_layout",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ConversationsController_restore",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ConversationsController_duplicate",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ConversationsController_read_statement",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ConversationsController_save_statement",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ReviewMessagesController_list",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ReviewMessagesController_send",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ReviewMessagesController_edition_messages",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ReviewMessagesController_block",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ReviewMessagesController_remove_action",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_EditionOutlineController_outline",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_EditionOutlineController_preview",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_EditionsController_list",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_EditionsController_submit",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_EditionsController_privacy",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_EditionsController_approve",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_EditionsController_disapprove",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_EditionsController_review",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_EditionsController_publish",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_EditionsController_unpublish",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_EditionsController_access",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_EditionsController_save_access",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_EditionsController_invite",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_EditionsController_revoke",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_StoryExportController_download",
+      "request": true,
+      "response": false,
+      "binary": true
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_PlaythroughController_open",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_PlaythroughController_save",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_PlaythroughController_relationships",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_PlaythroughController_reset",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_CommentsController_send",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_CommentsController_list",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_CommentsController_policy",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_CommentsController_set_policy",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_CreationPortraitController_generate",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_TrashController_read",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_TrashController_counts",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_TrashController_restore",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_StoriesController_list",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_StoriesController_duplicate_page",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_StoriesController_delete_page",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_StoriesController_set_cover_record",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_StoriesController_upload_cover",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_StoriesController_image",
+      "request": true,
+      "response": false,
+      "binary": true
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_StoriesController_author_image",
+      "request": true,
+      "response": false,
+      "binary": true
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_StoryStatesController_selection",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_StoryStatesController_select",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_StoryStatesController_options",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_StoryStatesController_usage_summary",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_StoryStatesController_usage_details",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_StoryStatesController_associations",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_StoryStatesController_list",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_StoryStatesController_save",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_StoryStatesController_analyze",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_StoryStatesController_remove",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ImageInputController_catalog",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ImageInputController_generate",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ImageRecordsController_catalog",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ImageRecordsController_create",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ImageRecordsController_read",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ImageRecordsController_write",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ImageRecordsController_events",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ImageRecordsController_lease",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ImageRecordsController_generate",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ImageRecordsController_public_file",
+      "request": true,
+      "response": false,
+      "binary": true
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ImageRecordsController_file",
+      "request": true,
+      "response": false,
+      "binary": true
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ImageRecordsController_source",
+      "request": true,
+      "response": false,
+      "binary": true
+    },
+    {
+      "profile": "main",
+      "operation_id": "server_ImageRecordsController_release",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_StoriesController_session",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_StoriesController_list",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_StoriesController_create",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_StoriesController_edit",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_StoriesController_image",
+      "request": true,
+      "response": false,
+      "binary": true
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_StoriesController_query",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_StoriesController_read",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_StoriesController_save",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_StoriesController_initialize",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_PlayerController_read",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_PlayerController_advance",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_PlayerController_command",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_PlayerController_history",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_ReaderController_session",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_ReaderController_read_0_read",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_ReaderController_read_0_advance",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_ReaderController_read_1_command",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_ReaderController_read_1_history",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_ReaderController_image",
+      "request": true,
+      "response": false,
+      "binary": true
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_CollectionController_opalfern",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_PublicationController_capture",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_AccessController_read",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_AccessController_edit",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_DeliveryController_read",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_SessionController_command",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_SessionController_history",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_StateTypesController_list",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_StateTypesController_save",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ContentIndexController_read",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ContentIndexController_pages",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ContentIndexController_appearances",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ContentIndexController_info",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ContentIndexController_match",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ContentIndexController_search",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ConversationAiController_generate",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_CharacterAiController_generate",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_StagingAssistController_generate",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_AssistController_generate",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_AssistController_apply",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ConditionsController_read",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ConditionsController_remove",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ConditionsController_save",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ConditionsController_usages",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_RelationshipsController_read",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_RelationshipsController_configuration",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_RelationshipsController_save_configuration",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_RelationshipsController_reputation",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_RelationshipsController_behavior",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_RelationshipsController_notes",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_RelationshipsController_save",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_CharactersController_list",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_CharactersController_create",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_CharactersController_read",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_CharactersController_save",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_CharactersController_remove",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_CharactersController_convert",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ConversationsController_list",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ConversationsController_create",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ConversationsController_play",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ConversationsController_read",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ConversationsController_save",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ConversationsController_remove",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ConversationsController_layout",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ConversationsController_restore",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ConversationsController_duplicate",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ConversationsController_read_statement",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ConversationsController_save_statement",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ReviewMessagesController_list",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ReviewMessagesController_send",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ReviewMessagesController_edition_messages",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ReviewMessagesController_block",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ReviewMessagesController_remove_action",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_EditionOutlineController_outline",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_EditionOutlineController_preview",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_EditionsController_list",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_EditionsController_submit",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_EditionsController_privacy",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_EditionsController_approve",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_EditionsController_disapprove",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_EditionsController_review",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_EditionsController_publish",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_EditionsController_unpublish",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_EditionsController_access",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_EditionsController_save_access",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_EditionsController_invite",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_EditionsController_revoke",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_StoryExportController_download",
+      "request": true,
+      "response": false,
+      "binary": true
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_PlaythroughController_open",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_PlaythroughController_save",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_PlaythroughController_relationships",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_PlaythroughController_reset",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_CommentsController_send",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_CommentsController_list",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_CommentsController_policy",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_CommentsController_set_policy",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_CreationPortraitController_generate",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_TrashController_read",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_TrashController_counts",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_TrashController_restore",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_StoriesController_list",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_StoriesController_duplicate_page",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_StoriesController_delete_page",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_StoriesController_set_cover_record",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_StoriesController_upload_cover",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_StoriesController_image",
+      "request": true,
+      "response": false,
+      "binary": true
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_StoriesController_author_image",
+      "request": true,
+      "response": false,
+      "binary": true
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_StoryStatesController_selection",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_StoryStatesController_select",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_StoryStatesController_options",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_StoryStatesController_usage_summary",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_StoryStatesController_usage_details",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_StoryStatesController_associations",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_StoryStatesController_list",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_StoryStatesController_save",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_StoryStatesController_analyze",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_StoryStatesController_remove",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ImageInputController_catalog",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ImageInputController_generate",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ImageRecordsController_catalog",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ImageRecordsController_create",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ImageRecordsController_read",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ImageRecordsController_write",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ImageRecordsController_events",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ImageRecordsController_lease",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ImageRecordsController_generate",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ImageRecordsController_public_file",
+      "request": true,
+      "response": false,
+      "binary": true
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ImageRecordsController_file",
+      "request": true,
+      "response": false,
+      "binary": true
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ImageRecordsController_source",
+      "request": true,
+      "response": false,
+      "binary": true
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "server_ImageRecordsController_release",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "story-server_StoryImageController_image",
+      "request": true,
+      "response": false,
+      "binary": true
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "story-server_StoriesController_session",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "story-server_StoriesController_list",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "story-server_StoriesController_create",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "story-server_StoriesController_read",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "story-server_StoriesController_save",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "story-server_StoriesController_initialize",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "story-server_PlayerController_read",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "story-server_PlayerController_advance",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "story-server_PlayerController_command",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "story-server_PlayerController_history",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "story-server_ReaderController_session",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "story-server_ReaderController_read_0_read",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "story-server_ReaderController_read_0_advance",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "story-server_ReaderController_read_1_command",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "story-server_ReaderController_read_1_history",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "story-server_ReaderController_image",
+      "request": true,
+      "response": false,
+      "binary": true
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "story-server_CollectionController_opalfern",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "compatible",
+      "operation_id": "story-server_PublicationController_capture",
+      "request": true,
+      "response": true,
+      "binary": false
+    }
+  ],
+  "mcp": [
+    "get_story_structure",
+    "get_images",
+    "get_blocks",
+    "update_blocks",
+    "delete_blocks",
+    "create_branch_edition",
+    "list_editions",
+    "preview_flow",
+    "create_blocks",
+    "move_blocks"
+  ]
+}

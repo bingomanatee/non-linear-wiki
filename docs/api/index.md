@@ -1,52 +1,59 @@
-# API reference
+# External API reference
 
-The authoring API is the server interface used by Story Studio. It saves native
-story content with the same ownership and revision checks that protect editor
-changes. It is not permission to modify application code or database schemas.
+Use **`https://api.nonlinearstory.com`** for external HTTP requests. Append the
+paths documented here, for example `/studio-api/stories/{story_id}`. Studio
+uses the same paths through `https://nonlinearstory.com` to keep its browser
+session on the signed-in origin. The hostname itself grants no access.
 
-This reference describes the deployed HTTP authoring and reading interfaces
-reviewed on **December 2, 2026**. The development branch can contain newer
-protocols; do not assume those are available on the hosted service.
+This reference documents external story authoring, editions, media, draft
+preview, and published-player requests. Internal system APIs and socket
+contracts are excluded. External clients do not need Socket.IO.
 
-## Availability
+## Start here
 
-| Capability | Current status |
-| --- | --- |
-| Signed-in Studio session | Available |
-| List, create, read, and save owned stories | Available |
-| Draft playback and reader progress | Available |
-| Published reading | Available for eligible editions |
-| Story-scoped player credentials | Available for targeted reading |
-| Self-service author access tokens | Planned; not available yet |
-| Turnkey connection for arbitrary AI editors | Depends on author-token work |
+- [Endpoint contracts](./endpoints): methods, paths, parameters, native JSON
+  bodies, response schemas, validation, permissions, and error conditions.
+- [HTTP conventions and delivery](./http-contract): headers, limits,
+  pagination, binary responses, and public-player behavior.
+- [Authentication](./authentication): author sessions, player credentials,
+  and the status of independent author authentication.
+- [Concurrency and retries](./concurrency): story revisions, record versions,
+  progress ETags, and uncertain writes.
+- [Native schemas and compatibility](./versioning): source profiles and
+  immutable editions; never mix schemas between versions.
+- [Errors](./errors): the different error envelopes and recovery rules.
 
-## API address
+## Authoring and reading guides
 
-The direct API base URL is **`https://api.nonlinearstory.com`**. Append the
-paths in this reference, for example:
+- [Read and save stories](./stories)
+- [Resource queries and native patches](./resources)
+- [Preview and published reading](./preview)
+- [Player access policy](./player-access)
+- [Published image and audio delivery](./media)
+- [Author-token contract](./author-tokens)
+- [Working with AI editors](./ai-editors)
 
-```text
-https://api.nonlinearstory.com/studio-api/session
-https://api.nonlinearstory.com/studio-api/stories/{story_id}
-```
+## Proposed MCP
 
-Studio uses the same paths through `https://nonlinearstory.com` so its browser
-requests remain on the signed-in site's origin. Relative `fetch` examples in
-this guide use that Studio context. External tools should use the direct API
-hostname with a supported credential; the hostname grants no access itself.
-An unauthenticated session request returns HTTP 401 on either hostname.
+[The complete authoring MCP proposal](./mcp) specifies all eight requested
+tools: structural map, images, block reads, native block updates, soft deletion,
+named edition snapshots, edition listing, and read-only flow previews.
 
-Send JSON bodies as `Content-Type: application/json`. HTTP is documented here
-first; Studio also has a Socket.IO transport sharing authorization checks.
+It includes input/output schemas, version resolution, authorization, atomic
+writes, revision checks, retries, limits, and error semantics. Block creation
+and movement are documented as optional extensions, not assumed additions.
+**This MCP is a proposal, not a deployed service.** HTML and Markdown are
+read-only preview outputs; updates use native structured JSON only.
 
-Start with [Authentication](./authentication), then [Read and save stories](./stories).
-Do not send a story-player credential to an authoring endpoint and expect
-editing access.
+## Downloadable specifications
 
-## Compatibility
+- [Current source HTTP API — OpenAPI 3.1](/specifications/http-main.openapi.json)
+- [Compatible source HTTP API — OpenAPI 3.1](/specifications/http-compatible.openapi.json)
+- [Access, media, and author-token extensions — OpenAPI 3.1](/specifications/http-extensions.openapi.json)
+- [Proposed MCP tool input/output schemas](/specifications/mcp-tools.json)
 
-Treat the returned document as the contract for the story's server version.
-Preserve IDs and unrelated fields. Rich page text is structured data, not a
-plain string. Media delivery can substitute image references for inline bytes.
-Do not construct a full document from a partial resource response, invent a
-schema, or import development records into an older hosted protocol.
+The two HTTP specifications identify exact source commits. They describe
+source contracts, not a claim that every development route is deployed.
+[Versioning](./versioning) explains the hosted baseline and deployed media
+extensions. Do not call newer development routes on the hosted service merely
+because they appear in the current-source specification.

@@ -1,0 +1,6578 @@
+{
+  "contract_version": "0.1.0-draft",
+  "status": "proposal-not-implemented",
+  "description": "External authoring MCP proposal. No Socket.IO dependency. Native JSON mutations only. Proposed limits require implementation tests.",
+  "tools": [
+    {
+      "name": "get_story_structure",
+      "title": "Read the story map",
+      "description": "Return the complete structural tree, titles, IDs, order and jump targets. Exclude prose, image bytes, image URLs, and descriptions. Default to live.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "live",
+                  "editing"
+                ]
+              },
+              {
+                "type": "string",
+                "format": "uuid"
+              }
+            ],
+            "default": "live"
+          }
+        },
+        "required": [
+          "story_id"
+        ],
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "resolved_version": {
+            "type": "object",
+            "properties": {
+              "requested": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "live",
+                      "editing"
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                ],
+                "default": "live"
+              },
+              "edition_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "editing_revision": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "requested",
+              "edition_id",
+              "editing_revision"
+            ],
+            "additionalProperties": false
+          },
+          "schema_profile": {
+            "const": "studio-containment-v3"
+          },
+          "root": {
+            "title": "StoryStructureItem",
+            "type": "object",
+            "properties": {
+              "children": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/StructureItem"
+                }
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "parent_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "position": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "content_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "jumps": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "reference_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "target_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "target_type": {
+                      "type": "string",
+                      "enum": [
+                        "node",
+                        "record"
+                      ]
+                    },
+                    "resolved": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "reference_id",
+                    "target_id",
+                    "target_type",
+                    "resolved"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "children",
+              "id",
+              "kind",
+              "name",
+              "title",
+              "parent_id",
+              "position",
+              "content_id",
+              "jumps"
+            ],
+            "additionalProperties": false
+          },
+          "editing_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "node_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "story_id",
+          "resolved_version",
+          "schema_profile",
+          "root",
+          "editing_revision",
+          "node_count"
+        ],
+        "additionalProperties": false,
+        "$defs": {
+          "StructureItem": {
+            "title": "StoryStructureItem",
+            "type": "object",
+            "properties": {
+              "children": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/StructureItem"
+                }
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "parent_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "position": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "content_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "jumps": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "reference_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "target_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "target_type": {
+                      "type": "string",
+                      "enum": [
+                        "node",
+                        "record"
+                      ]
+                    },
+                    "resolved": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "reference_id",
+                    "target_id",
+                    "target_type",
+                    "resolved"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "children",
+              "id",
+              "kind",
+              "name",
+              "title",
+              "parent_id",
+              "position",
+              "content_id",
+              "jumps"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "x-status": "proposed-core"
+    },
+    {
+      "name": "get_images",
+      "title": "Read selected images",
+      "description": "Return authorized image metadata and short-lived delivery URLs. IDs accept one UUID or up to 50 UUIDs. No base64 or full-size image bytes in JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "live",
+                  "editing"
+                ]
+              },
+              {
+                "type": "string",
+                "format": "uuid"
+              }
+            ],
+            "default": "live"
+          },
+          "ids": {
+            "oneOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "minItems": 1,
+                "maxItems": 50,
+                "uniqueItems": true
+              }
+            ]
+          },
+          "rendition": {
+            "type": "string",
+            "enum": [
+              "thumbnail",
+              "display",
+              "source"
+            ],
+            "default": "display"
+          }
+        },
+        "required": [
+          "story_id",
+          "ids"
+        ],
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "resolved_version": {
+            "type": "object",
+            "properties": {
+              "requested": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "live",
+                      "editing"
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                ],
+                "default": "live"
+              },
+              "edition_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "editing_revision": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "requested",
+              "edition_id",
+              "editing_revision"
+            ],
+            "additionalProperties": false
+          },
+          "schema_profile": {
+            "const": "studio-containment-v3"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "title": "ImageMetadata",
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "found",
+                    "not_found"
+                  ]
+                },
+                "content_type": {
+                  "type": "string",
+                  "enum": [
+                    "image/jpeg",
+                    "image/png",
+                    "image/webp",
+                    "image/gif",
+                    "image/avif"
+                  ]
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "byte_size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "expires_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "id",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          }
+        },
+        "required": [
+          "story_id",
+          "resolved_version",
+          "schema_profile",
+          "images"
+        ],
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "x-status": "proposed-core"
+    },
+    {
+      "name": "get_blocks",
+      "title": "Read selected block content",
+      "description": "Read native JSON records for selected blocks, including linked conversation content within the response budget. Images remain references. Omitted fields are explicit; projections must never replace whole records.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "live",
+                  "editing"
+                ]
+              },
+              {
+                "type": "string",
+                "format": "uuid"
+              }
+            ],
+            "default": "live"
+          },
+          "ids": {
+            "oneOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "minItems": 1,
+                "maxItems": 50,
+                "uniqueItems": true
+              }
+            ]
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 2048
+          }
+        },
+        "required": [
+          "story_id",
+          "ids"
+        ],
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "resolved_version": {
+            "type": "object",
+            "properties": {
+              "requested": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "live",
+                      "editing"
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                ],
+                "default": "live"
+              },
+              "edition_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "editing_revision": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "requested",
+              "edition_id",
+              "editing_revision"
+            ],
+            "additionalProperties": false
+          },
+          "schema_profile": {
+            "const": "studio-containment-v3"
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "title": "BlockContent",
+              "type": "object",
+              "properties": {
+                "block_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "found",
+                    "not_found"
+                  ]
+                },
+                "resources": {
+                  "type": "array",
+                  "items": {
+                    "title": "NativeBlockResource",
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "resource_type": {
+                            "const": "contents"
+                          },
+                          "resource_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "revision": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "data": {
+                            "title": "StudioContent",
+                            "type": "object",
+                            "properties": {
+                              "branch_predicate": {
+                                "$ref": "#/$defs/story_server_719"
+                              },
+                              "inventory_test": {
+                                "$ref": "#/$defs/story_server_730"
+                              },
+                              "action_id": {
+                                "$ref": "#/$defs/story_server_91"
+                              },
+                              "conversation_id": {
+                                "$ref": "#/$defs/story_server_91"
+                              },
+                              "fact_id": {
+                                "$ref": "#/$defs/story_server_91"
+                              },
+                              "mode": {
+                                "$ref": "#/$defs/story_server_743"
+                              },
+                              "rules": {
+                                "$ref": "#/$defs/story_server_746"
+                              },
+                              "continue": {
+                                "$ref": "#/$defs/story_server_128"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "kind": {
+                                "$ref": "#/$defs/story_server_784"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "options": {
+                                "$ref": "#/$defs/story_server_786"
+                              },
+                              "character_ids": {
+                                "$ref": "#/$defs/story_server_137"
+                              },
+                              "page_image": {
+                                "$ref": "#/$defs/story_server_791"
+                              },
+                              "page_text": {
+                                "$ref": "#/$defs/story_server_91"
+                              },
+                              "page_document": {
+                                "$ref": "#/$defs/story_server_91"
+                              },
+                              "fonts": {
+                                "$ref": "#/$defs/story_server_401"
+                              },
+                              "player_layouts": {
+                                "$ref": "#/$defs/story_server_407"
+                              },
+                              "reference_id": {
+                                "$ref": "#/$defs/story_server_91"
+                              }
+                            },
+                            "required": [
+                              "id"
+                            ],
+                            "additionalProperties": true
+                          },
+                          "omitted_fields": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "complete": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "resource_type",
+                          "resource_id",
+                          "revision",
+                          "data",
+                          "omitted_fields",
+                          "complete"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "resource_type": {
+                            "const": "pages"
+                          },
+                          "resource_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "revision": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "data": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "page_text": {
+                                "type": "string"
+                              },
+                              "page_document": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id"
+                            ],
+                            "additionalProperties": true
+                          },
+                          "omitted_fields": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "complete": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "resource_type",
+                          "resource_id",
+                          "revision",
+                          "data",
+                          "omitted_fields",
+                          "complete"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "resource_type": {
+                            "const": "conversations"
+                          },
+                          "resource_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "revision": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "data": {
+                            "title": "Conversation",
+                            "type": "object",
+                            "properties": {
+                              "fonts": {
+                                "$ref": "#/$defs/story_server_401"
+                              },
+                              "content_id": {
+                                "$ref": "#/$defs/story_server_91"
+                              },
+                              "kind": {
+                                "$ref": "#/$defs/story_server_937"
+                              },
+                              "target_id": {
+                                "$ref": "#/$defs/story_server_91"
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "statements": {
+                                "$ref": "#/$defs/story_server_938"
+                              },
+                              "title": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id"
+                            ],
+                            "additionalProperties": true
+                          },
+                          "omitted_fields": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "complete": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "resource_type",
+                          "resource_id",
+                          "revision",
+                          "data",
+                          "omitted_fields",
+                          "complete"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "resource_type": {
+                            "const": "references"
+                          },
+                          "resource_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "revision": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "data": {
+                            "title": "StudioReference",
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "target_id": {
+                                "type": "string"
+                              },
+                              "target_type": {
+                                "$ref": "#/$defs/story_server_808"
+                              }
+                            },
+                            "required": [
+                              "id"
+                            ],
+                            "additionalProperties": true
+                          },
+                          "omitted_fields": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "complete": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "resource_type",
+                          "resource_id",
+                          "revision",
+                          "data",
+                          "omitted_fields",
+                          "complete"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "resource_type": {
+                            "const": "containment_nodes"
+                          },
+                          "resource_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "revision": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "data": {
+                            "title": "ContainmentNode",
+                            "type": "object",
+                            "properties": {
+                              "content_type": {
+                                "$ref": "#/$defs/story_server_852"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "kind": {
+                                "$ref": "#/$defs/story_server_863"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "story_id": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id"
+                            ],
+                            "additionalProperties": true
+                          },
+                          "omitted_fields": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "complete": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "resource_type",
+                          "resource_id",
+                          "revision",
+                          "data",
+                          "omitted_fields",
+                          "complete"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "resource_type": {
+                            "const": "containment_records"
+                          },
+                          "resource_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "revision": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "data": {
+                            "title": "ContainmentRecord",
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "node_id": {
+                                "type": "string"
+                              },
+                              "position": {
+                                "type": "number"
+                              },
+                              "record_id": {
+                                "type": "string"
+                              },
+                              "record_type": {
+                                "$ref": "#/$defs/story_server_874"
+                              },
+                              "role": {
+                                "$ref": "#/$defs/story_server_879"
+                              },
+                              "story_id": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id"
+                            ],
+                            "additionalProperties": true
+                          },
+                          "omitted_fields": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "complete": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "resource_type",
+                          "resource_id",
+                          "revision",
+                          "data",
+                          "omitted_fields",
+                          "complete"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "image_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "next_cursor": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 2048
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "block_id",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          }
+        },
+        "required": [
+          "story_id",
+          "resolved_version",
+          "schema_profile",
+          "blocks"
+        ],
+        "additionalProperties": false,
+        "$defs": {
+          "story_server_719": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/story_server_714"
+              },
+              {
+                "$ref": "#/$defs/story_server_715"
+              },
+              {
+                "$ref": "#/$defs/story_server_716"
+              },
+              {
+                "$ref": "#/$defs/story_server_717"
+              }
+            ]
+          },
+          "story_server_714": {
+            "title": "story_server_714",
+            "type": "object",
+            "properties": {
+              "fact_id": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "const": "fact"
+              }
+            },
+            "required": [
+              "fact_id",
+              "kind"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_715": {
+            "title": "story_server_715",
+            "type": "object",
+            "properties": {
+              "action_id": {
+                "type": "string"
+              },
+              "arguments": {
+                "$ref": "#/$defs/story_server_136"
+              },
+              "kind": {
+                "type": "string",
+                "const": "action"
+              }
+            },
+            "required": [
+              "action_id",
+              "arguments",
+              "kind"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_136": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "story_server_716": {
+            "title": "story_server_716",
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "equation"
+              },
+              "output_type": {
+                "$ref": "#/$defs/story_server_726"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "output_type",
+              "source"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_726": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "string"
+              },
+              {
+                "type": "string",
+                "const": "number"
+              },
+              {
+                "type": "string",
+                "const": "bool"
+              }
+            ]
+          },
+          "story_server_717": {
+            "title": "story_server_717",
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "options"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_730": {
+            "$ref": "#/$defs/story_server_729"
+          },
+          "story_server_729": {
+            "title": "InventoryTest",
+            "type": "object",
+            "properties": {
+              "item_type_id": {
+                "type": "string"
+              },
+              "mode": {
+                "$ref": "#/$defs/story_server_735"
+              },
+              "owner_id": {
+                "type": "string"
+              },
+              "requirements": {
+                "$ref": "#/$defs/story_server_737"
+              }
+            },
+            "required": [
+              "item_type_id",
+              "mode",
+              "owner_id",
+              "requirements"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_735": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "single"
+              },
+              {
+                "type": "string",
+                "const": "bundle"
+              }
+            ]
+          },
+          "story_server_737": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/story_server_736"
+            }
+          },
+          "story_server_736": {
+            "title": "InventoryRequirement",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "item_type_id": {
+                "type": "string"
+              },
+              "quantity": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "item_type_id",
+              "quantity"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_91": {
+            "type": "string"
+          },
+          "story_server_743": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "all"
+              },
+              {
+                "type": "string",
+                "const": "any"
+              }
+            ]
+          },
+          "story_server_746": {
+            "$ref": "#/$defs/story_server_745"
+          },
+          "story_server_745": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/story_server_744"
+            }
+          },
+          "story_server_744": {
+            "title": "StateRule",
+            "type": "object",
+            "properties": {
+              "expressions": {
+                "$ref": "#/$defs/story_server_749"
+              },
+              "fact_id": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "value": {
+                "$ref": "#/$defs/story_server_765"
+              }
+            },
+            "required": [
+              "fact_id",
+              "id",
+              "value"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_749": {
+            "$ref": "#/$defs/story_server_748"
+          },
+          "story_server_748": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/story_server_747"
+            }
+          },
+          "story_server_747": {
+            "title": "FactExpression",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "predicate": {
+                "$ref": "#/$defs/story_server_762"
+              },
+              "upper": {
+                "$ref": "#/$defs/story_server_763"
+              },
+              "value": {
+                "$ref": "#/$defs/story_server_764"
+              }
+            },
+            "required": [
+              "id",
+              "predicate",
+              "value"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_762": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "eq"
+              },
+              {
+                "type": "string",
+                "const": "gte"
+              },
+              {
+                "type": "string",
+                "const": "lt"
+              },
+              {
+                "type": "string",
+                "const": "lte"
+              },
+              {
+                "type": "string",
+                "const": "range"
+              },
+              {
+                "type": "string",
+                "const": "benchmark"
+              }
+            ]
+          },
+          "story_server_763": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "story_server_764": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean",
+                "const": false
+              },
+              {
+                "type": "boolean",
+                "const": true
+              }
+            ]
+          },
+          "story_server_765": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean",
+                "const": false
+              },
+              {
+                "type": "boolean",
+                "const": true
+              },
+              {
+                "$ref": "#/$defs/story_server_136"
+              }
+            ]
+          },
+          "story_server_128": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "const": false
+              },
+              {
+                "type": "boolean",
+                "const": true
+              }
+            ]
+          },
+          "story_server_784": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "conversation"
+              },
+              {
+                "type": "string",
+                "const": "choice"
+              },
+              {
+                "type": "string",
+                "const": "inventory_branch"
+              },
+              {
+                "type": "string",
+                "const": "completion"
+              },
+              {
+                "type": "string",
+                "const": "jump"
+              },
+              {
+                "type": "string",
+                "const": "panel"
+              },
+              {
+                "type": "string",
+                "const": "terminator"
+              },
+              {
+                "type": "string",
+                "const": "branch"
+              },
+              {
+                "type": "string",
+                "const": "group"
+              },
+              {
+                "type": "string",
+                "const": "requirement"
+              },
+              {
+                "type": "string",
+                "const": "update"
+              }
+            ]
+          },
+          "story_server_786": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/story_server_785"
+            }
+          },
+          "story_server_785": {
+            "title": "StudioOption",
+            "type": "object",
+            "properties": {
+              "branch_condition": {
+                "$ref": "#/$defs/story_server_788"
+              },
+              "inventory_quantity": {
+                "$ref": "#/$defs/story_server_122"
+              },
+              "inventory_result": {
+                "$ref": "#/$defs/story_server_128"
+              },
+              "image": {
+                "$ref": "#/$defs/story_server_791"
+              },
+              "fact_id": {
+                "$ref": "#/$defs/story_server_91"
+              },
+              "conversation_id": {
+                "$ref": "#/$defs/story_server_91"
+              },
+              "conversation_target_id": {
+                "$ref": "#/$defs/story_server_91"
+              },
+              "statement": {
+                "$ref": "#/$defs/story_server_798"
+              },
+              "expressions": {
+                "$ref": "#/$defs/story_server_749"
+              },
+              "description": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "outcome": {
+                "$ref": "#/$defs/story_server_801"
+              },
+              "reference_id": {
+                "$ref": "#/$defs/story_server_91"
+              }
+            },
+            "required": [
+              "description",
+              "id",
+              "label",
+              "outcome"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_788": {
+            "$ref": "#/$defs/story_server_787"
+          },
+          "story_server_787": {
+            "title": "BranchCondition",
+            "type": "object",
+            "properties": {
+              "equation": {
+                "$ref": "#/$defs/story_server_91"
+              },
+              "is_else": {
+                "$ref": "#/$defs/story_server_128"
+              },
+              "value": {
+                "$ref": "#/$defs/story_server_91"
+              }
+            },
+            "additionalProperties": true
+          },
+          "story_server_122": {
+            "type": "number"
+          },
+          "story_server_791": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/$defs/story_server_789"
+              }
+            ]
+          },
+          "story_server_789": {
+            "title": "StudioPageImage",
+            "type": "object",
+            "properties": {
+              "catalog_id": {
+                "$ref": "#/$defs/story_server_91"
+              },
+              "maturity_level": {
+                "$ref": "#/$defs/story_server_122"
+              },
+              "alt": {
+                "type": "string"
+              },
+              "appearance": {
+                "$ref": "#/$defs/story_server_175"
+              },
+              "crop": {
+                "$ref": "#/$defs/story_server_794"
+              },
+              "aspect_ratio": {
+                "type": "number"
+              },
+              "data_uri": {
+                "type": "string"
+              },
+              "height": {
+                "$ref": "#/$defs/story_server_122"
+              },
+              "rendered_data_uri": {
+                "$ref": "#/$defs/story_server_91"
+              },
+              "width": {
+                "$ref": "#/$defs/story_server_122"
+              }
+            },
+            "required": [
+              "alt",
+              "aspect_ratio",
+              "data_uri"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_175": {
+            "$ref": "#/$defs/story_server_174"
+          },
+          "story_server_174": {
+            "title": "ImageAppearance",
+            "type": "object",
+            "properties": {
+              "crop": {
+                "type": "boolean"
+              },
+              "crop_bottom": {
+                "type": "number"
+              },
+              "crop_left": {
+                "type": "number"
+              },
+              "crop_right": {
+                "type": "number"
+              },
+              "crop_top": {
+                "type": "number"
+              },
+              "fill": {
+                "type": "boolean"
+              },
+              "fill_color": {
+                "type": "string"
+              },
+              "fit": {
+                "$ref": "#/$defs/story_server_181"
+              },
+              "height": {
+                "type": "number"
+              },
+              "max_height": {
+                "$ref": "#/$defs/story_server_122"
+              },
+              "horizontal": {
+                "$ref": "#/$defs/story_server_189"
+              },
+              "stroke": {
+                "type": "boolean"
+              },
+              "stroke_color": {
+                "type": "string"
+              },
+              "stroke_width": {
+                "type": "number"
+              },
+              "vertical": {
+                "$ref": "#/$defs/story_server_195"
+              },
+              "width": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "crop",
+              "crop_bottom",
+              "crop_left",
+              "crop_right",
+              "crop_top",
+              "fill",
+              "fill_color",
+              "height",
+              "stroke",
+              "stroke_color",
+              "stroke_width",
+              "width"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_181": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "contain"
+              },
+              {
+                "type": "string",
+                "const": "cover"
+              }
+            ]
+          },
+          "story_server_189": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "left"
+              },
+              {
+                "type": "string",
+                "const": "center"
+              },
+              {
+                "type": "string",
+                "const": "right"
+              }
+            ]
+          },
+          "story_server_195": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "center"
+              },
+              {
+                "type": "string",
+                "const": "top"
+              },
+              {
+                "type": "string",
+                "const": "bottom"
+              }
+            ]
+          },
+          "story_server_794": {
+            "$ref": "#/$defs/story_server_792"
+          },
+          "story_server_792": {
+            "title": "PercentCrop",
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "string",
+                "const": "%"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number"
+              },
+              "height": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "unit",
+              "x",
+              "y",
+              "width",
+              "height"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_798": {
+            "$ref": "#/$defs/story_server_797"
+          },
+          "story_server_797": {
+            "title": "Statement",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "person_id": {
+                "type": "string"
+              },
+              "speaker": {
+                "$ref": "#/$defs/story_server_91"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "person_id",
+              "text"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_801": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "completion"
+              },
+              {
+                "type": "string",
+                "const": "jump"
+              },
+              {
+                "type": "string",
+                "const": "terminator"
+              },
+              {
+                "type": "string",
+                "const": "continue"
+              }
+            ]
+          },
+          "story_server_137": {
+            "$ref": "#/$defs/story_server_136"
+          },
+          "story_server_401": {
+            "$ref": "#/$defs/story_server_400"
+          },
+          "story_server_400": {
+            "title": "PlayerFonts",
+            "type": "object",
+            "properties": {
+              "body": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "body"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_407": {
+            "$ref": "#/$defs/story_server_406"
+          },
+          "story_server_406": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/story_server_405"
+            }
+          },
+          "story_server_405": {
+            "title": "PlayerLayout",
+            "type": "object",
+            "properties": {
+              "config": {
+                "$ref": "#/$defs/story_server_410"
+              },
+              "player": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "config",
+              "player"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_410": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean",
+                "const": false
+              },
+              {
+                "type": "boolean",
+                "const": true
+              },
+              {
+                "$ref": "#/$defs/story_server_408"
+              },
+              {
+                "$ref": "#/$defs/story_server_409"
+              }
+            ]
+          },
+          "story_server_408": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/story_server_410"
+            }
+          },
+          "story_server_409": {
+            "title": "story_server_409",
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {
+              "$ref": "#/$defs/story_server_410"
+            }
+          },
+          "story_server_937": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "jump"
+              },
+              {
+                "type": "string",
+                "const": "statements"
+              },
+              {
+                "type": "string",
+                "const": "decision"
+              },
+              {
+                "type": "string",
+                "const": "terminal"
+              }
+            ]
+          },
+          "story_server_938": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/story_server_797"
+            }
+          },
+          "story_server_808": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "node"
+              },
+              {
+                "type": "string",
+                "const": "record"
+              }
+            ]
+          },
+          "story_server_852": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "conversation"
+              },
+              {
+                "type": "string",
+                "const": "story"
+              },
+              {
+                "type": "string",
+                "const": "fact"
+              },
+              {
+                "type": "string",
+                "const": "character"
+              },
+              {
+                "type": "string",
+                "const": "content"
+              },
+              {
+                "type": "string",
+                "const": "image"
+              },
+              {
+                "type": "string",
+                "const": "place"
+              },
+              {
+                "type": "string",
+                "const": "state"
+              }
+            ]
+          },
+          "story_server_863": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "branch"
+              },
+              {
+                "type": "string",
+                "const": "group"
+              },
+              {
+                "type": "string",
+                "const": "collection"
+              },
+              {
+                "type": "string",
+                "const": "root"
+              },
+              {
+                "type": "string",
+                "const": "sequence"
+              },
+              {
+                "type": "string",
+                "const": "stage"
+              }
+            ]
+          },
+          "story_server_874": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "conversation"
+              },
+              {
+                "type": "string",
+                "const": "fact"
+              },
+              {
+                "type": "string",
+                "const": "node"
+              },
+              {
+                "type": "string",
+                "const": "character"
+              },
+              {
+                "type": "string",
+                "const": "content"
+              },
+              {
+                "type": "string",
+                "const": "image"
+              },
+              {
+                "type": "string",
+                "const": "place"
+              },
+              {
+                "type": "string",
+                "const": "state_item"
+              },
+              {
+                "type": "string",
+                "const": "state_option"
+              },
+              {
+                "type": "string",
+                "const": "state_rule"
+              }
+            ]
+          },
+          "story_server_879": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "member"
+              },
+              {
+                "type": "string",
+                "const": "payload"
+              }
+            ]
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "x-status": "proposed-core"
+    },
+    {
+      "name": "update_blocks",
+      "title": "Update selected blocks",
+      "description": "Apply 1–50 native JSON field patches atomically to editing only. Require story and resource revisions. Reject edition/version targets, protected identity fields, invalid native content, and dangling references.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "base_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "updates": {
+            "type": "array",
+            "items": {
+              "title": "NativeBlockUpdate",
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "block_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "resource_type": {
+                      "const": "contents"
+                    },
+                    "resource_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "expected_revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "set": {
+                      "type": "object",
+                      "properties": {
+                        "branch_predicate": {
+                          "$ref": "#/$defs/story_server_719"
+                        },
+                        "inventory_test": {
+                          "$ref": "#/$defs/story_server_730"
+                        },
+                        "action_id": {
+                          "$ref": "#/$defs/story_server_91"
+                        },
+                        "conversation_id": {
+                          "$ref": "#/$defs/story_server_91"
+                        },
+                        "fact_id": {
+                          "$ref": "#/$defs/story_server_91"
+                        },
+                        "mode": {
+                          "$ref": "#/$defs/story_server_743"
+                        },
+                        "rules": {
+                          "$ref": "#/$defs/story_server_746"
+                        },
+                        "continue": {
+                          "$ref": "#/$defs/story_server_128"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "$ref": "#/$defs/story_server_784"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "$ref": "#/$defs/story_server_786"
+                        },
+                        "character_ids": {
+                          "$ref": "#/$defs/story_server_137"
+                        },
+                        "page_image": {
+                          "$ref": "#/$defs/story_server_791"
+                        },
+                        "fonts": {
+                          "$ref": "#/$defs/story_server_401"
+                        },
+                        "player_layouts": {
+                          "$ref": "#/$defs/story_server_407"
+                        },
+                        "reference_id": {
+                          "$ref": "#/$defs/story_server_91"
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false,
+                      "minProperties": 1
+                    },
+                    "unset": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "branch_predicate",
+                          "inventory_test",
+                          "action_id",
+                          "conversation_id",
+                          "fact_id",
+                          "mode",
+                          "rules",
+                          "continue",
+                          "character_ids",
+                          "page_image",
+                          "fonts",
+                          "player_layouts",
+                          "reference_id"
+                        ]
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "block_id",
+                    "resource_type",
+                    "resource_id",
+                    "expected_revision"
+                  ],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "set"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "unset"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "block_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "resource_type": {
+                      "const": "pages"
+                    },
+                    "resource_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "expected_revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "set": {
+                      "type": "object",
+                      "properties": {
+                        "page_text": {
+                          "type": "string"
+                        },
+                        "page_document": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false,
+                      "minProperties": 1
+                    },
+                    "unset": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "page_text",
+                          "page_document"
+                        ]
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "block_id",
+                    "resource_type",
+                    "resource_id",
+                    "expected_revision"
+                  ],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "set"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "unset"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "block_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "resource_type": {
+                      "const": "conversations"
+                    },
+                    "resource_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "expected_revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "set": {
+                      "type": "object",
+                      "properties": {
+                        "fonts": {
+                          "$ref": "#/$defs/story_server_401"
+                        },
+                        "content_id": {
+                          "$ref": "#/$defs/story_server_91"
+                        },
+                        "kind": {
+                          "$ref": "#/$defs/story_server_937"
+                        },
+                        "target_id": {
+                          "$ref": "#/$defs/story_server_91"
+                        },
+                        "statements": {
+                          "$ref": "#/$defs/story_server_938"
+                        },
+                        "title": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false,
+                      "minProperties": 1
+                    },
+                    "unset": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "fonts",
+                          "content_id",
+                          "kind",
+                          "target_id"
+                        ]
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "block_id",
+                    "resource_type",
+                    "resource_id",
+                    "expected_revision"
+                  ],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "set"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "unset"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "block_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "resource_type": {
+                      "const": "references"
+                    },
+                    "resource_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "expected_revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "set": {
+                      "type": "object",
+                      "properties": {
+                        "target_id": {
+                          "type": "string"
+                        },
+                        "target_type": {
+                          "$ref": "#/$defs/story_server_808"
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false,
+                      "minProperties": 1
+                    },
+                    "unset": {
+                      "type": "array",
+                      "items": {
+                        "not": {}
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "block_id",
+                    "resource_type",
+                    "resource_id",
+                    "expected_revision"
+                  ],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "set"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "unset"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "block_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "resource_type": {
+                      "const": "containment_nodes"
+                    },
+                    "resource_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "expected_revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "set": {
+                      "type": "object",
+                      "properties": {
+                        "content_type": {
+                          "$ref": "#/$defs/story_server_852"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "$ref": "#/$defs/story_server_863"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false,
+                      "minProperties": 1
+                    },
+                    "unset": {
+                      "type": "array",
+                      "items": {
+                        "not": {}
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "block_id",
+                    "resource_type",
+                    "resource_id",
+                    "expected_revision"
+                  ],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "set"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "unset"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "block_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "resource_type": {
+                      "const": "containment_records"
+                    },
+                    "resource_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "expected_revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "set": {
+                      "type": "object",
+                      "properties": {
+                        "node_id": {
+                          "type": "string"
+                        },
+                        "position": {
+                          "type": "number"
+                        },
+                        "record_id": {
+                          "type": "string"
+                        },
+                        "record_type": {
+                          "$ref": "#/$defs/story_server_874"
+                        },
+                        "role": {
+                          "$ref": "#/$defs/story_server_879"
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false,
+                      "minProperties": 1
+                    },
+                    "unset": {
+                      "type": "array",
+                      "items": {
+                        "not": {}
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "block_id",
+                    "resource_type",
+                    "resource_id",
+                    "expected_revision"
+                  ],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "set"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "unset"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 50
+          }
+        },
+        "required": [
+          "story_id",
+          "base_revision",
+          "request_id",
+          "updates"
+        ],
+        "additionalProperties": false,
+        "$defs": {
+          "story_server_719": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/story_server_714"
+              },
+              {
+                "$ref": "#/$defs/story_server_715"
+              },
+              {
+                "$ref": "#/$defs/story_server_716"
+              },
+              {
+                "$ref": "#/$defs/story_server_717"
+              }
+            ]
+          },
+          "story_server_714": {
+            "title": "story_server_714",
+            "type": "object",
+            "properties": {
+              "fact_id": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "const": "fact"
+              }
+            },
+            "required": [
+              "fact_id",
+              "kind"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_715": {
+            "title": "story_server_715",
+            "type": "object",
+            "properties": {
+              "action_id": {
+                "type": "string"
+              },
+              "arguments": {
+                "$ref": "#/$defs/story_server_136"
+              },
+              "kind": {
+                "type": "string",
+                "const": "action"
+              }
+            },
+            "required": [
+              "action_id",
+              "arguments",
+              "kind"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_136": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "story_server_716": {
+            "title": "story_server_716",
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "equation"
+              },
+              "output_type": {
+                "$ref": "#/$defs/story_server_726"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "output_type",
+              "source"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_726": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "string"
+              },
+              {
+                "type": "string",
+                "const": "number"
+              },
+              {
+                "type": "string",
+                "const": "bool"
+              }
+            ]
+          },
+          "story_server_717": {
+            "title": "story_server_717",
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "options"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_730": {
+            "$ref": "#/$defs/story_server_729"
+          },
+          "story_server_729": {
+            "title": "InventoryTest",
+            "type": "object",
+            "properties": {
+              "item_type_id": {
+                "type": "string"
+              },
+              "mode": {
+                "$ref": "#/$defs/story_server_735"
+              },
+              "owner_id": {
+                "type": "string"
+              },
+              "requirements": {
+                "$ref": "#/$defs/story_server_737"
+              }
+            },
+            "required": [
+              "item_type_id",
+              "mode",
+              "owner_id",
+              "requirements"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_735": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "single"
+              },
+              {
+                "type": "string",
+                "const": "bundle"
+              }
+            ]
+          },
+          "story_server_737": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/story_server_736"
+            }
+          },
+          "story_server_736": {
+            "title": "InventoryRequirement",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "item_type_id": {
+                "type": "string"
+              },
+              "quantity": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "item_type_id",
+              "quantity"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_91": {
+            "type": "string"
+          },
+          "story_server_743": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "all"
+              },
+              {
+                "type": "string",
+                "const": "any"
+              }
+            ]
+          },
+          "story_server_746": {
+            "$ref": "#/$defs/story_server_745"
+          },
+          "story_server_745": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/story_server_744"
+            }
+          },
+          "story_server_744": {
+            "title": "StateRule",
+            "type": "object",
+            "properties": {
+              "expressions": {
+                "$ref": "#/$defs/story_server_749"
+              },
+              "fact_id": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "value": {
+                "$ref": "#/$defs/story_server_765"
+              }
+            },
+            "required": [
+              "fact_id",
+              "id",
+              "value"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_749": {
+            "$ref": "#/$defs/story_server_748"
+          },
+          "story_server_748": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/story_server_747"
+            }
+          },
+          "story_server_747": {
+            "title": "FactExpression",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "predicate": {
+                "$ref": "#/$defs/story_server_762"
+              },
+              "upper": {
+                "$ref": "#/$defs/story_server_763"
+              },
+              "value": {
+                "$ref": "#/$defs/story_server_764"
+              }
+            },
+            "required": [
+              "id",
+              "predicate",
+              "value"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_762": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "eq"
+              },
+              {
+                "type": "string",
+                "const": "gte"
+              },
+              {
+                "type": "string",
+                "const": "lt"
+              },
+              {
+                "type": "string",
+                "const": "lte"
+              },
+              {
+                "type": "string",
+                "const": "range"
+              },
+              {
+                "type": "string",
+                "const": "benchmark"
+              }
+            ]
+          },
+          "story_server_763": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "story_server_764": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean",
+                "const": false
+              },
+              {
+                "type": "boolean",
+                "const": true
+              }
+            ]
+          },
+          "story_server_765": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean",
+                "const": false
+              },
+              {
+                "type": "boolean",
+                "const": true
+              },
+              {
+                "$ref": "#/$defs/story_server_136"
+              }
+            ]
+          },
+          "story_server_128": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "const": false
+              },
+              {
+                "type": "boolean",
+                "const": true
+              }
+            ]
+          },
+          "story_server_784": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "conversation"
+              },
+              {
+                "type": "string",
+                "const": "choice"
+              },
+              {
+                "type": "string",
+                "const": "inventory_branch"
+              },
+              {
+                "type": "string",
+                "const": "completion"
+              },
+              {
+                "type": "string",
+                "const": "jump"
+              },
+              {
+                "type": "string",
+                "const": "panel"
+              },
+              {
+                "type": "string",
+                "const": "terminator"
+              },
+              {
+                "type": "string",
+                "const": "branch"
+              },
+              {
+                "type": "string",
+                "const": "group"
+              },
+              {
+                "type": "string",
+                "const": "requirement"
+              },
+              {
+                "type": "string",
+                "const": "update"
+              }
+            ]
+          },
+          "story_server_786": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/story_server_785"
+            }
+          },
+          "story_server_785": {
+            "title": "StudioOption",
+            "type": "object",
+            "properties": {
+              "branch_condition": {
+                "$ref": "#/$defs/story_server_788"
+              },
+              "inventory_quantity": {
+                "$ref": "#/$defs/story_server_122"
+              },
+              "inventory_result": {
+                "$ref": "#/$defs/story_server_128"
+              },
+              "image": {
+                "$ref": "#/$defs/story_server_791"
+              },
+              "fact_id": {
+                "$ref": "#/$defs/story_server_91"
+              },
+              "conversation_id": {
+                "$ref": "#/$defs/story_server_91"
+              },
+              "conversation_target_id": {
+                "$ref": "#/$defs/story_server_91"
+              },
+              "statement": {
+                "$ref": "#/$defs/story_server_798"
+              },
+              "expressions": {
+                "$ref": "#/$defs/story_server_749"
+              },
+              "description": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "outcome": {
+                "$ref": "#/$defs/story_server_801"
+              },
+              "reference_id": {
+                "$ref": "#/$defs/story_server_91"
+              }
+            },
+            "required": [
+              "description",
+              "id",
+              "label",
+              "outcome"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_788": {
+            "$ref": "#/$defs/story_server_787"
+          },
+          "story_server_787": {
+            "title": "BranchCondition",
+            "type": "object",
+            "properties": {
+              "equation": {
+                "$ref": "#/$defs/story_server_91"
+              },
+              "is_else": {
+                "$ref": "#/$defs/story_server_128"
+              },
+              "value": {
+                "$ref": "#/$defs/story_server_91"
+              }
+            },
+            "additionalProperties": true
+          },
+          "story_server_122": {
+            "type": "number"
+          },
+          "story_server_791": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/$defs/story_server_789"
+              }
+            ]
+          },
+          "story_server_789": {
+            "title": "StudioPageImage",
+            "type": "object",
+            "properties": {
+              "catalog_id": {
+                "$ref": "#/$defs/story_server_91"
+              },
+              "maturity_level": {
+                "$ref": "#/$defs/story_server_122"
+              },
+              "alt": {
+                "type": "string"
+              },
+              "appearance": {
+                "$ref": "#/$defs/story_server_175"
+              },
+              "crop": {
+                "$ref": "#/$defs/story_server_794"
+              },
+              "aspect_ratio": {
+                "type": "number"
+              },
+              "data_uri": {
+                "type": "string"
+              },
+              "height": {
+                "$ref": "#/$defs/story_server_122"
+              },
+              "rendered_data_uri": {
+                "$ref": "#/$defs/story_server_91"
+              },
+              "width": {
+                "$ref": "#/$defs/story_server_122"
+              }
+            },
+            "required": [
+              "alt",
+              "aspect_ratio",
+              "data_uri"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_175": {
+            "$ref": "#/$defs/story_server_174"
+          },
+          "story_server_174": {
+            "title": "ImageAppearance",
+            "type": "object",
+            "properties": {
+              "crop": {
+                "type": "boolean"
+              },
+              "crop_bottom": {
+                "type": "number"
+              },
+              "crop_left": {
+                "type": "number"
+              },
+              "crop_right": {
+                "type": "number"
+              },
+              "crop_top": {
+                "type": "number"
+              },
+              "fill": {
+                "type": "boolean"
+              },
+              "fill_color": {
+                "type": "string"
+              },
+              "fit": {
+                "$ref": "#/$defs/story_server_181"
+              },
+              "height": {
+                "type": "number"
+              },
+              "max_height": {
+                "$ref": "#/$defs/story_server_122"
+              },
+              "horizontal": {
+                "$ref": "#/$defs/story_server_189"
+              },
+              "stroke": {
+                "type": "boolean"
+              },
+              "stroke_color": {
+                "type": "string"
+              },
+              "stroke_width": {
+                "type": "number"
+              },
+              "vertical": {
+                "$ref": "#/$defs/story_server_195"
+              },
+              "width": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "crop",
+              "crop_bottom",
+              "crop_left",
+              "crop_right",
+              "crop_top",
+              "fill",
+              "fill_color",
+              "height",
+              "stroke",
+              "stroke_color",
+              "stroke_width",
+              "width"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_181": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "contain"
+              },
+              {
+                "type": "string",
+                "const": "cover"
+              }
+            ]
+          },
+          "story_server_189": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "left"
+              },
+              {
+                "type": "string",
+                "const": "center"
+              },
+              {
+                "type": "string",
+                "const": "right"
+              }
+            ]
+          },
+          "story_server_195": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "center"
+              },
+              {
+                "type": "string",
+                "const": "top"
+              },
+              {
+                "type": "string",
+                "const": "bottom"
+              }
+            ]
+          },
+          "story_server_794": {
+            "$ref": "#/$defs/story_server_792"
+          },
+          "story_server_792": {
+            "title": "PercentCrop",
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "string",
+                "const": "%"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number"
+              },
+              "height": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "unit",
+              "x",
+              "y",
+              "width",
+              "height"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_798": {
+            "$ref": "#/$defs/story_server_797"
+          },
+          "story_server_797": {
+            "title": "Statement",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "person_id": {
+                "type": "string"
+              },
+              "speaker": {
+                "$ref": "#/$defs/story_server_91"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "person_id",
+              "text"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_801": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "completion"
+              },
+              {
+                "type": "string",
+                "const": "jump"
+              },
+              {
+                "type": "string",
+                "const": "terminator"
+              },
+              {
+                "type": "string",
+                "const": "continue"
+              }
+            ]
+          },
+          "story_server_137": {
+            "$ref": "#/$defs/story_server_136"
+          },
+          "story_server_401": {
+            "$ref": "#/$defs/story_server_400"
+          },
+          "story_server_400": {
+            "title": "PlayerFonts",
+            "type": "object",
+            "properties": {
+              "body": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "body"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_407": {
+            "$ref": "#/$defs/story_server_406"
+          },
+          "story_server_406": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/story_server_405"
+            }
+          },
+          "story_server_405": {
+            "title": "PlayerLayout",
+            "type": "object",
+            "properties": {
+              "config": {
+                "$ref": "#/$defs/story_server_410"
+              },
+              "player": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "config",
+              "player"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_410": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean",
+                "const": false
+              },
+              {
+                "type": "boolean",
+                "const": true
+              },
+              {
+                "$ref": "#/$defs/story_server_408"
+              },
+              {
+                "$ref": "#/$defs/story_server_409"
+              }
+            ]
+          },
+          "story_server_408": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/story_server_410"
+            }
+          },
+          "story_server_409": {
+            "title": "story_server_409",
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {
+              "$ref": "#/$defs/story_server_410"
+            }
+          },
+          "story_server_937": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "jump"
+              },
+              {
+                "type": "string",
+                "const": "statements"
+              },
+              {
+                "type": "string",
+                "const": "decision"
+              },
+              {
+                "type": "string",
+                "const": "terminal"
+              }
+            ]
+          },
+          "story_server_938": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/story_server_797"
+            }
+          },
+          "story_server_808": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "node"
+              },
+              {
+                "type": "string",
+                "const": "record"
+              }
+            ]
+          },
+          "story_server_852": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "conversation"
+              },
+              {
+                "type": "string",
+                "const": "story"
+              },
+              {
+                "type": "string",
+                "const": "fact"
+              },
+              {
+                "type": "string",
+                "const": "character"
+              },
+              {
+                "type": "string",
+                "const": "content"
+              },
+              {
+                "type": "string",
+                "const": "image"
+              },
+              {
+                "type": "string",
+                "const": "place"
+              },
+              {
+                "type": "string",
+                "const": "state"
+              }
+            ]
+          },
+          "story_server_863": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "branch"
+              },
+              {
+                "type": "string",
+                "const": "group"
+              },
+              {
+                "type": "string",
+                "const": "collection"
+              },
+              {
+                "type": "string",
+                "const": "root"
+              },
+              {
+                "type": "string",
+                "const": "sequence"
+              },
+              {
+                "type": "string",
+                "const": "stage"
+              }
+            ]
+          },
+          "story_server_874": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "conversation"
+              },
+              {
+                "type": "string",
+                "const": "fact"
+              },
+              {
+                "type": "string",
+                "const": "node"
+              },
+              {
+                "type": "string",
+                "const": "character"
+              },
+              {
+                "type": "string",
+                "const": "content"
+              },
+              {
+                "type": "string",
+                "const": "image"
+              },
+              {
+                "type": "string",
+                "const": "place"
+              },
+              {
+                "type": "string",
+                "const": "state_item"
+              },
+              {
+                "type": "string",
+                "const": "state_option"
+              },
+              {
+                "type": "string",
+                "const": "state_rule"
+              }
+            ]
+          },
+          "story_server_879": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "member"
+              },
+              {
+                "type": "string",
+                "const": "payload"
+              }
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "editing_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "updated_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "deleted_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "affected_block_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "block_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "field": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "story_id",
+          "editing_revision",
+          "request_id",
+          "updated_ids",
+          "deleted_ids",
+          "affected_block_ids",
+          "warnings"
+        ],
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "x-status": "proposed-core"
+    },
+    {
+      "name": "delete_blocks",
+      "title": "Soft-delete selected blocks",
+      "description": "Soft-delete 1–50 editing placements atomically. Preserve the journal and historical editions. Reject dangling incoming jumps; do not cascade-delete shared conversations or payloads.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "base_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "expected_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "id",
+                "expected_revision"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 50
+          }
+        },
+        "required": [
+          "story_id",
+          "base_revision",
+          "request_id",
+          "blocks"
+        ],
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "editing_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "updated_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "deleted_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "affected_block_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "block_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "field": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "story_id",
+          "editing_revision",
+          "request_id",
+          "updated_ids",
+          "deleted_ids",
+          "affected_block_ids",
+          "warnings"
+        ],
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "x-status": "proposed-core"
+    },
+    {
+      "name": "create_branch_edition",
+      "title": "Capture a named edition",
+      "description": "Capture the expected editing revision server-side into a new immutable, unpublished named edition. The branch is a snapshot, not a second editable workspace. Do not publish it or change live.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "base_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "story_id",
+          "base_revision",
+          "request_id",
+          "name"
+        ],
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "edition": {
+            "title": "EditionSummary",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "name": {
+                "type": "string"
+              },
+              "created_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "source_editing_revision": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "live",
+                  "unpublished",
+                  "past"
+                ]
+              },
+              "publication_status": {
+                "type": "string",
+                "enum": [
+                  "unpublished",
+                  "published",
+                  "withdrawn"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "created_at",
+              "source_editing_revision",
+              "state",
+              "publication_status"
+            ],
+            "additionalProperties": false
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "story_id",
+          "edition",
+          "request_id"
+        ],
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "x-status": "proposed-core"
+    },
+    {
+      "name": "list_editions",
+      "title": "List live and historical editions",
+      "description": "List immutable edition summaries, newest first. Identify live, unpublished and past editions. Report editing separately because it is mutable.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        },
+        "required": [
+          "story_id"
+        ],
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "live_edition_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "editing_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "editions": {
+            "type": "array",
+            "items": {
+              "title": "EditionSummary",
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "source_editing_revision": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "live",
+                    "unpublished",
+                    "past"
+                  ]
+                },
+                "publication_status": {
+                  "type": "string",
+                  "enum": [
+                    "unpublished",
+                    "published",
+                    "withdrawn"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "created_at",
+                "source_editing_revision",
+                "state",
+                "publication_status"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2048
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "story_id",
+          "live_edition_id",
+          "editing_revision",
+          "editions",
+          "next_cursor"
+        ],
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "x-status": "proposed-core"
+    },
+    {
+      "name": "preview_flow",
+      "title": "Read a flow preview",
+      "description": "Render one flow as read-only Markdown or sanitized HTML. No player execution or write-back translation. Optional IDs label every block. Pagination pins the same edition/revision.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "live",
+                  "editing"
+                ]
+              },
+              {
+                "type": "string",
+                "format": "uuid"
+              }
+            ],
+            "default": "live"
+          },
+          "flow_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "markdown",
+              "html"
+            ],
+            "default": "markdown"
+          },
+          "include_ids": {
+            "type": "boolean",
+            "default": false
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "max_characters": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 20000,
+            "default": 10000
+          }
+        },
+        "required": [
+          "story_id",
+          "flow_id"
+        ],
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "resolved_version": {
+            "type": "object",
+            "properties": {
+              "requested": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "live",
+                      "editing"
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                ],
+                "default": "live"
+              },
+              "edition_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "editing_revision": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "requested",
+              "edition_id",
+              "editing_revision"
+            ],
+            "additionalProperties": false
+          },
+          "schema_profile": {
+            "const": "studio-containment-v3"
+          },
+          "flow_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "markdown",
+              "html"
+            ]
+          },
+          "content": {
+            "type": "string"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2048
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "block_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "field": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "story_id",
+          "resolved_version",
+          "schema_profile",
+          "flow_id",
+          "format",
+          "content",
+          "next_cursor",
+          "truncated",
+          "warnings"
+        ],
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "x-status": "proposed-core"
+    },
+    {
+      "name": "create_blocks",
+      "title": "Create native blocks",
+      "description": "Optional extension. Create native content and placements in editing, using client references for IDs assigned within the atomic batch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "base_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "client_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "parent_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "before_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "content": {
+                  "title": "StudioContent",
+                  "type": "object",
+                  "properties": {
+                    "branch_predicate": {
+                      "$ref": "#/$defs/story_server_719"
+                    },
+                    "inventory_test": {
+                      "$ref": "#/$defs/story_server_730"
+                    },
+                    "action_id": {
+                      "$ref": "#/$defs/story_server_91"
+                    },
+                    "conversation_id": {
+                      "$ref": "#/$defs/story_server_91"
+                    },
+                    "fact_id": {
+                      "$ref": "#/$defs/story_server_91"
+                    },
+                    "mode": {
+                      "$ref": "#/$defs/story_server_743"
+                    },
+                    "rules": {
+                      "$ref": "#/$defs/story_server_746"
+                    },
+                    "continue": {
+                      "$ref": "#/$defs/story_server_128"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "$ref": "#/$defs/story_server_784"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "options": {
+                      "$ref": "#/$defs/story_server_786"
+                    },
+                    "character_ids": {
+                      "$ref": "#/$defs/story_server_137"
+                    },
+                    "page_image": {
+                      "$ref": "#/$defs/story_server_791"
+                    },
+                    "page_text": {
+                      "$ref": "#/$defs/story_server_91"
+                    },
+                    "page_document": {
+                      "$ref": "#/$defs/story_server_91"
+                    },
+                    "fonts": {
+                      "$ref": "#/$defs/story_server_401"
+                    },
+                    "player_layouts": {
+                      "$ref": "#/$defs/story_server_407"
+                    },
+                    "reference_id": {
+                      "$ref": "#/$defs/story_server_91"
+                    }
+                  },
+                  "required": [
+                    "description",
+                    "kind",
+                    "name",
+                    "title",
+                    "options"
+                  ],
+                  "additionalProperties": false
+                },
+                "conversation": {
+                  "title": "Conversation",
+                  "type": "object",
+                  "properties": {
+                    "fonts": {
+                      "$ref": "#/$defs/story_server_401"
+                    },
+                    "content_id": {
+                      "$ref": "#/$defs/story_server_91"
+                    },
+                    "kind": {
+                      "$ref": "#/$defs/story_server_937"
+                    },
+                    "target_id": {
+                      "$ref": "#/$defs/story_server_91"
+                    },
+                    "statements": {
+                      "$ref": "#/$defs/story_server_938"
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "statements",
+                    "title"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "client_ref",
+                "parent_id",
+                "content"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 50
+          }
+        },
+        "required": [
+          "story_id",
+          "base_revision",
+          "request_id",
+          "blocks"
+        ],
+        "additionalProperties": false,
+        "$defs": {
+          "story_server_719": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/story_server_714"
+              },
+              {
+                "$ref": "#/$defs/story_server_715"
+              },
+              {
+                "$ref": "#/$defs/story_server_716"
+              },
+              {
+                "$ref": "#/$defs/story_server_717"
+              }
+            ]
+          },
+          "story_server_714": {
+            "title": "story_server_714",
+            "type": "object",
+            "properties": {
+              "fact_id": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "const": "fact"
+              }
+            },
+            "required": [
+              "fact_id",
+              "kind"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_715": {
+            "title": "story_server_715",
+            "type": "object",
+            "properties": {
+              "action_id": {
+                "type": "string"
+              },
+              "arguments": {
+                "$ref": "#/$defs/story_server_136"
+              },
+              "kind": {
+                "type": "string",
+                "const": "action"
+              }
+            },
+            "required": [
+              "action_id",
+              "arguments",
+              "kind"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_136": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "story_server_716": {
+            "title": "story_server_716",
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "equation"
+              },
+              "output_type": {
+                "$ref": "#/$defs/story_server_726"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "output_type",
+              "source"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_726": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "string"
+              },
+              {
+                "type": "string",
+                "const": "number"
+              },
+              {
+                "type": "string",
+                "const": "bool"
+              }
+            ]
+          },
+          "story_server_717": {
+            "title": "story_server_717",
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "options"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_730": {
+            "$ref": "#/$defs/story_server_729"
+          },
+          "story_server_729": {
+            "title": "InventoryTest",
+            "type": "object",
+            "properties": {
+              "item_type_id": {
+                "type": "string"
+              },
+              "mode": {
+                "$ref": "#/$defs/story_server_735"
+              },
+              "owner_id": {
+                "type": "string"
+              },
+              "requirements": {
+                "$ref": "#/$defs/story_server_737"
+              }
+            },
+            "required": [
+              "item_type_id",
+              "mode",
+              "owner_id",
+              "requirements"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_735": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "single"
+              },
+              {
+                "type": "string",
+                "const": "bundle"
+              }
+            ]
+          },
+          "story_server_737": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/story_server_736"
+            }
+          },
+          "story_server_736": {
+            "title": "InventoryRequirement",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "item_type_id": {
+                "type": "string"
+              },
+              "quantity": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "item_type_id",
+              "quantity"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_91": {
+            "type": "string"
+          },
+          "story_server_743": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "all"
+              },
+              {
+                "type": "string",
+                "const": "any"
+              }
+            ]
+          },
+          "story_server_746": {
+            "$ref": "#/$defs/story_server_745"
+          },
+          "story_server_745": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/story_server_744"
+            }
+          },
+          "story_server_744": {
+            "title": "StateRule",
+            "type": "object",
+            "properties": {
+              "expressions": {
+                "$ref": "#/$defs/story_server_749"
+              },
+              "fact_id": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "value": {
+                "$ref": "#/$defs/story_server_765"
+              }
+            },
+            "required": [
+              "fact_id",
+              "id",
+              "value"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_749": {
+            "$ref": "#/$defs/story_server_748"
+          },
+          "story_server_748": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/story_server_747"
+            }
+          },
+          "story_server_747": {
+            "title": "FactExpression",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "predicate": {
+                "$ref": "#/$defs/story_server_762"
+              },
+              "upper": {
+                "$ref": "#/$defs/story_server_763"
+              },
+              "value": {
+                "$ref": "#/$defs/story_server_764"
+              }
+            },
+            "required": [
+              "id",
+              "predicate",
+              "value"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_762": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "eq"
+              },
+              {
+                "type": "string",
+                "const": "gte"
+              },
+              {
+                "type": "string",
+                "const": "lt"
+              },
+              {
+                "type": "string",
+                "const": "lte"
+              },
+              {
+                "type": "string",
+                "const": "range"
+              },
+              {
+                "type": "string",
+                "const": "benchmark"
+              }
+            ]
+          },
+          "story_server_763": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "story_server_764": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean",
+                "const": false
+              },
+              {
+                "type": "boolean",
+                "const": true
+              }
+            ]
+          },
+          "story_server_765": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean",
+                "const": false
+              },
+              {
+                "type": "boolean",
+                "const": true
+              },
+              {
+                "$ref": "#/$defs/story_server_136"
+              }
+            ]
+          },
+          "story_server_128": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "const": false
+              },
+              {
+                "type": "boolean",
+                "const": true
+              }
+            ]
+          },
+          "story_server_784": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "conversation"
+              },
+              {
+                "type": "string",
+                "const": "choice"
+              },
+              {
+                "type": "string",
+                "const": "inventory_branch"
+              },
+              {
+                "type": "string",
+                "const": "completion"
+              },
+              {
+                "type": "string",
+                "const": "jump"
+              },
+              {
+                "type": "string",
+                "const": "panel"
+              },
+              {
+                "type": "string",
+                "const": "terminator"
+              },
+              {
+                "type": "string",
+                "const": "branch"
+              },
+              {
+                "type": "string",
+                "const": "group"
+              },
+              {
+                "type": "string",
+                "const": "requirement"
+              },
+              {
+                "type": "string",
+                "const": "update"
+              }
+            ]
+          },
+          "story_server_786": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/story_server_785"
+            }
+          },
+          "story_server_785": {
+            "title": "StudioOption",
+            "type": "object",
+            "properties": {
+              "branch_condition": {
+                "$ref": "#/$defs/story_server_788"
+              },
+              "inventory_quantity": {
+                "$ref": "#/$defs/story_server_122"
+              },
+              "inventory_result": {
+                "$ref": "#/$defs/story_server_128"
+              },
+              "image": {
+                "$ref": "#/$defs/story_server_791"
+              },
+              "fact_id": {
+                "$ref": "#/$defs/story_server_91"
+              },
+              "conversation_id": {
+                "$ref": "#/$defs/story_server_91"
+              },
+              "conversation_target_id": {
+                "$ref": "#/$defs/story_server_91"
+              },
+              "statement": {
+                "$ref": "#/$defs/story_server_798"
+              },
+              "expressions": {
+                "$ref": "#/$defs/story_server_749"
+              },
+              "description": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "outcome": {
+                "$ref": "#/$defs/story_server_801"
+              },
+              "reference_id": {
+                "$ref": "#/$defs/story_server_91"
+              }
+            },
+            "required": [
+              "description",
+              "id",
+              "label",
+              "outcome"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_788": {
+            "$ref": "#/$defs/story_server_787"
+          },
+          "story_server_787": {
+            "title": "BranchCondition",
+            "type": "object",
+            "properties": {
+              "equation": {
+                "$ref": "#/$defs/story_server_91"
+              },
+              "is_else": {
+                "$ref": "#/$defs/story_server_128"
+              },
+              "value": {
+                "$ref": "#/$defs/story_server_91"
+              }
+            },
+            "additionalProperties": true
+          },
+          "story_server_122": {
+            "type": "number"
+          },
+          "story_server_791": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/$defs/story_server_789"
+              }
+            ]
+          },
+          "story_server_789": {
+            "title": "StudioPageImage",
+            "type": "object",
+            "properties": {
+              "catalog_id": {
+                "$ref": "#/$defs/story_server_91"
+              },
+              "maturity_level": {
+                "$ref": "#/$defs/story_server_122"
+              },
+              "alt": {
+                "type": "string"
+              },
+              "appearance": {
+                "$ref": "#/$defs/story_server_175"
+              },
+              "crop": {
+                "$ref": "#/$defs/story_server_794"
+              },
+              "aspect_ratio": {
+                "type": "number"
+              },
+              "data_uri": {
+                "type": "string"
+              },
+              "height": {
+                "$ref": "#/$defs/story_server_122"
+              },
+              "rendered_data_uri": {
+                "$ref": "#/$defs/story_server_91"
+              },
+              "width": {
+                "$ref": "#/$defs/story_server_122"
+              }
+            },
+            "required": [
+              "alt",
+              "aspect_ratio",
+              "data_uri"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_175": {
+            "$ref": "#/$defs/story_server_174"
+          },
+          "story_server_174": {
+            "title": "ImageAppearance",
+            "type": "object",
+            "properties": {
+              "crop": {
+                "type": "boolean"
+              },
+              "crop_bottom": {
+                "type": "number"
+              },
+              "crop_left": {
+                "type": "number"
+              },
+              "crop_right": {
+                "type": "number"
+              },
+              "crop_top": {
+                "type": "number"
+              },
+              "fill": {
+                "type": "boolean"
+              },
+              "fill_color": {
+                "type": "string"
+              },
+              "fit": {
+                "$ref": "#/$defs/story_server_181"
+              },
+              "height": {
+                "type": "number"
+              },
+              "max_height": {
+                "$ref": "#/$defs/story_server_122"
+              },
+              "horizontal": {
+                "$ref": "#/$defs/story_server_189"
+              },
+              "stroke": {
+                "type": "boolean"
+              },
+              "stroke_color": {
+                "type": "string"
+              },
+              "stroke_width": {
+                "type": "number"
+              },
+              "vertical": {
+                "$ref": "#/$defs/story_server_195"
+              },
+              "width": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "crop",
+              "crop_bottom",
+              "crop_left",
+              "crop_right",
+              "crop_top",
+              "fill",
+              "fill_color",
+              "height",
+              "stroke",
+              "stroke_color",
+              "stroke_width",
+              "width"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_181": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "contain"
+              },
+              {
+                "type": "string",
+                "const": "cover"
+              }
+            ]
+          },
+          "story_server_189": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "left"
+              },
+              {
+                "type": "string",
+                "const": "center"
+              },
+              {
+                "type": "string",
+                "const": "right"
+              }
+            ]
+          },
+          "story_server_195": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "center"
+              },
+              {
+                "type": "string",
+                "const": "top"
+              },
+              {
+                "type": "string",
+                "const": "bottom"
+              }
+            ]
+          },
+          "story_server_794": {
+            "$ref": "#/$defs/story_server_792"
+          },
+          "story_server_792": {
+            "title": "PercentCrop",
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "string",
+                "const": "%"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number"
+              },
+              "height": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "unit",
+              "x",
+              "y",
+              "width",
+              "height"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_798": {
+            "$ref": "#/$defs/story_server_797"
+          },
+          "story_server_797": {
+            "title": "Statement",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "person_id": {
+                "type": "string"
+              },
+              "speaker": {
+                "$ref": "#/$defs/story_server_91"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "person_id",
+              "text"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_801": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "completion"
+              },
+              {
+                "type": "string",
+                "const": "jump"
+              },
+              {
+                "type": "string",
+                "const": "terminator"
+              },
+              {
+                "type": "string",
+                "const": "continue"
+              }
+            ]
+          },
+          "story_server_137": {
+            "$ref": "#/$defs/story_server_136"
+          },
+          "story_server_401": {
+            "$ref": "#/$defs/story_server_400"
+          },
+          "story_server_400": {
+            "title": "PlayerFonts",
+            "type": "object",
+            "properties": {
+              "body": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "body"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_407": {
+            "$ref": "#/$defs/story_server_406"
+          },
+          "story_server_406": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/story_server_405"
+            }
+          },
+          "story_server_405": {
+            "title": "PlayerLayout",
+            "type": "object",
+            "properties": {
+              "config": {
+                "$ref": "#/$defs/story_server_410"
+              },
+              "player": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "config",
+              "player"
+            ],
+            "additionalProperties": true
+          },
+          "story_server_410": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean",
+                "const": false
+              },
+              {
+                "type": "boolean",
+                "const": true
+              },
+              {
+                "$ref": "#/$defs/story_server_408"
+              },
+              {
+                "$ref": "#/$defs/story_server_409"
+              }
+            ]
+          },
+          "story_server_408": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/story_server_410"
+            }
+          },
+          "story_server_409": {
+            "title": "story_server_409",
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {
+              "$ref": "#/$defs/story_server_410"
+            }
+          },
+          "story_server_937": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "jump"
+              },
+              {
+                "type": "string",
+                "const": "statements"
+              },
+              {
+                "type": "string",
+                "const": "decision"
+              },
+              {
+                "type": "string",
+                "const": "terminal"
+              }
+            ]
+          },
+          "story_server_938": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/story_server_797"
+            }
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "editing_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "created": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "client_ref": {
+                  "type": "string"
+                },
+                "block_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "content_id": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "required": [
+                "client_ref",
+                "block_id",
+                "content_id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "story_id",
+          "editing_revision",
+          "request_id",
+          "created"
+        ],
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "x-status": "proposed-optional-extension"
+    },
+    {
+      "name": "move_blocks",
+      "title": "Move or reorder blocks",
+      "description": "Optional extension. Move editing placements without copying payloads. Reject cycles, incompatible parents, stale order, and invalid positions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "base_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "moves": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "block_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "expected_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "parent_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "before_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "block_id",
+                "expected_revision",
+                "parent_id",
+                "before_id"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 50
+          }
+        },
+        "required": [
+          "story_id",
+          "base_revision",
+          "request_id",
+          "moves"
+        ],
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "editing_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "updated_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "deleted_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "affected_block_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "block_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "field": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "story_id",
+          "editing_revision",
+          "request_id",
+          "updated_ids",
+          "deleted_ids",
+          "affected_block_ids",
+          "warnings"
+        ],
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "x-status": "proposed-optional-extension"
+    }
+  ],
+  "components": {
+    "schemas": {
+      "StructureItem": {
+        "title": "StoryStructureItem",
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StructureItem"
+            }
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "content_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "jumps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "reference_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "target_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "target_type": {
+                  "type": "string",
+                  "enum": [
+                    "node",
+                    "record"
+                  ]
+                },
+                "resolved": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "reference_id",
+                "target_id",
+                "target_type",
+                "resolved"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "children",
+          "id",
+          "kind",
+          "name",
+          "title",
+          "parent_id",
+          "position",
+          "content_id",
+          "jumps"
+        ],
+        "additionalProperties": false
+      },
+      "story_server_719": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/story_server_714"
+          },
+          {
+            "$ref": "#/components/schemas/story_server_715"
+          },
+          {
+            "$ref": "#/components/schemas/story_server_716"
+          },
+          {
+            "$ref": "#/components/schemas/story_server_717"
+          }
+        ]
+      },
+      "story_server_714": {
+        "title": "story_server_714",
+        "type": "object",
+        "properties": {
+          "fact_id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "const": "fact"
+          }
+        },
+        "required": [
+          "fact_id",
+          "kind"
+        ],
+        "additionalProperties": true
+      },
+      "story_server_715": {
+        "title": "story_server_715",
+        "type": "object",
+        "properties": {
+          "action_id": {
+            "type": "string"
+          },
+          "arguments": {
+            "$ref": "#/components/schemas/story_server_136"
+          },
+          "kind": {
+            "type": "string",
+            "const": "action"
+          }
+        },
+        "required": [
+          "action_id",
+          "arguments",
+          "kind"
+        ],
+        "additionalProperties": true
+      },
+      "story_server_136": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "story_server_716": {
+        "title": "story_server_716",
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "equation"
+          },
+          "output_type": {
+            "$ref": "#/components/schemas/story_server_726"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "output_type",
+          "source"
+        ],
+        "additionalProperties": true
+      },
+      "story_server_726": {
+        "anyOf": [
+          {
+            "type": "string",
+            "const": "string"
+          },
+          {
+            "type": "string",
+            "const": "number"
+          },
+          {
+            "type": "string",
+            "const": "bool"
+          }
+        ]
+      },
+      "story_server_717": {
+        "title": "story_server_717",
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "options"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "additionalProperties": true
+      },
+      "story_server_730": {
+        "$ref": "#/components/schemas/story_server_729"
+      },
+      "story_server_729": {
+        "title": "InventoryTest",
+        "type": "object",
+        "properties": {
+          "item_type_id": {
+            "type": "string"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/story_server_735"
+          },
+          "owner_id": {
+            "type": "string"
+          },
+          "requirements": {
+            "$ref": "#/components/schemas/story_server_737"
+          }
+        },
+        "required": [
+          "item_type_id",
+          "mode",
+          "owner_id",
+          "requirements"
+        ],
+        "additionalProperties": true
+      },
+      "story_server_735": {
+        "anyOf": [
+          {
+            "type": "string",
+            "const": "single"
+          },
+          {
+            "type": "string",
+            "const": "bundle"
+          }
+        ]
+      },
+      "story_server_737": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/story_server_736"
+        }
+      },
+      "story_server_736": {
+        "title": "InventoryRequirement",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "item_type_id": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "item_type_id",
+          "quantity"
+        ],
+        "additionalProperties": true
+      },
+      "story_server_91": {
+        "type": "string"
+      },
+      "story_server_743": {
+        "anyOf": [
+          {
+            "type": "string",
+            "const": "all"
+          },
+          {
+            "type": "string",
+            "const": "any"
+          }
+        ]
+      },
+      "story_server_746": {
+        "$ref": "#/components/schemas/story_server_745"
+      },
+      "story_server_745": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/story_server_744"
+        }
+      },
+      "story_server_744": {
+        "title": "StateRule",
+        "type": "object",
+        "properties": {
+          "expressions": {
+            "$ref": "#/components/schemas/story_server_749"
+          },
+          "fact_id": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "value": {
+            "$ref": "#/components/schemas/story_server_765"
+          }
+        },
+        "required": [
+          "fact_id",
+          "id",
+          "value"
+        ],
+        "additionalProperties": true
+      },
+      "story_server_749": {
+        "$ref": "#/components/schemas/story_server_748"
+      },
+      "story_server_748": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/story_server_747"
+        }
+      },
+      "story_server_747": {
+        "title": "FactExpression",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "predicate": {
+            "$ref": "#/components/schemas/story_server_762"
+          },
+          "upper": {
+            "$ref": "#/components/schemas/story_server_763"
+          },
+          "value": {
+            "$ref": "#/components/schemas/story_server_764"
+          }
+        },
+        "required": [
+          "id",
+          "predicate",
+          "value"
+        ],
+        "additionalProperties": true
+      },
+      "story_server_762": {
+        "anyOf": [
+          {
+            "type": "string",
+            "const": "eq"
+          },
+          {
+            "type": "string",
+            "const": "gte"
+          },
+          {
+            "type": "string",
+            "const": "lt"
+          },
+          {
+            "type": "string",
+            "const": "lte"
+          },
+          {
+            "type": "string",
+            "const": "range"
+          },
+          {
+            "type": "string",
+            "const": "benchmark"
+          }
+        ]
+      },
+      "story_server_763": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "story_server_764": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean",
+            "const": false
+          },
+          {
+            "type": "boolean",
+            "const": true
+          }
+        ]
+      },
+      "story_server_765": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean",
+            "const": false
+          },
+          {
+            "type": "boolean",
+            "const": true
+          },
+          {
+            "$ref": "#/components/schemas/story_server_136"
+          }
+        ]
+      },
+      "story_server_128": {
+        "anyOf": [
+          {
+            "type": "boolean",
+            "const": false
+          },
+          {
+            "type": "boolean",
+            "const": true
+          }
+        ]
+      },
+      "story_server_784": {
+        "anyOf": [
+          {
+            "type": "string",
+            "const": "conversation"
+          },
+          {
+            "type": "string",
+            "const": "choice"
+          },
+          {
+            "type": "string",
+            "const": "inventory_branch"
+          },
+          {
+            "type": "string",
+            "const": "completion"
+          },
+          {
+            "type": "string",
+            "const": "jump"
+          },
+          {
+            "type": "string",
+            "const": "panel"
+          },
+          {
+            "type": "string",
+            "const": "terminator"
+          },
+          {
+            "type": "string",
+            "const": "branch"
+          },
+          {
+            "type": "string",
+            "const": "group"
+          },
+          {
+            "type": "string",
+            "const": "requirement"
+          },
+          {
+            "type": "string",
+            "const": "update"
+          }
+        ]
+      },
+      "story_server_786": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/story_server_785"
+        }
+      },
+      "story_server_785": {
+        "title": "StudioOption",
+        "type": "object",
+        "properties": {
+          "branch_condition": {
+            "$ref": "#/components/schemas/story_server_788"
+          },
+          "inventory_quantity": {
+            "$ref": "#/components/schemas/story_server_122"
+          },
+          "inventory_result": {
+            "$ref": "#/components/schemas/story_server_128"
+          },
+          "image": {
+            "$ref": "#/components/schemas/story_server_791"
+          },
+          "fact_id": {
+            "$ref": "#/components/schemas/story_server_91"
+          },
+          "conversation_id": {
+            "$ref": "#/components/schemas/story_server_91"
+          },
+          "conversation_target_id": {
+            "$ref": "#/components/schemas/story_server_91"
+          },
+          "statement": {
+            "$ref": "#/components/schemas/story_server_798"
+          },
+          "expressions": {
+            "$ref": "#/components/schemas/story_server_749"
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/story_server_801"
+          },
+          "reference_id": {
+            "$ref": "#/components/schemas/story_server_91"
+          }
+        },
+        "required": [
+          "description",
+          "id",
+          "label",
+          "outcome"
+        ],
+        "additionalProperties": true
+      },
+      "story_server_788": {
+        "$ref": "#/components/schemas/story_server_787"
+      },
+      "story_server_787": {
+        "title": "BranchCondition",
+        "type": "object",
+        "properties": {
+          "equation": {
+            "$ref": "#/components/schemas/story_server_91"
+          },
+          "is_else": {
+            "$ref": "#/components/schemas/story_server_128"
+          },
+          "value": {
+            "$ref": "#/components/schemas/story_server_91"
+          }
+        },
+        "additionalProperties": true
+      },
+      "story_server_122": {
+        "type": "number"
+      },
+      "story_server_791": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "$ref": "#/components/schemas/story_server_789"
+          }
+        ]
+      },
+      "story_server_789": {
+        "title": "StudioPageImage",
+        "type": "object",
+        "properties": {
+          "catalog_id": {
+            "$ref": "#/components/schemas/story_server_91"
+          },
+          "maturity_level": {
+            "$ref": "#/components/schemas/story_server_122"
+          },
+          "alt": {
+            "type": "string"
+          },
+          "appearance": {
+            "$ref": "#/components/schemas/story_server_175"
+          },
+          "crop": {
+            "$ref": "#/components/schemas/story_server_794"
+          },
+          "aspect_ratio": {
+            "type": "number"
+          },
+          "data_uri": {
+            "type": "string"
+          },
+          "height": {
+            "$ref": "#/components/schemas/story_server_122"
+          },
+          "rendered_data_uri": {
+            "$ref": "#/components/schemas/story_server_91"
+          },
+          "width": {
+            "$ref": "#/components/schemas/story_server_122"
+          }
+        },
+        "required": [
+          "alt",
+          "aspect_ratio",
+          "data_uri"
+        ],
+        "additionalProperties": true
+      },
+      "story_server_175": {
+        "$ref": "#/components/schemas/story_server_174"
+      },
+      "story_server_174": {
+        "title": "ImageAppearance",
+        "type": "object",
+        "properties": {
+          "crop": {
+            "type": "boolean"
+          },
+          "crop_bottom": {
+            "type": "number"
+          },
+          "crop_left": {
+            "type": "number"
+          },
+          "crop_right": {
+            "type": "number"
+          },
+          "crop_top": {
+            "type": "number"
+          },
+          "fill": {
+            "type": "boolean"
+          },
+          "fill_color": {
+            "type": "string"
+          },
+          "fit": {
+            "$ref": "#/components/schemas/story_server_181"
+          },
+          "height": {
+            "type": "number"
+          },
+          "max_height": {
+            "$ref": "#/components/schemas/story_server_122"
+          },
+          "horizontal": {
+            "$ref": "#/components/schemas/story_server_189"
+          },
+          "stroke": {
+            "type": "boolean"
+          },
+          "stroke_color": {
+            "type": "string"
+          },
+          "stroke_width": {
+            "type": "number"
+          },
+          "vertical": {
+            "$ref": "#/components/schemas/story_server_195"
+          },
+          "width": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "crop",
+          "crop_bottom",
+          "crop_left",
+          "crop_right",
+          "crop_top",
+          "fill",
+          "fill_color",
+          "height",
+          "stroke",
+          "stroke_color",
+          "stroke_width",
+          "width"
+        ],
+        "additionalProperties": true
+      },
+      "story_server_181": {
+        "anyOf": [
+          {
+            "type": "string",
+            "const": "contain"
+          },
+          {
+            "type": "string",
+            "const": "cover"
+          }
+        ]
+      },
+      "story_server_189": {
+        "anyOf": [
+          {
+            "type": "string",
+            "const": "left"
+          },
+          {
+            "type": "string",
+            "const": "center"
+          },
+          {
+            "type": "string",
+            "const": "right"
+          }
+        ]
+      },
+      "story_server_195": {
+        "anyOf": [
+          {
+            "type": "string",
+            "const": "center"
+          },
+          {
+            "type": "string",
+            "const": "top"
+          },
+          {
+            "type": "string",
+            "const": "bottom"
+          }
+        ]
+      },
+      "story_server_794": {
+        "$ref": "#/components/schemas/story_server_792"
+      },
+      "story_server_792": {
+        "title": "PercentCrop",
+        "type": "object",
+        "properties": {
+          "unit": {
+            "type": "string",
+            "const": "%"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "width": {
+            "type": "number"
+          },
+          "height": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "unit",
+          "x",
+          "y",
+          "width",
+          "height"
+        ],
+        "additionalProperties": true
+      },
+      "story_server_798": {
+        "$ref": "#/components/schemas/story_server_797"
+      },
+      "story_server_797": {
+        "title": "Statement",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "person_id": {
+            "type": "string"
+          },
+          "speaker": {
+            "$ref": "#/components/schemas/story_server_91"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "person_id",
+          "text"
+        ],
+        "additionalProperties": true
+      },
+      "story_server_801": {
+        "anyOf": [
+          {
+            "type": "string",
+            "const": "completion"
+          },
+          {
+            "type": "string",
+            "const": "jump"
+          },
+          {
+            "type": "string",
+            "const": "terminator"
+          },
+          {
+            "type": "string",
+            "const": "continue"
+          }
+        ]
+      },
+      "story_server_137": {
+        "$ref": "#/components/schemas/story_server_136"
+      },
+      "story_server_401": {
+        "$ref": "#/components/schemas/story_server_400"
+      },
+      "story_server_400": {
+        "title": "PlayerFonts",
+        "type": "object",
+        "properties": {
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "additionalProperties": true
+      },
+      "story_server_407": {
+        "$ref": "#/components/schemas/story_server_406"
+      },
+      "story_server_406": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/story_server_405"
+        }
+      },
+      "story_server_405": {
+        "title": "PlayerLayout",
+        "type": "object",
+        "properties": {
+          "config": {
+            "$ref": "#/components/schemas/story_server_410"
+          },
+          "player": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "config",
+          "player"
+        ],
+        "additionalProperties": true
+      },
+      "story_server_410": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean",
+            "const": false
+          },
+          {
+            "type": "boolean",
+            "const": true
+          },
+          {
+            "$ref": "#/components/schemas/story_server_408"
+          },
+          {
+            "$ref": "#/components/schemas/story_server_409"
+          }
+        ]
+      },
+      "story_server_408": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/story_server_410"
+        }
+      },
+      "story_server_409": {
+        "title": "story_server_409",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": {
+          "$ref": "#/components/schemas/story_server_410"
+        }
+      },
+      "story_server_937": {
+        "anyOf": [
+          {
+            "type": "string",
+            "const": "jump"
+          },
+          {
+            "type": "string",
+            "const": "statements"
+          },
+          {
+            "type": "string",
+            "const": "decision"
+          },
+          {
+            "type": "string",
+            "const": "terminal"
+          }
+        ]
+      },
+      "story_server_938": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/story_server_797"
+        }
+      },
+      "story_server_808": {
+        "anyOf": [
+          {
+            "type": "string",
+            "const": "node"
+          },
+          {
+            "type": "string",
+            "const": "record"
+          }
+        ]
+      },
+      "story_server_852": {
+        "anyOf": [
+          {
+            "type": "string",
+            "const": "conversation"
+          },
+          {
+            "type": "string",
+            "const": "story"
+          },
+          {
+            "type": "string",
+            "const": "fact"
+          },
+          {
+            "type": "string",
+            "const": "character"
+          },
+          {
+            "type": "string",
+            "const": "content"
+          },
+          {
+            "type": "string",
+            "const": "image"
+          },
+          {
+            "type": "string",
+            "const": "place"
+          },
+          {
+            "type": "string",
+            "const": "state"
+          }
+        ]
+      },
+      "story_server_863": {
+        "anyOf": [
+          {
+            "type": "string",
+            "const": "branch"
+          },
+          {
+            "type": "string",
+            "const": "group"
+          },
+          {
+            "type": "string",
+            "const": "collection"
+          },
+          {
+            "type": "string",
+            "const": "root"
+          },
+          {
+            "type": "string",
+            "const": "sequence"
+          },
+          {
+            "type": "string",
+            "const": "stage"
+          }
+        ]
+      },
+      "story_server_874": {
+        "anyOf": [
+          {
+            "type": "string",
+            "const": "conversation"
+          },
+          {
+            "type": "string",
+            "const": "fact"
+          },
+          {
+            "type": "string",
+            "const": "node"
+          },
+          {
+            "type": "string",
+            "const": "character"
+          },
+          {
+            "type": "string",
+            "const": "content"
+          },
+          {
+            "type": "string",
+            "const": "image"
+          },
+          {
+            "type": "string",
+            "const": "place"
+          },
+          {
+            "type": "string",
+            "const": "state_item"
+          },
+          {
+            "type": "string",
+            "const": "state_option"
+          },
+          {
+            "type": "string",
+            "const": "state_rule"
+          }
+        ]
+      },
+      "story_server_879": {
+        "anyOf": [
+          {
+            "type": "string",
+            "const": "member"
+          },
+          {
+            "type": "string",
+            "const": "payload"
+          }
+        ]
+      }
+    }
+  },
+  "errors": [
+    "invalid_request",
+    "unauthenticated",
+    "forbidden",
+    "story_not_found",
+    "edition_not_found",
+    "live_edition_missing",
+    "content_not_found",
+    "revision_conflict",
+    "request_id_conflict",
+    "edition_immutable",
+    "invalid_native_content",
+    "invalid_reference",
+    "duplicate_name",
+    "structure_too_large",
+    "response_too_large",
+    "rate_limited",
+    "temporarily_unavailable",
+    "unsupported_schema"
+  ]
+}

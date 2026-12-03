@@ -7,9 +7,16 @@
     "dev": "vitepress dev docs --host 127.0.0.1",
     "build": "vitepress build docs",
     "preview": "vitepress preview docs --host 127.0.0.1",
-    "check": "node scripts/check-content.mjs"
+    "check": "node scripts/check-content.mjs && node scripts/check-api.mjs",
+    "reference:build": "node scripts/build-reference.mjs"
   },
   "devDependencies": {
+    "@apidevtools/swagger-parser": "^13.1.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "json-schema-faker": "^0.6.4",
+    "json-schema-to-typescript": "^16.0.0",
+    "typescript": "^6.0.3",
     "vitepress": "1.6.4",
     "vue": "3.5.46"
   }

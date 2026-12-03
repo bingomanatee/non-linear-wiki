@@ -1,0 +1,118 @@
+[
+  {
+    "id": "server_SessionController_command",
+    "valid": true
+  },
+  {
+    "id": "server_StateTypesController_save",
+    "valid": true
+  },
+  {
+    "id": "server_ConversationAiController_generate",
+    "valid": true
+  },
+  {
+    "id": "server_CharacterAiController_generate",
+    "valid": true
+  },
+  {
+    "id": "server_StagingAssistController_generate",
+    "valid": true
+  },
+  {
+    "id": "server_AssistController_generate",
+    "valid": true
+  },
+  {
+    "id": "server_ConditionsController_save",
+    "valid": true
+  },
+  {
+    "id": "server_RelationshipsController_save_configuration",
+    "valid": true
+  },
+  {
+    "id": "server_RelationshipsController_reputation",
+    "valid": true
+  },
+  {
+    "id": "server_RelationshipsController_save",
+    "valid": true
+  },
+  {
+    "id": "server_CharactersController_create",
+    "valid": true
+  },
+  {
+    "id": "server_CharactersController_save",
+    "valid": true
+  },
+  {
+    "id": "server_ConversationsController_create",
+    "valid": true
+  },
+  {
+    "id": "server_ConversationsController_save",
+    "valid": true
+  },
+  {
+    "id": "server_ReviewMessagesController_send",
+    "valid": true
+  },
+  {
+    "id": "server_ReviewMessagesController_block",
+    "valid": true
+  },
+  {
+    "id": "server_EditionsController_privacy",
+    "valid": true
+  },
+  {
+    "id": "server_EditionsController_save_access",
+    "valid": true
+  },
+  {
+    "id": "server_PlaythroughController_open",
+    "valid": true
+  },
+  {
+    "id": "server_PlaythroughController_save",
+    "valid": true
+  },
+  {
+    "id": "server_CommentsController_send",
+    "valid": true
+  },
+  {
+    "id": "server_CreationPortraitController_generate",
+    "valid": true
+  },
+  {
+    "id": "server_StoryStatesController_save",
+    "valid": true
+  },
+  {
+    "id": "server_StoryStatesController_analyze",
+    "valid": true
+  },
+  {
+    "id": "server_ImageInputController_generate",
+    "valid": true
+  },
+  {
+    "id": "server_ImageRecordsController_create",
+    "valid": true
+  },
+  {
+    "id": "server_ImageRecordsController_write",
+    "valid": true
+  },
+  {
+    "id": "server_ImageRecordsController_lease",
+    "valid": true
+  },
+  {
+    "id": "server_ImageRecordsController_generate",
+    "valid": true
+  }
+]

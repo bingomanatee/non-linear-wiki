@@ -1,0 +1,4343 @@
+[
+  {
+    "operation_id": "server_SessionController_command",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/playthroughs/00000000-0000-4000-8000-000000000001/context",
+      "body": {
+        "checkpoint_id": "00000000-0000-4000-8000-000000000001",
+        "command_id": "00000000-0000-4000-8000-000000000001",
+        "kind": "resume",
+        "playthrough_number": 1
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": null
+    }
+  },
+  {
+    "operation_id": "server_SessionController_history",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/playthroughs/00000000-0000-4000-8000-000000000001/context/history/00000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "content": {
+          "editor_state": "{\"root\":{\"type\":\"root\",\"version\":1,\"format\":\"\",\"indent\":0,\"direction\":null,\"children\":[{\"type\":\"paragraph\",\"version\":1,\"format\":\"\",\"indent\":0,\"direction\":null,\"textFormat\":0,\"textStyle\":\"\",\"children\":[{\"type\":\"text\",\"version\":1,\"text\":\"Welcome to the valley.\",\"detail\":0,\"format\":0,\"mode\":\"normal\",\"style\":\"\"}]}]}}",
+          "root_id": "00000000-0000-4000-8000-000000000001",
+          "root_title": "Arrival"
+        },
+        "conversations": {}
+      }
+    }
+  },
+  {
+    "operation_id": "server_StateTypesController_list",
+    "request": {
+      "method": "GET",
+      "path": "/state-types"
+    },
+    "response": {
+      "status": 200,
+      "body": []
+    }
+  },
+  {
+    "operation_id": "server_StateTypesController_save",
+    "request": {
+      "method": "POST",
+      "path": "/state-types",
+      "body": {
+        "id": "00000000-0000-4000-8000-000000000200",
+        "name": "readiness",
+        "start_value_id": "00000000-0000-4000-8000-000000000201",
+        "state_values": [
+          {
+            "id": "00000000-0000-4000-8000-000000000201",
+            "name": "ready",
+            "key": "ready"
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Arrival",
+        "start_value_id": "00000000-0000-4000-8000-000000000001",
+        "state_values": []
+      }
+    }
+  },
+  {
+    "operation_id": "server_ContentIndexController_read",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/content-index"
+    },
+    "response": {
+      "status": 200,
+      "body": []
+    }
+  },
+  {
+    "operation_id": "server_ContentIndexController_pages",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/content-index/pages"
+    },
+    "response": {
+      "status": 200,
+      "body": []
+    }
+  },
+  {
+    "operation_id": "server_ContentIndexController_appearances",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/content-index/chapters/00000000-0000-4000-8000-000000000001/appearances"
+    },
+    "response": {
+      "status": 200,
+      "body": []
+    }
+  },
+  {
+    "operation_id": "server_ContentIndexController_info",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/content-index/info/00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "description": "The reader arrives in the valley.",
+        "title": "Arrival",
+        "usages": []
+      }
+    }
+  },
+  {
+    "operation_id": "server_ContentIndexController_match",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/content-index/match",
+      "body": {
+        "query": "arrival",
+        "items": []
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "ids": []
+      }
+    }
+  },
+  {
+    "operation_id": "server_ContentIndexController_search",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/content-index/search",
+      "query": {
+        "query": {},
+        "offset": {},
+        "sort": {}
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "offset": 0,
+        "page_size": 0,
+        "results": [],
+        "total": 0
+      }
+    }
+  },
+  {
+    "operation_id": "server_ConversationAiController_generate",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/conversations/assist/generate",
+      "body": {
+        "conversation": {
+          "name": "Arrival",
+          "links": [
+            {
+              "id": "00000000-0000-4000-8000-000000000104",
+              "source": "00000000-0000-4000-8000-000000000101",
+              "target": "00000000-0000-4000-8000-000000000102",
+              "source_handle": "responses"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000105",
+              "source": "00000000-0000-4000-8000-000000000102",
+              "target": "00000000-0000-4000-8000-000000000103",
+              "source_handle": "responses"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "00000000-0000-4000-8000-000000000101",
+              "kind": "entry",
+              "character_id": null,
+              "position": {
+                "x": 0,
+                "y": 0
+              },
+              "text": ""
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000102",
+              "kind": "statement",
+              "character_id": null,
+              "isNarration": true,
+              "position": {
+                "x": 200,
+                "y": 0
+              },
+              "text": "{\"root\":{\"type\":\"root\",\"version\":1,\"format\":\"\",\"indent\":0,\"direction\":null,\"children\":[{\"type\":\"paragraph\",\"version\":1,\"format\":\"\",\"indent\":0,\"direction\":null,\"textFormat\":0,\"textStyle\":\"\",\"children\":[{\"type\":\"text\",\"version\":1,\"text\":\"Welcome to the valley.\",\"detail\":0,\"format\":0,\"mode\":\"normal\",\"style\":\"\"}]}]}}"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000103",
+              "kind": "end",
+              "character_id": null,
+              "position": {
+                "x": 400,
+                "y": 0
+              },
+              "text": ""
+            }
+          ]
+        },
+        "prompt": "Add a brief welcoming response.",
+        "source_id": "00000000-0000-4000-8000-000000000102"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "conversation": {
+          "links": [],
+          "name": "Arrival",
+          "nodes": []
+        },
+        "usage": {}
+      }
+    }
+  },
+  {
+    "operation_id": "server_CharacterAiController_generate",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/characters/generate",
+      "body": {
+        "character": {},
+        "prompt": "example"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "character": {
+          "abilities": [],
+          "description": "The reader arrives in the valley.",
+          "image_for_authors_only": false,
+          "image_id": "00000000-0000-4000-8000-000000000001",
+          "name": "Arrival",
+          "regard": {
+            "affinity": 0,
+            "allegiance": 0,
+            "trust": 0
+          },
+          "traits": {
+            "body": 0,
+            "mind": 0,
+            "speed": 0,
+            "status": 0,
+            "will": 0
+          }
+        },
+        "usage": {
+          "charged_credits": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "remaining_credits": 0,
+          "total_tokens": 0,
+          "unlimited": false
+        }
+      }
+    }
+  },
+  {
+    "operation_id": "server_StagingAssistController_generate",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/assist/staging",
+      "body": {
+        "action": "check_flow",
+        "board_id": "00000000-0000-4000-8000-000000000001",
+        "document": {
+          "story_id": "00000000-0000-4000-8000-000000000001"
+        },
+        "request": "example"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "proposal": {
+          "advice": "example",
+          "facts": [],
+          "flows": []
+        },
+        "usage": {}
+      }
+    }
+  },
+  {
+    "operation_id": "server_AssistController_generate",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/assist/generate",
+      "body": {
+        "selected_ids": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "request": "example",
+        "tone": "example",
+        "min_sections": 1,
+        "max_sections": 1,
+        "content_size": "short"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "usage": {
+          "charged_credits": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "remaining_credits": 0,
+          "total_tokens": 0,
+          "unlimited": false
+        },
+        "draft_id": "00000000-0000-4000-8000-000000000001",
+        "sections": [],
+        "links": []
+      }
+    }
+  },
+  {
+    "operation_id": "server_AssistController_apply",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/assist/apply",
+      "body": {
+        "draft_id": "00000000-0000-4000-8000-000000000001"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "blocks": [],
+        "links": []
+      }
+    }
+  },
+  {
+    "operation_id": "server_ConditionsController_read",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/conditions/00000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "groups": [],
+        "id": "00000000-0000-4000-8000-000000000001",
+        "subject_kind": "state",
+        "dependencies": {
+          "characters": [],
+          "conversations": [],
+          "embedded_states": [],
+          "states": []
+        }
+      }
+    }
+  },
+  {
+    "operation_id": "server_ConditionsController_remove",
+    "request": {
+      "method": "DELETE",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/conditions/00000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": {}
+      }
+    }
+  },
+  {
+    "operation_id": "server_ConditionsController_save",
+    "request": {
+      "method": "PUT",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/conditions/00000000-0000-4000-8000-000000000001",
+      "body": {
+        "groups": [],
+        "id": "00000000-0000-4000-8000-000000000001",
+        "subject_kind": "achievement"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "groups": [],
+        "id": "00000000-0000-4000-8000-000000000001",
+        "subject_kind": "state",
+        "dependencies": {
+          "characters": [],
+          "conversations": [],
+          "embedded_states": [],
+          "states": []
+        }
+      }
+    }
+  },
+  {
+    "operation_id": "server_ConditionsController_usages",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/conditions/00000000-0000-4000-8000-000000000001/usages"
+    },
+    "response": {
+      "status": 200,
+      "body": []
+    }
+  },
+  {
+    "operation_id": "server_RelationshipsController_read",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/relationships"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "characters": [],
+        "relationships": [],
+        "reputations": [],
+        "notes": {}
+      }
+    }
+  },
+  {
+    "operation_id": "server_RelationshipsController_configuration",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/relationships/configuration"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "configuration": {
+          "reciprocal_reputation": false,
+          "include_qualities": false,
+          "individual_avatar_presets": false,
+          "use_reputations": false,
+          "allow_strangers": false,
+          "avatars_aware": false
+        },
+        "avatar_ids": {}
+      }
+    }
+  },
+  {
+    "operation_id": "server_RelationshipsController_save_configuration",
+    "request": {
+      "method": "PUT",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/relationships/configuration",
+      "body": {
+        "include_qualities": false,
+        "individual_avatar_presets": false,
+        "use_reputations": false,
+        "allow_strangers": false,
+        "avatars_aware": false
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "reciprocal_reputation": false,
+        "include_qualities": false,
+        "individual_avatar_presets": false,
+        "use_reputations": false,
+        "allow_strangers": false,
+        "avatars_aware": false
+      }
+    }
+  },
+  {
+    "operation_id": "server_RelationshipsController_reputation",
+    "request": {
+      "method": "PUT",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/relationships/reputation/00000000-0000-4000-8000-000000000001",
+      "body": {
+        "appraisal": {
+          "characteristics": {},
+          "regard": 0,
+          "stability": 0
+        }
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "appraisal": {
+          "characteristics": {},
+          "regard": 0,
+          "stability": 0
+        },
+        "subject_id": "00000000-0000-4000-8000-000000000001"
+      }
+    }
+  },
+  {
+    "operation_id": "server_RelationshipsController_behavior",
+    "request": {
+      "method": "PUT",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/relationships/00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000001/behavior",
+      "body": {
+        "behavior_regard": 0
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "observer_id": "00000000-0000-4000-8000-000000000001",
+        "subject_id": "00000000-0000-4000-8000-000000000001",
+        "behavior_regard": 0
+      }
+    }
+  },
+  {
+    "operation_id": "server_RelationshipsController_notes",
+    "request": {
+      "method": "PUT",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/relationships/00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000001/notes",
+      "body": {
+        "notes": "example"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "observer_id": "00000000-0000-4000-8000-000000000001",
+        "subject_id": "00000000-0000-4000-8000-000000000001",
+        "notes": "example"
+      }
+    }
+  },
+  {
+    "operation_id": "server_RelationshipsController_save",
+    "request": {
+      "method": "PUT",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/relationships/00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000001",
+      "body": {
+        "appraisal": null,
+        "mode": "default"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "observer_id": "00000000-0000-4000-8000-000000000001",
+        "subject_id": "00000000-0000-4000-8000-000000000001",
+        "appraisal": null,
+        "mode": "default"
+      }
+    }
+  },
+  {
+    "operation_id": "server_CharactersController_list",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/characters"
+    },
+    "response": {
+      "status": 200,
+      "body": []
+    }
+  },
+  {
+    "operation_id": "server_CharactersController_create",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/characters",
+      "body": {
+        "description": "The reader arrives in the valley.",
+        "image_id": "00000000-0000-4000-8000-000000000001",
+        "name": "Arrival",
+        "regard": {
+          "affinity": 0,
+          "allegiance": 0,
+          "trust": 0
+        },
+        "traits": {
+          "body": 0,
+          "mind": 0,
+          "speed": 0,
+          "status": 0,
+          "will": 0
+        }
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {}
+    }
+  },
+  {
+    "operation_id": "server_CharactersController_read",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/characters/00000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {}
+    }
+  },
+  {
+    "operation_id": "server_CharactersController_save",
+    "request": {
+      "method": "PUT",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/characters/00000000-0000-4000-8000-000000000001",
+      "body": {
+        "description": "The reader arrives in the valley.",
+        "image_id": "00000000-0000-4000-8000-000000000001",
+        "name": "Arrival",
+        "regard": {
+          "affinity": 0,
+          "allegiance": 0,
+          "trust": 0
+        },
+        "traits": {
+          "body": 0,
+          "mind": 0,
+          "speed": 0,
+          "status": 0,
+          "will": 0
+        }
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {}
+    }
+  },
+  {
+    "operation_id": "server_CharactersController_remove",
+    "request": {
+      "method": "DELETE",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/characters/00000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "00000000-0000-4000-8000-000000000001"
+      }
+    }
+  },
+  {
+    "operation_id": "server_CharactersController_convert",
+    "request": {
+      "method": "PUT",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/characters/00000000-0000-4000-8000-000000000001/playability",
+      "body": {
+        "is_avatar": false
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {}
+    }
+  },
+  {
+    "operation_id": "server_ConversationsController_list",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/conversations"
+    },
+    "response": {
+      "status": 200,
+      "body": []
+    }
+  },
+  {
+    "operation_id": "server_ConversationsController_create",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/conversations",
+      "body": {
+        "name": "Arrival",
+        "links": [
+          {
+            "id": "00000000-0000-4000-8000-000000000104",
+            "source": "00000000-0000-4000-8000-000000000101",
+            "target": "00000000-0000-4000-8000-000000000102",
+            "source_handle": "responses"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000105",
+            "source": "00000000-0000-4000-8000-000000000102",
+            "target": "00000000-0000-4000-8000-000000000103",
+            "source_handle": "responses"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "00000000-0000-4000-8000-000000000101",
+            "kind": "entry",
+            "character_id": null,
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "text": ""
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000102",
+            "kind": "statement",
+            "character_id": null,
+            "isNarration": true,
+            "position": {
+              "x": 200,
+              "y": 0
+            },
+            "text": "{\"root\":{\"type\":\"root\",\"version\":1,\"format\":\"\",\"indent\":0,\"direction\":null,\"children\":[{\"type\":\"paragraph\",\"version\":1,\"format\":\"\",\"indent\":0,\"direction\":null,\"textFormat\":0,\"textStyle\":\"\",\"children\":[{\"type\":\"text\",\"version\":1,\"text\":\"Welcome to the valley.\",\"detail\":0,\"format\":0,\"mode\":\"normal\",\"style\":\"\"}]}]}}"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000103",
+            "kind": "end",
+            "character_id": null,
+            "position": {
+              "x": 400,
+              "y": 0
+            },
+            "text": ""
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "links": [],
+        "name": "Arrival",
+        "nodes": [],
+        "id": "00000000-0000-4000-8000-000000000001",
+        "story_id": "00000000-0000-4000-8000-000000000001",
+        "dependencies": {
+          "characters": [],
+          "conversations": [],
+          "embedded_states": [],
+          "states": []
+        }
+      }
+    }
+  },
+  {
+    "operation_id": "server_ConversationsController_play",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/conversations/play"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "characters": [],
+        "conversations": []
+      }
+    }
+  },
+  {
+    "operation_id": "server_ConversationsController_read",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/conversations/00000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "links": [],
+        "name": "Arrival",
+        "nodes": [],
+        "id": "00000000-0000-4000-8000-000000000001",
+        "story_id": "00000000-0000-4000-8000-000000000001",
+        "dependencies": {
+          "characters": [],
+          "conversations": [],
+          "embedded_states": [],
+          "states": []
+        }
+      }
+    }
+  },
+  {
+    "operation_id": "server_ConversationsController_save",
+    "request": {
+      "method": "PUT",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/conversations/00000000-0000-4000-8000-000000000001",
+      "body": {
+        "name": "Arrival",
+        "links": [
+          {
+            "id": "00000000-0000-4000-8000-000000000104",
+            "source": "00000000-0000-4000-8000-000000000101",
+            "target": "00000000-0000-4000-8000-000000000102",
+            "source_handle": "responses"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000105",
+            "source": "00000000-0000-4000-8000-000000000102",
+            "target": "00000000-0000-4000-8000-000000000103",
+            "source_handle": "responses"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "00000000-0000-4000-8000-000000000101",
+            "kind": "entry",
+            "character_id": null,
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "text": ""
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000102",
+            "kind": "statement",
+            "character_id": null,
+            "isNarration": true,
+            "position": {
+              "x": 200,
+              "y": 0
+            },
+            "text": "{\"root\":{\"type\":\"root\",\"version\":1,\"format\":\"\",\"indent\":0,\"direction\":null,\"children\":[{\"type\":\"paragraph\",\"version\":1,\"format\":\"\",\"indent\":0,\"direction\":null,\"textFormat\":0,\"textStyle\":\"\",\"children\":[{\"type\":\"text\",\"version\":1,\"text\":\"Welcome to the valley.\",\"detail\":0,\"format\":0,\"mode\":\"normal\",\"style\":\"\"}]}]}}"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000103",
+            "kind": "end",
+            "character_id": null,
+            "position": {
+              "x": 400,
+              "y": 0
+            },
+            "text": ""
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "links": [],
+        "name": "Arrival",
+        "nodes": [],
+        "id": "00000000-0000-4000-8000-000000000001",
+        "story_id": "00000000-0000-4000-8000-000000000001",
+        "dependencies": {
+          "characters": [],
+          "conversations": [],
+          "embedded_states": [],
+          "states": []
+        }
+      }
+    }
+  },
+  {
+    "operation_id": "server_ConversationsController_remove",
+    "request": {
+      "method": "DELETE",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/conversations/00000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "00000000-0000-4000-8000-000000000001"
+      }
+    }
+  },
+  {
+    "operation_id": "server_ConversationsController_layout",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/conversations/00000000-0000-4000-8000-000000000001/layout"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "can_undo": false,
+        "can_redo": false
+      }
+    }
+  },
+  {
+    "operation_id": "server_ConversationsController_restore",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/conversations/00000000-0000-4000-8000-000000000001/layout/00000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "links": [],
+        "name": "Arrival",
+        "nodes": [],
+        "id": "00000000-0000-4000-8000-000000000001",
+        "story_id": "00000000-0000-4000-8000-000000000001",
+        "dependencies": {
+          "characters": [],
+          "conversations": [],
+          "embedded_states": [],
+          "states": []
+        }
+      }
+    }
+  },
+  {
+    "operation_id": "server_ConversationsController_duplicate",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/conversations/00000000-0000-4000-8000-000000000001/duplicate"
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "links": [],
+        "name": "Arrival",
+        "nodes": [],
+        "id": "00000000-0000-4000-8000-000000000001",
+        "story_id": "00000000-0000-4000-8000-000000000001",
+        "dependencies": {
+          "characters": [],
+          "conversations": [],
+          "embedded_states": [],
+          "states": []
+        }
+      }
+    }
+  },
+  {
+    "operation_id": "server_ConversationsController_read_statement",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/conversations/00000000-0000-4000-8000-000000000001/nodes/00000000-0000-4000-8000-000000000001/text"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "text": "{\"root\":{\"type\":\"root\",\"version\":1,\"format\":\"\",\"indent\":0,\"direction\":null,\"children\":[{\"type\":\"paragraph\",\"version\":1,\"format\":\"\",\"indent\":0,\"direction\":null,\"textFormat\":0,\"textStyle\":\"\",\"children\":[{\"type\":\"text\",\"version\":1,\"text\":\"Welcome to the valley.\",\"detail\":0,\"format\":0,\"mode\":\"normal\",\"style\":\"\"}]}]}}"
+      }
+    }
+  },
+  {
+    "operation_id": "server_ConversationsController_save_statement",
+    "request": {
+      "method": "PUT",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/conversations/00000000-0000-4000-8000-000000000001/nodes/00000000-0000-4000-8000-000000000001/text",
+      "body": {
+        "expected_text": "example",
+        "text": "{\"root\":{\"type\":\"root\",\"version\":1,\"format\":\"\",\"indent\":0,\"direction\":null,\"children\":[{\"type\":\"paragraph\",\"version\":1,\"format\":\"\",\"indent\":0,\"direction\":null,\"textFormat\":0,\"textStyle\":\"\",\"children\":[{\"type\":\"text\",\"version\":1,\"text\":\"Welcome to the valley.\",\"detail\":0,\"format\":0,\"mode\":\"normal\",\"style\":\"\"}]}]}}"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "text": "{\"root\":{\"type\":\"root\",\"version\":1,\"format\":\"\",\"indent\":0,\"direction\":null,\"children\":[{\"type\":\"paragraph\",\"version\":1,\"format\":\"\",\"indent\":0,\"direction\":null,\"textFormat\":0,\"textStyle\":\"\",\"children\":[{\"type\":\"text\",\"version\":1,\"text\":\"Welcome to the valley.\",\"detail\":0,\"format\":0,\"mode\":\"normal\",\"style\":\"\"}]}]}}"
+      }
+    }
+  },
+  {
+    "operation_id": "server_ReviewMessagesController_list",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/review-messages"
+    },
+    "response": {
+      "status": 200,
+      "body": []
+    }
+  },
+  {
+    "operation_id": "server_ReviewMessagesController_send",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/editions/00000000-0000-4000-8000-000000000001/review-messages",
+      "body": {
+        "body": "example",
+        "kind": "comment"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": null
+    }
+  },
+  {
+    "operation_id": "server_ReviewMessagesController_edition_messages",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/editions/00000000-0000-4000-8000-000000000001/review-messages"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": [],
+        "next_cursor": {}
+      }
+    }
+  },
+  {
+    "operation_id": "server_ReviewMessagesController_block",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/editions/00000000-0000-4000-8000-000000000001/block",
+      "body": {
+        "body": "example"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": null
+    }
+  },
+  {
+    "operation_id": "server_ReviewMessagesController_remove_action",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/editions/00000000-0000-4000-8000-000000000001/review-messages/00000000-0000-4000-8000-000000000001/remove"
+    },
+    "response": {
+      "status": 201,
+      "body": null
+    }
+  },
+  {
+    "operation_id": "server_EditionOutlineController_outline",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/editions/00000000-0000-4000-8000-000000000001/outline"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "edition_id": "00000000-0000-4000-8000-000000000001",
+        "audience_rating": {},
+        "maturity_level": {},
+        "status": {},
+        "graph": {
+          "approved_at": "example",
+          "blocks": {
+            "length": 0,
+            "__@unscopables@152": {}
+          },
+          "links": []
+        },
+        "number": {},
+        "previous_number": {},
+        "story_id": "00000000-0000-4000-8000-000000000001",
+        "title": "Arrival",
+        "changed_ids": [],
+        "removed": []
+      }
+    }
+  },
+  {
+    "operation_id": "server_EditionOutlineController_preview",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/editions/00000000-0000-4000-8000-000000000001/preview/00000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "conversations": {
+          "characters": [],
+          "conversations": []
+        },
+        "document": null,
+        "documents": {},
+        "graph": {
+          "blocks": [],
+          "links": []
+        },
+        "playback_token": "example",
+        "section_id": "00000000-0000-4000-8000-000000000001",
+        "story_id": "00000000-0000-4000-8000-000000000001",
+        "title": "Arrival"
+      }
+    }
+  },
+  {
+    "operation_id": "server_EditionsController_list",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/editions"
+    },
+    "response": {
+      "status": 200,
+      "body": []
+    }
+  },
+  {
+    "operation_id": "server_EditionsController_submit",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/editions"
+    },
+    "response": {
+      "status": 201,
+      "body": null
+    }
+  },
+  {
+    "operation_id": "server_EditionsController_privacy",
+    "request": {
+      "method": "PUT",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/editions/00000000-0000-4000-8000-000000000001",
+      "body": {
+        "is_private": false
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {}
+    }
+  },
+  {
+    "operation_id": "server_EditionsController_approve",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/editions/00000000-0000-4000-8000-000000000001/approve"
+    },
+    "response": {
+      "status": 201,
+      "body": null
+    }
+  },
+  {
+    "operation_id": "server_EditionsController_disapprove",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/editions/00000000-0000-4000-8000-000000000001/disapprove"
+    },
+    "response": {
+      "status": 201,
+      "body": null
+    }
+  },
+  {
+    "operation_id": "server_EditionsController_review",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/editions/00000000-0000-4000-8000-000000000001/review"
+    },
+    "response": {
+      "status": 201,
+      "body": null
+    }
+  },
+  {
+    "operation_id": "server_EditionsController_publish",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/editions/00000000-0000-4000-8000-000000000001/publish"
+    },
+    "response": {
+      "status": 201,
+      "body": null
+    }
+  },
+  {
+    "operation_id": "server_EditionsController_unpublish",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/editions/00000000-0000-4000-8000-000000000001/unpublish"
+    },
+    "response": {
+      "status": 201,
+      "body": null
+    }
+  },
+  {
+    "operation_id": "server_EditionsController_access",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/access"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "editions": {},
+        "invites": {},
+        "is_private": {},
+        "is_published": {},
+        "revisions": {
+          "choices": 0,
+          "section_containers": 0,
+          "sections": 0,
+          "states": 0,
+          "total": 0
+        }
+      }
+    }
+  },
+  {
+    "operation_id": "server_EditionsController_save_access",
+    "request": {
+      "method": "PUT",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/access",
+      "body": {
+        "is_private": false
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "editions": {},
+        "invites": {},
+        "is_private": {},
+        "is_published": {},
+        "revisions": {
+          "choices": 0,
+          "section_containers": 0,
+          "sections": 0,
+          "states": 0,
+          "total": 0
+        }
+      }
+    }
+  },
+  {
+    "operation_id": "server_EditionsController_invite",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/invites",
+      "body": {
+        "emails": [
+          "author@example.invalid"
+        ]
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "editions": {},
+        "invites": {},
+        "is_private": {},
+        "is_published": {},
+        "revisions": {
+          "choices": 0,
+          "section_containers": 0,
+          "sections": 0,
+          "states": 0,
+          "total": 0
+        }
+      }
+    }
+  },
+  {
+    "operation_id": "server_EditionsController_revoke",
+    "request": {
+      "method": "DELETE",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/invites/00000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "editions": {},
+        "invites": {},
+        "is_private": {},
+        "is_published": {},
+        "revisions": {
+          "choices": 0,
+          "section_containers": 0,
+          "sections": 0,
+          "states": 0,
+          "total": 0
+        }
+      }
+    }
+  },
+  {
+    "operation_id": "server_StoryExportController_download",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/export.zip"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/zip"
+      },
+      "body_file": "downloaded-media.bin"
+    }
+  },
+  {
+    "operation_id": "server_PlaythroughController_open",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/playthroughs",
+      "body": {
+        "isPreview": false
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "user_id": "00000000-0000-4000-8000-000000000001",
+        "story_id": "00000000-0000-4000-8000-000000000001",
+        "edition_id": "00000000-0000-4000-8000-000000000001",
+        "isPreview": false,
+        "playthrough_number": 1,
+        "checkpoint_id": "00000000-0000-4000-8000-000000000001",
+        "progress": {},
+        "created_at": "2026-12-02T20:00:00.000Z",
+        "updated_at": "2026-12-02T20:00:00.000Z"
+      }
+    }
+  },
+  {
+    "operation_id": "server_PlaythroughController_save",
+    "request": {
+      "method": "PUT",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/playthroughs/00000000-0000-4000-8000-000000000001",
+      "body": {
+        "checkpoint_id": "00000000-0000-4000-8000-000000000001",
+        "playthrough_number": 1,
+        "progress": {
+          "current_section_id": "00000000-0000-4000-8000-000000000001",
+          "history": [],
+          "visits": [],
+          "selections": [],
+          "values": {},
+          "conversations": {},
+          "content": "example",
+          "page_start": 0,
+          "page_starts": [],
+          "page_title": "Arrival"
+        }
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "checkpoint_id": "00000000-0000-4000-8000-000000000001"
+      }
+    }
+  },
+  {
+    "operation_id": "server_PlaythroughController_relationships",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/playthroughs/00000000-0000-4000-8000-000000000001/relationships"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "history": [],
+        "initial": {
+          "characters": [],
+          "relationships": [],
+          "reputations": []
+        },
+        "relationships": [],
+        "playthrough_id": "00000000-0000-4000-8000-000000000001",
+        "playthrough_number": 1,
+        "story_id": "00000000-0000-4000-8000-000000000001"
+      }
+    }
+  },
+  {
+    "operation_id": "server_PlaythroughController_reset",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/playthroughs/00000000-0000-4000-8000-000000000001/reset"
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "user_id": "00000000-0000-4000-8000-000000000001",
+        "story_id": "00000000-0000-4000-8000-000000000001",
+        "edition_id": "00000000-0000-4000-8000-000000000001",
+        "isPreview": false,
+        "playthrough_number": 1,
+        "checkpoint_id": "00000000-0000-4000-8000-000000000001",
+        "progress": {},
+        "created_at": "2026-12-02T20:00:00.000Z",
+        "updated_at": "2026-12-02T20:00:00.000Z"
+      }
+    }
+  },
+  {
+    "operation_id": "server_CommentsController_send",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/comments",
+      "body": {
+        "body": "example",
+        "page_id": "00000000-0000-4000-8000-000000000001",
+        "snapshot": "example",
+        "target": "author",
+        "title": "Arrival",
+        "tone": "like"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "id": {}
+      }
+    }
+  },
+  {
+    "operation_id": "server_CommentsController_list",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/comments"
+    },
+    "response": {
+      "status": 200,
+      "body": []
+    }
+  },
+  {
+    "operation_id": "server_CommentsController_policy",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/comments/policy"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "is_adult": false,
+        "story_is_adult": false,
+        "comment_maturity_level": {},
+        "effective_comment_maturity_level": {},
+        "sender_write_maturity_level": {},
+        "terms": []
+      }
+    }
+  },
+  {
+    "operation_id": "server_CommentsController_set_policy",
+    "request": {
+      "method": "PATCH",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/comments/policy",
+      "body": {
+        "comment_maturity_level": 1
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "comment_maturity_level": 0
+      }
+    }
+  },
+  {
+    "operation_id": "server_CreationPortraitController_generate",
+    "request": {
+      "method": "POST",
+      "path": "/stories/creation/portrait",
+      "body": {
+        "prompt": "example"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "data_url": "https://media.example.invalid/example.webp",
+        "height": 0,
+        "name": "Arrival",
+        "usage": {},
+        "width": 0
+      }
+    }
+  },
+  {
+    "operation_id": "server_TrashController_read",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/trash",
+      "query": {
+        "kind": "places",
+        "context_id": "00000000-0000-4000-8000-000000000001"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "block_count": 1,
+        "blocks": [],
+        "link_count": 1,
+        "links": []
+      }
+    }
+  },
+  {
+    "operation_id": "server_TrashController_counts",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/trash/counts",
+      "query": {
+        "kind": "places",
+        "context_id": "00000000-0000-4000-8000-000000000001"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "block_count": 1,
+        "link_count": 1
+      }
+    }
+  },
+  {
+    "operation_id": "server_TrashController_restore",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/trash/restore",
+      "body": {
+        "kind": "places",
+        "item_id": "00000000-0000-4000-8000-000000000001",
+        "item_kind": "link"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "block_count": 1,
+        "blocks": [],
+        "link_count": 1,
+        "links": []
+      }
+    }
+  },
+  {
+    "operation_id": "server_StoriesController_list",
+    "request": {
+      "method": "GET",
+      "path": "/stories"
+    },
+    "response": {
+      "status": 200,
+      "body": []
+    }
+  },
+  {
+    "operation_id": "server_StoriesController_duplicate_page",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/pages/00000000-0000-4000-8000-000000000001/duplicate"
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "id": "00000000-0000-4000-8000-000000000001"
+      }
+    }
+  },
+  {
+    "operation_id": "server_StoriesController_delete_page",
+    "request": {
+      "method": "DELETE",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/pages/00000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": {}
+      }
+    }
+  },
+  {
+    "operation_id": "server_StoriesController_set_cover_record",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/cover/record",
+      "body": {
+        "image_id": "00000000-0000-4000-8000-000000000001"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "author_id": "00000000-0000-4000-8000-000000000001",
+        "authors": [],
+        "cover_image": {
+          "byte_size": 0,
+          "height": 0,
+          "id": "00000000-0000-4000-8000-000000000001",
+          "name": "Arrival",
+          "url": "https://media.example.invalid/example.webp",
+          "width": 0
+        },
+        "created_at": "example",
+        "id": "00000000-0000-4000-8000-000000000001",
+        "last_version": 1,
+        "version_created_at": "example",
+        "ai_content_percent": 0,
+        "description": "The reader arrives in the valley.",
+        "name": "Arrival",
+        "outline": "example"
+      }
+    }
+  },
+  {
+    "operation_id": "server_StoriesController_upload_cover",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/cover",
+      "body": {
+        "name": "Arrival",
+        "data_url": "https://media.example.invalid/example.webp"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "author_id": "00000000-0000-4000-8000-000000000001",
+        "authors": [],
+        "cover_image": {
+          "byte_size": 0,
+          "height": 0,
+          "id": "00000000-0000-4000-8000-000000000001",
+          "name": "Arrival",
+          "url": "https://media.example.invalid/example.webp",
+          "width": 0
+        },
+        "created_at": "example",
+        "id": "00000000-0000-4000-8000-000000000001",
+        "last_version": 1,
+        "version_created_at": "example",
+        "ai_content_percent": 0,
+        "description": "The reader arrives in the valley.",
+        "name": "Arrival",
+        "outline": "example"
+      }
+    }
+  },
+  {
+    "operation_id": "server_StoriesController_image",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/images/00000000-0000-4000-8000-000000000001.webp"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "image/webp"
+      },
+      "body_file": "downloaded-media.bin"
+    }
+  },
+  {
+    "operation_id": "server_StoriesController_author_image",
+    "request": {
+      "method": "GET",
+      "path": "/stories/authors/00000000-0000-4000-8000-000000000001/images/00000000-0000-4000-8000-000000000001.webp"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "image/webp"
+      },
+      "body_file": "downloaded-media.bin"
+    }
+  },
+  {
+    "operation_id": "server_StoryStatesController_selection",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/states/selection/00000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "state_id": "00000000-0000-4000-8000-000000000001",
+        "state_value_id": "00000000-0000-4000-8000-000000000001",
+        "state_change_mode": "single",
+        "branch_value_ids": []
+      }
+    }
+  },
+  {
+    "operation_id": "server_StoryStatesController_select",
+    "request": {
+      "method": "PUT",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/states/selection/00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000001",
+      "body": {
+        "state_value_id": "00000000-0000-4000-8000-000000000001",
+        "state_change_mode": "single",
+        "branch_value_ids": []
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "state_id": "00000000-0000-4000-8000-000000000001"
+      }
+    }
+  },
+  {
+    "operation_id": "server_StoryStatesController_options",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/states/options"
+    },
+    "response": {
+      "status": 200,
+      "body": []
+    }
+  },
+  {
+    "operation_id": "server_StoryStatesController_usage_summary",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/states/00000000-0000-4000-8000-000000000001/usage-summary"
+    },
+    "response": {
+      "status": 200,
+      "body": []
+    }
+  },
+  {
+    "operation_id": "server_StoryStatesController_usage_details",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/states/00000000-0000-4000-8000-000000000001/usages/00000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": []
+    }
+  },
+  {
+    "operation_id": "server_StoryStatesController_associations",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/states/00000000-0000-4000-8000-000000000001/associations"
+    },
+    "response": {
+      "status": 200,
+      "body": []
+    }
+  },
+  {
+    "operation_id": "server_StoryStatesController_list",
+    "request": {
+      "method": "GET",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/states"
+    },
+    "response": {
+      "status": 200,
+      "body": []
+    }
+  },
+  {
+    "operation_id": "server_StoryStatesController_save",
+    "request": {
+      "method": "PUT",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/states",
+      "body": {
+        "id": "00000000-0000-4000-8000-000000000200",
+        "name": "readiness",
+        "description": "Whether the reader is ready.",
+        "start_value_id": "00000000-0000-4000-8000-000000000201",
+        "state_values": [
+          {
+            "id": "00000000-0000-4000-8000-000000000201",
+            "name": "ready",
+            "key": "ready"
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "description": "The reader arrives in the valley.",
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Arrival",
+        "start_value_id": "00000000-0000-4000-8000-000000000001",
+        "state_values": []
+      }
+    }
+  },
+  {
+    "operation_id": "server_StoryStatesController_analyze",
+    "request": {
+      "method": "POST",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/states/analyze",
+      "body": {
+        "id": "00000000-0000-4000-8000-000000000220",
+        "name": "Consistency",
+        "description": "A remembered claim",
+        "start_value_id": "00000000-0000-4000-8000-000000000222",
+        "state_values": [
+          {
+            "id": "00000000-0000-4000-8000-000000000221",
+            "name": "Consistent"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000222",
+            "name": "Unknown"
+          }
+        ],
+        "meta": {
+          "row_state_id": "00000000-0000-4000-8000-000000000200",
+          "column_state_id": "00000000-0000-4000-8000-000000000210",
+          "row_value_ids": [
+            "00000000-0000-4000-8000-000000000201"
+          ],
+          "column_value_ids": [
+            "00000000-0000-4000-8000-000000000211"
+          ],
+          "unknown_value_id": "00000000-0000-4000-8000-000000000222",
+          "outputs": [
+            {
+              "color": "#ffffff",
+              "value_id": "00000000-0000-4000-8000-000000000221"
+            }
+          ],
+          "cells": [
+            {
+              "row_value_id": "00000000-0000-4000-8000-000000000201",
+              "column_value_id": "00000000-0000-4000-8000-000000000211",
+              "output_value_id": "00000000-0000-4000-8000-000000000221"
+            }
+          ]
+        }
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "feedback": {},
+        "usage": {}
+      }
+    }
+  },
+  {
+    "operation_id": "server_StoryStatesController_remove",
+    "request": {
+      "method": "DELETE",
+      "path": "/stories/00000000-0000-4000-8000-000000000001/states/00000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "00000000-0000-4000-8000-000000000001"
+      }
+    }
+  },
+  {
+    "operation_id": "server_ImageInputController_catalog",
+    "request": {
+      "method": "GET",
+      "path": "/image-input/catalog"
+    },
+    "response": {
+      "status": 200,
+      "body": []
+    }
+  },
+  {
+    "operation_id": "server_ImageInputController_generate",
+    "request": {
+      "method": "POST",
+      "path": "/image-input/generate",
+      "body": {
+        "prompt": "example"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "name": "Arrival",
+        "data_url": "https://media.example.invalid/example.webp",
+        "height": 0,
+        "usage": {},
+        "width": 0
+      }
+    }
+  },
+  {
+    "operation_id": "server_ImageRecordsController_catalog",
+    "request": {
+      "method": "GET",
+      "path": "/image-input/records"
+    },
+    "response": {
+      "status": 200,
+      "body": []
+    }
+  },
+  {
+    "operation_id": "server_ImageRecordsController_create",
+    "request": {
+      "method": "POST",
+      "path": "/image-input/records",
+      "body": {
+        "context_id": "00000000-0000-4000-8000-000000000001"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "source_height": 0,
+        "source_url": "https://media.example.invalid/example.webp",
+        "source_width": 0,
+        "story_id": "00000000-0000-4000-8000-000000000001",
+        "byte_size": 0,
+        "height": 0,
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Arrival",
+        "url": "https://media.example.invalid/example.webp",
+        "width": 0
+      }
+    }
+  },
+  {
+    "operation_id": "server_ImageRecordsController_read",
+    "request": {
+      "method": "GET",
+      "path": "/image-input/records/00000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "source_height": 0,
+        "source_url": "https://media.example.invalid/example.webp",
+        "source_width": 0,
+        "story_id": "00000000-0000-4000-8000-000000000001",
+        "byte_size": 0,
+        "height": 0,
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Arrival",
+        "url": "https://media.example.invalid/example.webp",
+        "width": 0
+      }
+    }
+  },
+  {
+    "operation_id": "server_ImageRecordsController_write",
+    "request": {
+      "method": "PATCH",
+      "path": "/image-input/records/00000000-0000-4000-8000-000000000001",
+      "body": {
+        "context_id": "00000000-0000-4000-8000-000000000001"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "source_height": 0,
+        "source_url": "https://media.example.invalid/example.webp",
+        "source_width": 0,
+        "story_id": "00000000-0000-4000-8000-000000000001",
+        "byte_size": 0,
+        "height": 0,
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Arrival",
+        "url": "https://media.example.invalid/example.webp",
+        "width": 0
+      }
+    }
+  },
+  {
+    "operation_id": "server_ImageRecordsController_events",
+    "request": {
+      "method": "GET",
+      "path": "/image-input/records/00000000-0000-4000-8000-000000000001/events"
+    },
+    "response": {
+      "status": 200,
+      "events": [
+        {
+          "data": {
+            "source_height": 0,
+            "source_url": "https://media.example.invalid/example.webp",
+            "source_width": 0,
+            "story_id": "00000000-0000-4000-8000-000000000001",
+            "byte_size": 0,
+            "height": 0,
+            "id": "00000000-0000-4000-8000-000000000001",
+            "name": "Arrival",
+            "url": "https://media.example.invalid/example.webp",
+            "width": 0
+          }
+        }
+      ]
+    }
+  },
+  {
+    "operation_id": "server_ImageRecordsController_lease",
+    "request": {
+      "method": "POST",
+      "path": "/image-input/records/00000000-0000-4000-8000-000000000001/lease",
+      "body": {
+        "context_id": "00000000-0000-4000-8000-000000000001"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "source_height": 0,
+        "source_url": "https://media.example.invalid/example.webp",
+        "source_width": 0,
+        "story_id": "00000000-0000-4000-8000-000000000001",
+        "byte_size": 0,
+        "height": 0,
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Arrival",
+        "url": "https://media.example.invalid/example.webp",
+        "width": 0
+      }
+    }
+  },
+  {
+    "operation_id": "server_ImageRecordsController_generate",
+    "request": {
+      "method": "POST",
+      "path": "/image-input/records/00000000-0000-4000-8000-000000000001/generate",
+      "body": {
+        "context_id": "00000000-0000-4000-8000-000000000001",
+        "prompt": "example"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "usage": {},
+        "source_height": 0,
+        "source_url": "https://media.example.invalid/example.webp",
+        "source_width": 0,
+        "story_id": "00000000-0000-4000-8000-000000000001",
+        "byte_size": 0,
+        "height": 0,
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Arrival",
+        "url": "https://media.example.invalid/example.webp",
+        "width": 0
+      }
+    }
+  },
+  {
+    "operation_id": "server_ImageRecordsController_public_file",
+    "request": {
+      "method": "GET",
+      "path": "/image-input/records/00000000-0000-4000-8000-000000000001/public"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "image/webp"
+      },
+      "body_file": "downloaded-media.bin"
+    }
+  },
+  {
+    "operation_id": "server_ImageRecordsController_file",
+    "request": {
+      "method": "GET",
+      "path": "/image-input/records/00000000-0000-4000-8000-000000000001/file"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "image/webp"
+      },
+      "body_file": "downloaded-media.bin"
+    }
+  },
+  {
+    "operation_id": "server_ImageRecordsController_source",
+    "request": {
+      "method": "GET",
+      "path": "/image-input/records/00000000-0000-4000-8000-000000000001/source"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "image/webp"
+      },
+      "body_file": "downloaded-media.bin"
+    }
+  },
+  {
+    "operation_id": "server_ImageRecordsController_release",
+    "request": {
+      "method": "DELETE",
+      "path": "/image-input/records/contexts/00000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "removed": []
+      }
+    }
+  },
+  {
+    "operation_id": "story-server_StoryImageController_image",
+    "request": {
+      "method": "GET",
+      "path": "/studio-api/stories/00000000-0000-4000-8000-000000000001/images/00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "image/*"
+      },
+      "body_file": "downloaded-media.bin"
+    }
+  },
+  {
+    "operation_id": "story-server_StoriesController_session",
+    "request": {
+      "method": "GET",
+      "path": "/studio-api/session"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "user": {
+          "actions": [],
+          "id": "00000000-0000-4000-8000-000000000001",
+          "name": "Arrival"
+        }
+      }
+    }
+  },
+  {
+    "operation_id": "story-server_StoriesController_list",
+    "request": {
+      "method": "GET",
+      "path": "/studio-api/stories"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "stories": []
+      }
+    }
+  },
+  {
+    "operation_id": "story-server_StoriesController_create",
+    "request": {
+      "method": "POST",
+      "path": "/studio-api/stories",
+      "body": {
+        "title": "Arrival"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "story_id": "00000000-0000-4000-8000-000000000001",
+        "document": {
+          "conversation_root_id": "98689be3-e8cf-5afc-a13a-4ad6c043cb0b",
+          "conversation_collections": [
+            {
+              "id": "98689be3-e8cf-5afc-a13a-4ad6c043cb0b",
+              "title": "Initial Conversation"
+            }
+          ],
+          "conversations": [],
+          "fact_categories": [],
+          "facts": [
+            {
+              "can_be_unset": false,
+              "default_value": 0,
+              "description": "Jimmy Olson's liking for avatar",
+              "id": "30f78377-8ff6-499a-b10c-b2288a72256f",
+              "kind": "numeric",
+              "maximum": 100,
+              "minimum": -100,
+              "name": "like_jimmy_olson_avatar",
+              "show_in_summary": false,
+              "source": "system",
+              "system_key": "like:a91ad827-a17c-5990-b7d4-55d71b77edb4:$avatar",
+              "title": "$like: Jimmy Olson → avatar"
+            },
+            {
+              "can_be_unset": false,
+              "default_value": 0,
+              "description": "Jane Smith's liking for avatar",
+              "id": "0277d28f-5502-4cec-a115-4deecc9cab9b",
+              "kind": "numeric",
+              "maximum": 100,
+              "minimum": -100,
+              "name": "like_jane_smith_avatar",
+              "show_in_summary": false,
+              "source": "system",
+              "system_key": "like:1526d80b-1b25-5cac-9afa-90fb0021e885:$avatar",
+              "title": "$like: Jane Smith → avatar"
+            },
+            {
+              "can_be_unset": false,
+              "default_value": 0,
+              "description": "Officer Bob's liking for avatar",
+              "id": "9230afa3-af41-46d0-a25b-501f72469f57",
+              "kind": "numeric",
+              "maximum": 100,
+              "minimum": -100,
+              "name": "like_officer_bob_avatar",
+              "show_in_summary": false,
+              "source": "system",
+              "system_key": "like:aabedcd6-be30-559d-b157-60325d582b98:$avatar",
+              "title": "$like: Officer Bob → avatar"
+            },
+            {
+              "can_be_unset": false,
+              "default_value": 0,
+              "description": "Paul Harrison's liking for avatar",
+              "id": "0ac9a7ea-fcb6-4102-9229-6052720befac",
+              "kind": "numeric",
+              "maximum": 100,
+              "minimum": -100,
+              "name": "like_paul_harrison_avatar",
+              "show_in_summary": false,
+              "source": "system",
+              "system_key": "like:96154240-b810-5ed0-876e-88491b08ea74:$avatar",
+              "title": "$like: Paul Harrison → avatar"
+            }
+          ],
+          "people": [
+            {
+              "avatar": {
+                "background": "#fc8050",
+                "eyes": "oval",
+                "glasses": "none",
+                "hair": "womanShort",
+                "hair_color": "#171717",
+                "mouth": "smile",
+                "nose": "short",
+                "shirt": "polo",
+                "shirt_color": "#e8ab8a",
+                "skin": "#f5c1a5"
+              },
+              "biography": [
+                {
+                  "id": "2f096d8d-8aeb-47c8-82a8-f255e27b2e53",
+                  "label": "Gender",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "e8199d7b-da2e-4c3f-b565-b0cb06b1921d",
+                  "label": "Background",
+                  "multiline": true,
+                  "value": ""
+                },
+                {
+                  "id": "62d988b4-b3e2-4e23-8659-bd12ccd5193c",
+                  "label": "Ethnicity",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "b3f7173c-5596-4265-ac71-115f6cc19a5f",
+                  "label": "Age",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "9e9906b0-c7f7-4266-a221-6b5a00fb2363",
+                  "label": "Appearance",
+                  "multiline": true,
+                  "value": ""
+                }
+              ],
+              "description": "Photographer",
+              "display_name": "Jimmy Olson",
+              "id": "a91ad827-a17c-5990-b7d4-55d71b77edb4",
+              "image_data": "",
+              "image_source": "avatar",
+              "mode": "standard",
+              "name": "jimmy_olson",
+              "regard": 0,
+              "title": "Jimmy Olson",
+              "code": "JO"
+            },
+            {
+              "avatar": {
+                "background": "#fc8050",
+                "eyes": "oval",
+                "glasses": "none",
+                "hair": "womanShort",
+                "hair_color": "#171717",
+                "mouth": "smile",
+                "nose": "short",
+                "shirt": "polo",
+                "shirt_color": "#e8ab8a",
+                "skin": "#f5c1a5"
+              },
+              "biography": [
+                {
+                  "id": "0801ea09-39cd-4c8b-adcf-937c06bc0437",
+                  "label": "Gender",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "2e6bec73-23d1-4835-9c96-9281a4704405",
+                  "label": "Background",
+                  "multiline": true,
+                  "value": ""
+                },
+                {
+                  "id": "78e4483a-5469-45b3-8dfc-7e989d0a7edf",
+                  "label": "Ethnicity",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "59d5646e-172e-4d87-9eab-83c276b98b65",
+                  "label": "Age",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "104775a9-7623-4840-9dcf-4355c311768f",
+                  "label": "Appearance",
+                  "multiline": true,
+                  "value": ""
+                }
+              ],
+              "description": "Friend",
+              "display_name": "Jane Smith",
+              "id": "1526d80b-1b25-5cac-9afa-90fb0021e885",
+              "image_data": "",
+              "image_source": "avatar",
+              "mode": "standard",
+              "name": "jane_smith",
+              "regard": 0,
+              "title": "Jane Smith",
+              "code": "JS"
+            },
+            {
+              "avatar": {
+                "background": "#fc8050",
+                "eyes": "oval",
+                "glasses": "none",
+                "hair": "womanShort",
+                "hair_color": "#171717",
+                "mouth": "smile",
+                "nose": "short",
+                "shirt": "polo",
+                "shirt_color": "#e8ab8a",
+                "skin": "#f5c1a5"
+              },
+              "biography": [
+                {
+                  "id": "ab30aa9a-0a71-4392-ae8c-0361504111d3",
+                  "label": "Gender",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "86c67834-7c88-4c1e-9bbf-3de2ec1e0052",
+                  "label": "Background",
+                  "multiline": true,
+                  "value": ""
+                },
+                {
+                  "id": "5911db8f-c67f-404c-bd69-e67008d2ff1e",
+                  "label": "Ethnicity",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "c0ed3f55-40f6-492f-952f-62eb3d5dc333",
+                  "label": "Age",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "5706f6ae-7249-46b9-8d15-ee7fe4eff362",
+                  "label": "Appearance",
+                  "multiline": true,
+                  "value": ""
+                }
+              ],
+              "description": "Boss",
+              "display_name": "Officer Bob",
+              "id": "aabedcd6-be30-559d-b157-60325d582b98",
+              "image_data": "",
+              "image_source": "avatar",
+              "mode": "standard",
+              "name": "officer_bob",
+              "regard": 0,
+              "title": "Officer Bob",
+              "code": "OB"
+            },
+            {
+              "avatar": {
+                "background": "#fc8050",
+                "eyes": "oval",
+                "glasses": "none",
+                "hair": "womanShort",
+                "hair_color": "#171717",
+                "mouth": "smile",
+                "nose": "short",
+                "shirt": "polo",
+                "shirt_color": "#e8ab8a",
+                "skin": "#f5c1a5"
+              },
+              "biography": [
+                {
+                  "id": "3c304cb1-7d3a-434b-9ac3-b0925d515518",
+                  "label": "Gender",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "1031d48c-9f44-415c-9bd7-f29a0db76cff",
+                  "label": "Background",
+                  "multiline": true,
+                  "value": ""
+                },
+                {
+                  "id": "a807fa64-44cc-4e59-8daa-b3eecb538774",
+                  "label": "Ethnicity",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "bee9b6c8-ee85-463c-ba05-2f8847f69130",
+                  "label": "Age",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "325a3878-b65e-484f-8d44-409deb95ab22",
+                  "label": "Appearance",
+                  "multiline": true,
+                  "value": ""
+                }
+              ],
+              "description": "Evil person",
+              "display_name": "Paul Harrison",
+              "id": "96154240-b810-5ed0-876e-88491b08ea74",
+              "image_data": "",
+              "image_source": "avatar",
+              "mode": "standard",
+              "name": "paul_harrison",
+              "regard": 0,
+              "title": "Paul Harrison",
+              "code": "PH"
+            }
+          ],
+          "people_groups": [
+            {
+              "description": "Members of the American Bad Guy Association",
+              "id": "cb6d7d04-3511-5541-be5c-aabadae67758",
+              "name": "bad_guys",
+              "person_ids": [
+                "a91ad827-a17c-5990-b7d4-55d71b77edb4",
+                "1526d80b-1b25-5cac-9afa-90fb0021e885",
+                "aabedcd6-be30-559d-b157-60325d582b98",
+                "96154240-b810-5ed0-876e-88491b08ea74"
+              ],
+              "title": "Bad Guys"
+            }
+          ],
+          "state_flows": [
+            {
+              "id": "04053df5-1063-577d-a7d7-4dfaa25ff594",
+              "items": [
+                {
+                  "description": "",
+                  "id": "ffb6dda5-b8e0-5123-a314-88b5ca283f85",
+                  "kind": "stage",
+                  "title": "Start stage",
+                  "updates": []
+                }
+              ],
+              "title": "Start"
+            },
+            {
+              "id": "a175d79c-ce36-5afc-9689-36ee2515c707",
+              "items": [
+                {
+                  "description": "",
+                  "id": "331ecc5b-f9a8-5440-858b-01b2c1e0ae0f",
+                  "kind": "stage",
+                  "title": "Second stage",
+                  "updates": []
+                },
+                {
+                  "id": "8f1fb453-0347-523e-8309-859b30156eed",
+                  "kind": "stop"
+                }
+              ],
+              "title": "Second state"
+            }
+          ],
+          "state_initialized": true,
+          "blocks": [
+            {
+              "content_id": "38a6c151-86d3-5402-b868-701f9f711d99",
+              "flow_id": "6a3671d2-1b33-5f0c-ab73-8f024ef55fbd",
+              "id": "a17c3671-ed82-5d1f-b685-47a39499a183",
+              "position": 0
+            }
+          ],
+          "boards": [
+            {
+              "id": "764d60c4-ca48-5947-8758-6d966f771a3b",
+              "name": "main",
+              "title": "Main"
+            }
+          ],
+          "contents": [
+            {
+              "description": "The outcome establishes a new balance.",
+              "id": "38a6c151-86d3-5402-b868-701f9f711d99",
+              "kind": "completion",
+              "name": "resolution",
+              "title": "Resolution",
+              "options": []
+            }
+          ],
+          "flows": [
+            {
+              "board_id": "764d60c4-ca48-5947-8758-6d966f771a3b",
+              "id": "6a3671d2-1b33-5f0c-ab73-8f024ef55fbd",
+              "name": "main_flow",
+              "title": "Main Flow",
+              "position": 0
+            }
+          ],
+          "places": [],
+          "references": [],
+          "revision": 1,
+          "root_board_id": "764d60c4-ca48-5947-8758-6d966f771a3b",
+          "schema_version": 2,
+          "story_id": "00000000-0000-4000-8000-000000000001",
+          "story_name": "a_taste_for_danger",
+          "story_title": "A Taste for Danger"
+        }
+      }
+    }
+  },
+  {
+    "operation_id": "story-server_StoriesController_read",
+    "request": {
+      "method": "GET",
+      "path": "/studio-api/stories/00000000-0000-4000-8000-000000000001",
+      "query": {
+        "delivery": "example"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "actor_id": "00000000-0000-4000-8000-000000000001",
+        "document": {
+          "conversation_root_id": "98689be3-e8cf-5afc-a13a-4ad6c043cb0b",
+          "conversation_collections": [
+            {
+              "id": "98689be3-e8cf-5afc-a13a-4ad6c043cb0b",
+              "title": "Initial Conversation"
+            }
+          ],
+          "conversations": [],
+          "fact_categories": [],
+          "facts": [
+            {
+              "can_be_unset": false,
+              "default_value": 0,
+              "description": "Jimmy Olson's liking for avatar",
+              "id": "30f78377-8ff6-499a-b10c-b2288a72256f",
+              "kind": "numeric",
+              "maximum": 100,
+              "minimum": -100,
+              "name": "like_jimmy_olson_avatar",
+              "show_in_summary": false,
+              "source": "system",
+              "system_key": "like:a91ad827-a17c-5990-b7d4-55d71b77edb4:$avatar",
+              "title": "$like: Jimmy Olson → avatar"
+            },
+            {
+              "can_be_unset": false,
+              "default_value": 0,
+              "description": "Jane Smith's liking for avatar",
+              "id": "0277d28f-5502-4cec-a115-4deecc9cab9b",
+              "kind": "numeric",
+              "maximum": 100,
+              "minimum": -100,
+              "name": "like_jane_smith_avatar",
+              "show_in_summary": false,
+              "source": "system",
+              "system_key": "like:1526d80b-1b25-5cac-9afa-90fb0021e885:$avatar",
+              "title": "$like: Jane Smith → avatar"
+            },
+            {
+              "can_be_unset": false,
+              "default_value": 0,
+              "description": "Officer Bob's liking for avatar",
+              "id": "9230afa3-af41-46d0-a25b-501f72469f57",
+              "kind": "numeric",
+              "maximum": 100,
+              "minimum": -100,
+              "name": "like_officer_bob_avatar",
+              "show_in_summary": false,
+              "source": "system",
+              "system_key": "like:aabedcd6-be30-559d-b157-60325d582b98:$avatar",
+              "title": "$like: Officer Bob → avatar"
+            },
+            {
+              "can_be_unset": false,
+              "default_value": 0,
+              "description": "Paul Harrison's liking for avatar",
+              "id": "0ac9a7ea-fcb6-4102-9229-6052720befac",
+              "kind": "numeric",
+              "maximum": 100,
+              "minimum": -100,
+              "name": "like_paul_harrison_avatar",
+              "show_in_summary": false,
+              "source": "system",
+              "system_key": "like:96154240-b810-5ed0-876e-88491b08ea74:$avatar",
+              "title": "$like: Paul Harrison → avatar"
+            }
+          ],
+          "people": [
+            {
+              "avatar": {
+                "background": "#fc8050",
+                "eyes": "oval",
+                "glasses": "none",
+                "hair": "womanShort",
+                "hair_color": "#171717",
+                "mouth": "smile",
+                "nose": "short",
+                "shirt": "polo",
+                "shirt_color": "#e8ab8a",
+                "skin": "#f5c1a5"
+              },
+              "biography": [
+                {
+                  "id": "2f096d8d-8aeb-47c8-82a8-f255e27b2e53",
+                  "label": "Gender",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "e8199d7b-da2e-4c3f-b565-b0cb06b1921d",
+                  "label": "Background",
+                  "multiline": true,
+                  "value": ""
+                },
+                {
+                  "id": "62d988b4-b3e2-4e23-8659-bd12ccd5193c",
+                  "label": "Ethnicity",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "b3f7173c-5596-4265-ac71-115f6cc19a5f",
+                  "label": "Age",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "9e9906b0-c7f7-4266-a221-6b5a00fb2363",
+                  "label": "Appearance",
+                  "multiline": true,
+                  "value": ""
+                }
+              ],
+              "description": "Photographer",
+              "display_name": "Jimmy Olson",
+              "id": "a91ad827-a17c-5990-b7d4-55d71b77edb4",
+              "image_data": "",
+              "image_source": "avatar",
+              "mode": "standard",
+              "name": "jimmy_olson",
+              "regard": 0,
+              "title": "Jimmy Olson",
+              "code": "JO"
+            },
+            {
+              "avatar": {
+                "background": "#fc8050",
+                "eyes": "oval",
+                "glasses": "none",
+                "hair": "womanShort",
+                "hair_color": "#171717",
+                "mouth": "smile",
+                "nose": "short",
+                "shirt": "polo",
+                "shirt_color": "#e8ab8a",
+                "skin": "#f5c1a5"
+              },
+              "biography": [
+                {
+                  "id": "0801ea09-39cd-4c8b-adcf-937c06bc0437",
+                  "label": "Gender",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "2e6bec73-23d1-4835-9c96-9281a4704405",
+                  "label": "Background",
+                  "multiline": true,
+                  "value": ""
+                },
+                {
+                  "id": "78e4483a-5469-45b3-8dfc-7e989d0a7edf",
+                  "label": "Ethnicity",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "59d5646e-172e-4d87-9eab-83c276b98b65",
+                  "label": "Age",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "104775a9-7623-4840-9dcf-4355c311768f",
+                  "label": "Appearance",
+                  "multiline": true,
+                  "value": ""
+                }
+              ],
+              "description": "Friend",
+              "display_name": "Jane Smith",
+              "id": "1526d80b-1b25-5cac-9afa-90fb0021e885",
+              "image_data": "",
+              "image_source": "avatar",
+              "mode": "standard",
+              "name": "jane_smith",
+              "regard": 0,
+              "title": "Jane Smith",
+              "code": "JS"
+            },
+            {
+              "avatar": {
+                "background": "#fc8050",
+                "eyes": "oval",
+                "glasses": "none",
+                "hair": "womanShort",
+                "hair_color": "#171717",
+                "mouth": "smile",
+                "nose": "short",
+                "shirt": "polo",
+                "shirt_color": "#e8ab8a",
+                "skin": "#f5c1a5"
+              },
+              "biography": [
+                {
+                  "id": "ab30aa9a-0a71-4392-ae8c-0361504111d3",
+                  "label": "Gender",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "86c67834-7c88-4c1e-9bbf-3de2ec1e0052",
+                  "label": "Background",
+                  "multiline": true,
+                  "value": ""
+                },
+                {
+                  "id": "5911db8f-c67f-404c-bd69-e67008d2ff1e",
+                  "label": "Ethnicity",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "c0ed3f55-40f6-492f-952f-62eb3d5dc333",
+                  "label": "Age",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "5706f6ae-7249-46b9-8d15-ee7fe4eff362",
+                  "label": "Appearance",
+                  "multiline": true,
+                  "value": ""
+                }
+              ],
+              "description": "Boss",
+              "display_name": "Officer Bob",
+              "id": "aabedcd6-be30-559d-b157-60325d582b98",
+              "image_data": "",
+              "image_source": "avatar",
+              "mode": "standard",
+              "name": "officer_bob",
+              "regard": 0,
+              "title": "Officer Bob",
+              "code": "OB"
+            },
+            {
+              "avatar": {
+                "background": "#fc8050",
+                "eyes": "oval",
+                "glasses": "none",
+                "hair": "womanShort",
+                "hair_color": "#171717",
+                "mouth": "smile",
+                "nose": "short",
+                "shirt": "polo",
+                "shirt_color": "#e8ab8a",
+                "skin": "#f5c1a5"
+              },
+              "biography": [
+                {
+                  "id": "3c304cb1-7d3a-434b-9ac3-b0925d515518",
+                  "label": "Gender",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "1031d48c-9f44-415c-9bd7-f29a0db76cff",
+                  "label": "Background",
+                  "multiline": true,
+                  "value": ""
+                },
+                {
+                  "id": "a807fa64-44cc-4e59-8daa-b3eecb538774",
+                  "label": "Ethnicity",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "bee9b6c8-ee85-463c-ba05-2f8847f69130",
+                  "label": "Age",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "325a3878-b65e-484f-8d44-409deb95ab22",
+                  "label": "Appearance",
+                  "multiline": true,
+                  "value": ""
+                }
+              ],
+              "description": "Evil person",
+              "display_name": "Paul Harrison",
+              "id": "96154240-b810-5ed0-876e-88491b08ea74",
+              "image_data": "",
+              "image_source": "avatar",
+              "mode": "standard",
+              "name": "paul_harrison",
+              "regard": 0,
+              "title": "Paul Harrison",
+              "code": "PH"
+            }
+          ],
+          "people_groups": [
+            {
+              "description": "Members of the American Bad Guy Association",
+              "id": "cb6d7d04-3511-5541-be5c-aabadae67758",
+              "name": "bad_guys",
+              "person_ids": [
+                "a91ad827-a17c-5990-b7d4-55d71b77edb4",
+                "1526d80b-1b25-5cac-9afa-90fb0021e885",
+                "aabedcd6-be30-559d-b157-60325d582b98",
+                "96154240-b810-5ed0-876e-88491b08ea74"
+              ],
+              "title": "Bad Guys"
+            }
+          ],
+          "state_flows": [
+            {
+              "id": "04053df5-1063-577d-a7d7-4dfaa25ff594",
+              "items": [
+                {
+                  "description": "",
+                  "id": "ffb6dda5-b8e0-5123-a314-88b5ca283f85",
+                  "kind": "stage",
+                  "title": "Start stage",
+                  "updates": []
+                }
+              ],
+              "title": "Start"
+            },
+            {
+              "id": "a175d79c-ce36-5afc-9689-36ee2515c707",
+              "items": [
+                {
+                  "description": "",
+                  "id": "331ecc5b-f9a8-5440-858b-01b2c1e0ae0f",
+                  "kind": "stage",
+                  "title": "Second stage",
+                  "updates": []
+                },
+                {
+                  "id": "8f1fb453-0347-523e-8309-859b30156eed",
+                  "kind": "stop"
+                }
+              ],
+              "title": "Second state"
+            }
+          ],
+          "state_initialized": true,
+          "blocks": [
+            {
+              "content_id": "38a6c151-86d3-5402-b868-701f9f711d99",
+              "flow_id": "6a3671d2-1b33-5f0c-ab73-8f024ef55fbd",
+              "id": "a17c3671-ed82-5d1f-b685-47a39499a183",
+              "position": 0
+            }
+          ],
+          "boards": [
+            {
+              "id": "764d60c4-ca48-5947-8758-6d966f771a3b",
+              "name": "main",
+              "title": "Main"
+            }
+          ],
+          "contents": [
+            {
+              "description": "The outcome establishes a new balance.",
+              "id": "38a6c151-86d3-5402-b868-701f9f711d99",
+              "kind": "completion",
+              "name": "resolution",
+              "title": "Resolution",
+              "options": []
+            }
+          ],
+          "flows": [
+            {
+              "board_id": "764d60c4-ca48-5947-8758-6d966f771a3b",
+              "id": "6a3671d2-1b33-5f0c-ab73-8f024ef55fbd",
+              "name": "main_flow",
+              "title": "Main Flow",
+              "position": 0
+            }
+          ],
+          "places": [],
+          "references": [],
+          "revision": 1,
+          "root_board_id": "764d60c4-ca48-5947-8758-6d966f771a3b",
+          "schema_version": 2,
+          "story_id": "00000000-0000-4000-8000-000000000001",
+          "story_name": "a_taste_for_danger",
+          "story_title": "A Taste for Danger"
+        }
+      }
+    }
+  },
+  {
+    "operation_id": "story-server_StoriesController_save",
+    "request": {
+      "method": "PUT",
+      "path": "/studio-api/stories/00000000-0000-4000-8000-000000000001",
+      "body": {
+        "base_revision": 1,
+        "document": {
+          "conversation_root_id": "98689be3-e8cf-5afc-a13a-4ad6c043cb0b",
+          "conversation_collections": [
+            {
+              "id": "98689be3-e8cf-5afc-a13a-4ad6c043cb0b",
+              "title": "Initial Conversation"
+            }
+          ],
+          "conversations": [],
+          "fact_categories": [],
+          "facts": [
+            {
+              "can_be_unset": false,
+              "default_value": 0,
+              "description": "Jimmy Olson's liking for avatar",
+              "id": "30f78377-8ff6-499a-b10c-b2288a72256f",
+              "kind": "numeric",
+              "maximum": 100,
+              "minimum": -100,
+              "name": "like_jimmy_olson_avatar",
+              "show_in_summary": false,
+              "source": "system",
+              "system_key": "like:a91ad827-a17c-5990-b7d4-55d71b77edb4:$avatar",
+              "title": "$like: Jimmy Olson → avatar"
+            },
+            {
+              "can_be_unset": false,
+              "default_value": 0,
+              "description": "Jane Smith's liking for avatar",
+              "id": "0277d28f-5502-4cec-a115-4deecc9cab9b",
+              "kind": "numeric",
+              "maximum": 100,
+              "minimum": -100,
+              "name": "like_jane_smith_avatar",
+              "show_in_summary": false,
+              "source": "system",
+              "system_key": "like:1526d80b-1b25-5cac-9afa-90fb0021e885:$avatar",
+              "title": "$like: Jane Smith → avatar"
+            },
+            {
+              "can_be_unset": false,
+              "default_value": 0,
+              "description": "Officer Bob's liking for avatar",
+              "id": "9230afa3-af41-46d0-a25b-501f72469f57",
+              "kind": "numeric",
+              "maximum": 100,
+              "minimum": -100,
+              "name": "like_officer_bob_avatar",
+              "show_in_summary": false,
+              "source": "system",
+              "system_key": "like:aabedcd6-be30-559d-b157-60325d582b98:$avatar",
+              "title": "$like: Officer Bob → avatar"
+            },
+            {
+              "can_be_unset": false,
+              "default_value": 0,
+              "description": "Paul Harrison's liking for avatar",
+              "id": "0ac9a7ea-fcb6-4102-9229-6052720befac",
+              "kind": "numeric",
+              "maximum": 100,
+              "minimum": -100,
+              "name": "like_paul_harrison_avatar",
+              "show_in_summary": false,
+              "source": "system",
+              "system_key": "like:96154240-b810-5ed0-876e-88491b08ea74:$avatar",
+              "title": "$like: Paul Harrison → avatar"
+            }
+          ],
+          "people": [
+            {
+              "avatar": {
+                "background": "#fc8050",
+                "eyes": "oval",
+                "glasses": "none",
+                "hair": "womanShort",
+                "hair_color": "#171717",
+                "mouth": "smile",
+                "nose": "short",
+                "shirt": "polo",
+                "shirt_color": "#e8ab8a",
+                "skin": "#f5c1a5"
+              },
+              "biography": [
+                {
+                  "id": "2f096d8d-8aeb-47c8-82a8-f255e27b2e53",
+                  "label": "Gender",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "e8199d7b-da2e-4c3f-b565-b0cb06b1921d",
+                  "label": "Background",
+                  "multiline": true,
+                  "value": ""
+                },
+                {
+                  "id": "62d988b4-b3e2-4e23-8659-bd12ccd5193c",
+                  "label": "Ethnicity",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "b3f7173c-5596-4265-ac71-115f6cc19a5f",
+                  "label": "Age",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "9e9906b0-c7f7-4266-a221-6b5a00fb2363",
+                  "label": "Appearance",
+                  "multiline": true,
+                  "value": ""
+                }
+              ],
+              "description": "Photographer",
+              "display_name": "Jimmy Olson",
+              "id": "a91ad827-a17c-5990-b7d4-55d71b77edb4",
+              "image_data": "",
+              "image_source": "avatar",
+              "mode": "standard",
+              "name": "jimmy_olson",
+              "regard": 0,
+              "title": "Jimmy Olson",
+              "code": "JO"
+            },
+            {
+              "avatar": {
+                "background": "#fc8050",
+                "eyes": "oval",
+                "glasses": "none",
+                "hair": "womanShort",
+                "hair_color": "#171717",
+                "mouth": "smile",
+                "nose": "short",
+                "shirt": "polo",
+                "shirt_color": "#e8ab8a",
+                "skin": "#f5c1a5"
+              },
+              "biography": [
+                {
+                  "id": "0801ea09-39cd-4c8b-adcf-937c06bc0437",
+                  "label": "Gender",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "2e6bec73-23d1-4835-9c96-9281a4704405",
+                  "label": "Background",
+                  "multiline": true,
+                  "value": ""
+                },
+                {
+                  "id": "78e4483a-5469-45b3-8dfc-7e989d0a7edf",
+                  "label": "Ethnicity",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "59d5646e-172e-4d87-9eab-83c276b98b65",
+                  "label": "Age",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "104775a9-7623-4840-9dcf-4355c311768f",
+                  "label": "Appearance",
+                  "multiline": true,
+                  "value": ""
+                }
+              ],
+              "description": "Friend",
+              "display_name": "Jane Smith",
+              "id": "1526d80b-1b25-5cac-9afa-90fb0021e885",
+              "image_data": "",
+              "image_source": "avatar",
+              "mode": "standard",
+              "name": "jane_smith",
+              "regard": 0,
+              "title": "Jane Smith",
+              "code": "JS"
+            },
+            {
+              "avatar": {
+                "background": "#fc8050",
+                "eyes": "oval",
+                "glasses": "none",
+                "hair": "womanShort",
+                "hair_color": "#171717",
+                "mouth": "smile",
+                "nose": "short",
+                "shirt": "polo",
+                "shirt_color": "#e8ab8a",
+                "skin": "#f5c1a5"
+              },
+              "biography": [
+                {
+                  "id": "ab30aa9a-0a71-4392-ae8c-0361504111d3",
+                  "label": "Gender",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "86c67834-7c88-4c1e-9bbf-3de2ec1e0052",
+                  "label": "Background",
+                  "multiline": true,
+                  "value": ""
+                },
+                {
+                  "id": "5911db8f-c67f-404c-bd69-e67008d2ff1e",
+                  "label": "Ethnicity",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "c0ed3f55-40f6-492f-952f-62eb3d5dc333",
+                  "label": "Age",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "5706f6ae-7249-46b9-8d15-ee7fe4eff362",
+                  "label": "Appearance",
+                  "multiline": true,
+                  "value": ""
+                }
+              ],
+              "description": "Boss",
+              "display_name": "Officer Bob",
+              "id": "aabedcd6-be30-559d-b157-60325d582b98",
+              "image_data": "",
+              "image_source": "avatar",
+              "mode": "standard",
+              "name": "officer_bob",
+              "regard": 0,
+              "title": "Officer Bob",
+              "code": "OB"
+            },
+            {
+              "avatar": {
+                "background": "#fc8050",
+                "eyes": "oval",
+                "glasses": "none",
+                "hair": "womanShort",
+                "hair_color": "#171717",
+                "mouth": "smile",
+                "nose": "short",
+                "shirt": "polo",
+                "shirt_color": "#e8ab8a",
+                "skin": "#f5c1a5"
+              },
+              "biography": [
+                {
+                  "id": "3c304cb1-7d3a-434b-9ac3-b0925d515518",
+                  "label": "Gender",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "1031d48c-9f44-415c-9bd7-f29a0db76cff",
+                  "label": "Background",
+                  "multiline": true,
+                  "value": ""
+                },
+                {
+                  "id": "a807fa64-44cc-4e59-8daa-b3eecb538774",
+                  "label": "Ethnicity",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "bee9b6c8-ee85-463c-ba05-2f8847f69130",
+                  "label": "Age",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "325a3878-b65e-484f-8d44-409deb95ab22",
+                  "label": "Appearance",
+                  "multiline": true,
+                  "value": ""
+                }
+              ],
+              "description": "Evil person",
+              "display_name": "Paul Harrison",
+              "id": "96154240-b810-5ed0-876e-88491b08ea74",
+              "image_data": "",
+              "image_source": "avatar",
+              "mode": "standard",
+              "name": "paul_harrison",
+              "regard": 0,
+              "title": "Paul Harrison",
+              "code": "PH"
+            }
+          ],
+          "people_groups": [
+            {
+              "description": "Members of the American Bad Guy Association",
+              "id": "cb6d7d04-3511-5541-be5c-aabadae67758",
+              "name": "bad_guys",
+              "person_ids": [
+                "a91ad827-a17c-5990-b7d4-55d71b77edb4",
+                "1526d80b-1b25-5cac-9afa-90fb0021e885",
+                "aabedcd6-be30-559d-b157-60325d582b98",
+                "96154240-b810-5ed0-876e-88491b08ea74"
+              ],
+              "title": "Bad Guys"
+            }
+          ],
+          "state_flows": [
+            {
+              "id": "04053df5-1063-577d-a7d7-4dfaa25ff594",
+              "items": [
+                {
+                  "description": "",
+                  "id": "ffb6dda5-b8e0-5123-a314-88b5ca283f85",
+                  "kind": "stage",
+                  "title": "Start stage",
+                  "updates": []
+                }
+              ],
+              "title": "Start"
+            },
+            {
+              "id": "a175d79c-ce36-5afc-9689-36ee2515c707",
+              "items": [
+                {
+                  "description": "",
+                  "id": "331ecc5b-f9a8-5440-858b-01b2c1e0ae0f",
+                  "kind": "stage",
+                  "title": "Second stage",
+                  "updates": []
+                },
+                {
+                  "id": "8f1fb453-0347-523e-8309-859b30156eed",
+                  "kind": "stop"
+                }
+              ],
+              "title": "Second state"
+            }
+          ],
+          "state_initialized": true,
+          "blocks": [
+            {
+              "content_id": "38a6c151-86d3-5402-b868-701f9f711d99",
+              "flow_id": "6a3671d2-1b33-5f0c-ab73-8f024ef55fbd",
+              "id": "a17c3671-ed82-5d1f-b685-47a39499a183",
+              "position": 0
+            }
+          ],
+          "boards": [
+            {
+              "id": "764d60c4-ca48-5947-8758-6d966f771a3b",
+              "name": "main",
+              "title": "Main"
+            }
+          ],
+          "contents": [
+            {
+              "description": "The outcome establishes a new balance.",
+              "id": "38a6c151-86d3-5402-b868-701f9f711d99",
+              "kind": "completion",
+              "name": "resolution",
+              "title": "Resolution",
+              "options": []
+            }
+          ],
+          "flows": [
+            {
+              "board_id": "764d60c4-ca48-5947-8758-6d966f771a3b",
+              "id": "6a3671d2-1b33-5f0c-ab73-8f024ef55fbd",
+              "name": "main_flow",
+              "title": "Main Flow",
+              "position": 0
+            }
+          ],
+          "places": [],
+          "references": [],
+          "revision": 1,
+          "root_board_id": "764d60c4-ca48-5947-8758-6d966f771a3b",
+          "schema_version": 2,
+          "story_id": "00000000-0000-4000-8000-000000000001",
+          "story_name": "a_taste_for_danger",
+          "story_title": "A Taste for Danger"
+        }
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "revision": 2,
+        "document": {
+          "conversation_root_id": "98689be3-e8cf-5afc-a13a-4ad6c043cb0b",
+          "conversation_collections": [
+            {
+              "id": "98689be3-e8cf-5afc-a13a-4ad6c043cb0b",
+              "title": "Initial Conversation"
+            }
+          ],
+          "conversations": [],
+          "fact_categories": [],
+          "facts": [
+            {
+              "can_be_unset": false,
+              "default_value": 0,
+              "description": "Jimmy Olson's liking for avatar",
+              "id": "30f78377-8ff6-499a-b10c-b2288a72256f",
+              "kind": "numeric",
+              "maximum": 100,
+              "minimum": -100,
+              "name": "like_jimmy_olson_avatar",
+              "show_in_summary": false,
+              "source": "system",
+              "system_key": "like:a91ad827-a17c-5990-b7d4-55d71b77edb4:$avatar",
+              "title": "$like: Jimmy Olson → avatar"
+            },
+            {
+              "can_be_unset": false,
+              "default_value": 0,
+              "description": "Jane Smith's liking for avatar",
+              "id": "0277d28f-5502-4cec-a115-4deecc9cab9b",
+              "kind": "numeric",
+              "maximum": 100,
+              "minimum": -100,
+              "name": "like_jane_smith_avatar",
+              "show_in_summary": false,
+              "source": "system",
+              "system_key": "like:1526d80b-1b25-5cac-9afa-90fb0021e885:$avatar",
+              "title": "$like: Jane Smith → avatar"
+            },
+            {
+              "can_be_unset": false,
+              "default_value": 0,
+              "description": "Officer Bob's liking for avatar",
+              "id": "9230afa3-af41-46d0-a25b-501f72469f57",
+              "kind": "numeric",
+              "maximum": 100,
+              "minimum": -100,
+              "name": "like_officer_bob_avatar",
+              "show_in_summary": false,
+              "source": "system",
+              "system_key": "like:aabedcd6-be30-559d-b157-60325d582b98:$avatar",
+              "title": "$like: Officer Bob → avatar"
+            },
+            {
+              "can_be_unset": false,
+              "default_value": 0,
+              "description": "Paul Harrison's liking for avatar",
+              "id": "0ac9a7ea-fcb6-4102-9229-6052720befac",
+              "kind": "numeric",
+              "maximum": 100,
+              "minimum": -100,
+              "name": "like_paul_harrison_avatar",
+              "show_in_summary": false,
+              "source": "system",
+              "system_key": "like:96154240-b810-5ed0-876e-88491b08ea74:$avatar",
+              "title": "$like: Paul Harrison → avatar"
+            }
+          ],
+          "people": [
+            {
+              "avatar": {
+                "background": "#fc8050",
+                "eyes": "oval",
+                "glasses": "none",
+                "hair": "womanShort",
+                "hair_color": "#171717",
+                "mouth": "smile",
+                "nose": "short",
+                "shirt": "polo",
+                "shirt_color": "#e8ab8a",
+                "skin": "#f5c1a5"
+              },
+              "biography": [
+                {
+                  "id": "2f096d8d-8aeb-47c8-82a8-f255e27b2e53",
+                  "label": "Gender",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "e8199d7b-da2e-4c3f-b565-b0cb06b1921d",
+                  "label": "Background",
+                  "multiline": true,
+                  "value": ""
+                },
+                {
+                  "id": "62d988b4-b3e2-4e23-8659-bd12ccd5193c",
+                  "label": "Ethnicity",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "b3f7173c-5596-4265-ac71-115f6cc19a5f",
+                  "label": "Age",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "9e9906b0-c7f7-4266-a221-6b5a00fb2363",
+                  "label": "Appearance",
+                  "multiline": true,
+                  "value": ""
+                }
+              ],
+              "description": "Photographer",
+              "display_name": "Jimmy Olson",
+              "id": "a91ad827-a17c-5990-b7d4-55d71b77edb4",
+              "image_data": "",
+              "image_source": "avatar",
+              "mode": "standard",
+              "name": "jimmy_olson",
+              "regard": 0,
+              "title": "Jimmy Olson",
+              "code": "JO"
+            },
+            {
+              "avatar": {
+                "background": "#fc8050",
+                "eyes": "oval",
+                "glasses": "none",
+                "hair": "womanShort",
+                "hair_color": "#171717",
+                "mouth": "smile",
+                "nose": "short",
+                "shirt": "polo",
+                "shirt_color": "#e8ab8a",
+                "skin": "#f5c1a5"
+              },
+              "biography": [
+                {
+                  "id": "0801ea09-39cd-4c8b-adcf-937c06bc0437",
+                  "label": "Gender",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "2e6bec73-23d1-4835-9c96-9281a4704405",
+                  "label": "Background",
+                  "multiline": true,
+                  "value": ""
+                },
+                {
+                  "id": "78e4483a-5469-45b3-8dfc-7e989d0a7edf",
+                  "label": "Ethnicity",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "59d5646e-172e-4d87-9eab-83c276b98b65",
+                  "label": "Age",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "104775a9-7623-4840-9dcf-4355c311768f",
+                  "label": "Appearance",
+                  "multiline": true,
+                  "value": ""
+                }
+              ],
+              "description": "Friend",
+              "display_name": "Jane Smith",
+              "id": "1526d80b-1b25-5cac-9afa-90fb0021e885",
+              "image_data": "",
+              "image_source": "avatar",
+              "mode": "standard",
+              "name": "jane_smith",
+              "regard": 0,
+              "title": "Jane Smith",
+              "code": "JS"
+            },
+            {
+              "avatar": {
+                "background": "#fc8050",
+                "eyes": "oval",
+                "glasses": "none",
+                "hair": "womanShort",
+                "hair_color": "#171717",
+                "mouth": "smile",
+                "nose": "short",
+                "shirt": "polo",
+                "shirt_color": "#e8ab8a",
+                "skin": "#f5c1a5"
+              },
+              "biography": [
+                {
+                  "id": "ab30aa9a-0a71-4392-ae8c-0361504111d3",
+                  "label": "Gender",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "86c67834-7c88-4c1e-9bbf-3de2ec1e0052",
+                  "label": "Background",
+                  "multiline": true,
+                  "value": ""
+                },
+                {
+                  "id": "5911db8f-c67f-404c-bd69-e67008d2ff1e",
+                  "label": "Ethnicity",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "c0ed3f55-40f6-492f-952f-62eb3d5dc333",
+                  "label": "Age",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "5706f6ae-7249-46b9-8d15-ee7fe4eff362",
+                  "label": "Appearance",
+                  "multiline": true,
+                  "value": ""
+                }
+              ],
+              "description": "Boss",
+              "display_name": "Officer Bob",
+              "id": "aabedcd6-be30-559d-b157-60325d582b98",
+              "image_data": "",
+              "image_source": "avatar",
+              "mode": "standard",
+              "name": "officer_bob",
+              "regard": 0,
+              "title": "Officer Bob",
+              "code": "OB"
+            },
+            {
+              "avatar": {
+                "background": "#fc8050",
+                "eyes": "oval",
+                "glasses": "none",
+                "hair": "womanShort",
+                "hair_color": "#171717",
+                "mouth": "smile",
+                "nose": "short",
+                "shirt": "polo",
+                "shirt_color": "#e8ab8a",
+                "skin": "#f5c1a5"
+              },
+              "biography": [
+                {
+                  "id": "3c304cb1-7d3a-434b-9ac3-b0925d515518",
+                  "label": "Gender",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "1031d48c-9f44-415c-9bd7-f29a0db76cff",
+                  "label": "Background",
+                  "multiline": true,
+                  "value": ""
+                },
+                {
+                  "id": "a807fa64-44cc-4e59-8daa-b3eecb538774",
+                  "label": "Ethnicity",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "bee9b6c8-ee85-463c-ba05-2f8847f69130",
+                  "label": "Age",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "325a3878-b65e-484f-8d44-409deb95ab22",
+                  "label": "Appearance",
+                  "multiline": true,
+                  "value": ""
+                }
+              ],
+              "description": "Evil person",
+              "display_name": "Paul Harrison",
+              "id": "96154240-b810-5ed0-876e-88491b08ea74",
+              "image_data": "",
+              "image_source": "avatar",
+              "mode": "standard",
+              "name": "paul_harrison",
+              "regard": 0,
+              "title": "Paul Harrison",
+              "code": "PH"
+            }
+          ],
+          "people_groups": [
+            {
+              "description": "Members of the American Bad Guy Association",
+              "id": "cb6d7d04-3511-5541-be5c-aabadae67758",
+              "name": "bad_guys",
+              "person_ids": [
+                "a91ad827-a17c-5990-b7d4-55d71b77edb4",
+                "1526d80b-1b25-5cac-9afa-90fb0021e885",
+                "aabedcd6-be30-559d-b157-60325d582b98",
+                "96154240-b810-5ed0-876e-88491b08ea74"
+              ],
+              "title": "Bad Guys"
+            }
+          ],
+          "state_flows": [
+            {
+              "id": "04053df5-1063-577d-a7d7-4dfaa25ff594",
+              "items": [
+                {
+                  "description": "",
+                  "id": "ffb6dda5-b8e0-5123-a314-88b5ca283f85",
+                  "kind": "stage",
+                  "title": "Start stage",
+                  "updates": []
+                }
+              ],
+              "title": "Start"
+            },
+            {
+              "id": "a175d79c-ce36-5afc-9689-36ee2515c707",
+              "items": [
+                {
+                  "description": "",
+                  "id": "331ecc5b-f9a8-5440-858b-01b2c1e0ae0f",
+                  "kind": "stage",
+                  "title": "Second stage",
+                  "updates": []
+                },
+                {
+                  "id": "8f1fb453-0347-523e-8309-859b30156eed",
+                  "kind": "stop"
+                }
+              ],
+              "title": "Second state"
+            }
+          ],
+          "state_initialized": true,
+          "blocks": [
+            {
+              "content_id": "38a6c151-86d3-5402-b868-701f9f711d99",
+              "flow_id": "6a3671d2-1b33-5f0c-ab73-8f024ef55fbd",
+              "id": "a17c3671-ed82-5d1f-b685-47a39499a183",
+              "position": 0
+            }
+          ],
+          "boards": [
+            {
+              "id": "764d60c4-ca48-5947-8758-6d966f771a3b",
+              "name": "main",
+              "title": "Main"
+            }
+          ],
+          "contents": [
+            {
+              "description": "The outcome establishes a new balance.",
+              "id": "38a6c151-86d3-5402-b868-701f9f711d99",
+              "kind": "completion",
+              "name": "resolution",
+              "title": "Resolution",
+              "options": []
+            }
+          ],
+          "flows": [
+            {
+              "board_id": "764d60c4-ca48-5947-8758-6d966f771a3b",
+              "id": "6a3671d2-1b33-5f0c-ab73-8f024ef55fbd",
+              "name": "main_flow",
+              "title": "Main Flow",
+              "position": 0
+            }
+          ],
+          "places": [],
+          "references": [],
+          "revision": 2,
+          "root_board_id": "764d60c4-ca48-5947-8758-6d966f771a3b",
+          "schema_version": 2,
+          "story_id": "00000000-0000-4000-8000-000000000001",
+          "story_name": "a_taste_for_danger",
+          "story_title": "A Taste for Danger"
+        }
+      }
+    }
+  },
+  {
+    "operation_id": "story-server_StoriesController_initialize",
+    "request": {
+      "method": "POST",
+      "path": "/studio-api/stories/00000000-0000-4000-8000-000000000001/initialize",
+      "query": {
+        "delivery": "example"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "document": {
+          "conversation_root_id": "98689be3-e8cf-5afc-a13a-4ad6c043cb0b",
+          "conversation_collections": [
+            {
+              "id": "98689be3-e8cf-5afc-a13a-4ad6c043cb0b",
+              "title": "Initial Conversation"
+            }
+          ],
+          "conversations": [],
+          "fact_categories": [],
+          "facts": [
+            {
+              "can_be_unset": false,
+              "default_value": 0,
+              "description": "Jimmy Olson's liking for avatar",
+              "id": "30f78377-8ff6-499a-b10c-b2288a72256f",
+              "kind": "numeric",
+              "maximum": 100,
+              "minimum": -100,
+              "name": "like_jimmy_olson_avatar",
+              "show_in_summary": false,
+              "source": "system",
+              "system_key": "like:a91ad827-a17c-5990-b7d4-55d71b77edb4:$avatar",
+              "title": "$like: Jimmy Olson → avatar"
+            },
+            {
+              "can_be_unset": false,
+              "default_value": 0,
+              "description": "Jane Smith's liking for avatar",
+              "id": "0277d28f-5502-4cec-a115-4deecc9cab9b",
+              "kind": "numeric",
+              "maximum": 100,
+              "minimum": -100,
+              "name": "like_jane_smith_avatar",
+              "show_in_summary": false,
+              "source": "system",
+              "system_key": "like:1526d80b-1b25-5cac-9afa-90fb0021e885:$avatar",
+              "title": "$like: Jane Smith → avatar"
+            },
+            {
+              "can_be_unset": false,
+              "default_value": 0,
+              "description": "Officer Bob's liking for avatar",
+              "id": "9230afa3-af41-46d0-a25b-501f72469f57",
+              "kind": "numeric",
+              "maximum": 100,
+              "minimum": -100,
+              "name": "like_officer_bob_avatar",
+              "show_in_summary": false,
+              "source": "system",
+              "system_key": "like:aabedcd6-be30-559d-b157-60325d582b98:$avatar",
+              "title": "$like: Officer Bob → avatar"
+            },
+            {
+              "can_be_unset": false,
+              "default_value": 0,
+              "description": "Paul Harrison's liking for avatar",
+              "id": "0ac9a7ea-fcb6-4102-9229-6052720befac",
+              "kind": "numeric",
+              "maximum": 100,
+              "minimum": -100,
+              "name": "like_paul_harrison_avatar",
+              "show_in_summary": false,
+              "source": "system",
+              "system_key": "like:96154240-b810-5ed0-876e-88491b08ea74:$avatar",
+              "title": "$like: Paul Harrison → avatar"
+            }
+          ],
+          "people": [
+            {
+              "avatar": {
+                "background": "#fc8050",
+                "eyes": "oval",
+                "glasses": "none",
+                "hair": "womanShort",
+                "hair_color": "#171717",
+                "mouth": "smile",
+                "nose": "short",
+                "shirt": "polo",
+                "shirt_color": "#e8ab8a",
+                "skin": "#f5c1a5"
+              },
+              "biography": [
+                {
+                  "id": "2f096d8d-8aeb-47c8-82a8-f255e27b2e53",
+                  "label": "Gender",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "e8199d7b-da2e-4c3f-b565-b0cb06b1921d",
+                  "label": "Background",
+                  "multiline": true,
+                  "value": ""
+                },
+                {
+                  "id": "62d988b4-b3e2-4e23-8659-bd12ccd5193c",
+                  "label": "Ethnicity",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "b3f7173c-5596-4265-ac71-115f6cc19a5f",
+                  "label": "Age",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "9e9906b0-c7f7-4266-a221-6b5a00fb2363",
+                  "label": "Appearance",
+                  "multiline": true,
+                  "value": ""
+                }
+              ],
+              "description": "Photographer",
+              "display_name": "Jimmy Olson",
+              "id": "a91ad827-a17c-5990-b7d4-55d71b77edb4",
+              "image_data": "",
+              "image_source": "avatar",
+              "mode": "standard",
+              "name": "jimmy_olson",
+              "regard": 0,
+              "title": "Jimmy Olson",
+              "code": "JO"
+            },
+            {
+              "avatar": {
+                "background": "#fc8050",
+                "eyes": "oval",
+                "glasses": "none",
+                "hair": "womanShort",
+                "hair_color": "#171717",
+                "mouth": "smile",
+                "nose": "short",
+                "shirt": "polo",
+                "shirt_color": "#e8ab8a",
+                "skin": "#f5c1a5"
+              },
+              "biography": [
+                {
+                  "id": "0801ea09-39cd-4c8b-adcf-937c06bc0437",
+                  "label": "Gender",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "2e6bec73-23d1-4835-9c96-9281a4704405",
+                  "label": "Background",
+                  "multiline": true,
+                  "value": ""
+                },
+                {
+                  "id": "78e4483a-5469-45b3-8dfc-7e989d0a7edf",
+                  "label": "Ethnicity",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "59d5646e-172e-4d87-9eab-83c276b98b65",
+                  "label": "Age",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "104775a9-7623-4840-9dcf-4355c311768f",
+                  "label": "Appearance",
+                  "multiline": true,
+                  "value": ""
+                }
+              ],
+              "description": "Friend",
+              "display_name": "Jane Smith",
+              "id": "1526d80b-1b25-5cac-9afa-90fb0021e885",
+              "image_data": "",
+              "image_source": "avatar",
+              "mode": "standard",
+              "name": "jane_smith",
+              "regard": 0,
+              "title": "Jane Smith",
+              "code": "JS"
+            },
+            {
+              "avatar": {
+                "background": "#fc8050",
+                "eyes": "oval",
+                "glasses": "none",
+                "hair": "womanShort",
+                "hair_color": "#171717",
+                "mouth": "smile",
+                "nose": "short",
+                "shirt": "polo",
+                "shirt_color": "#e8ab8a",
+                "skin": "#f5c1a5"
+              },
+              "biography": [
+                {
+                  "id": "ab30aa9a-0a71-4392-ae8c-0361504111d3",
+                  "label": "Gender",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "86c67834-7c88-4c1e-9bbf-3de2ec1e0052",
+                  "label": "Background",
+                  "multiline": true,
+                  "value": ""
+                },
+                {
+                  "id": "5911db8f-c67f-404c-bd69-e67008d2ff1e",
+                  "label": "Ethnicity",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "c0ed3f55-40f6-492f-952f-62eb3d5dc333",
+                  "label": "Age",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "5706f6ae-7249-46b9-8d15-ee7fe4eff362",
+                  "label": "Appearance",
+                  "multiline": true,
+                  "value": ""
+                }
+              ],
+              "description": "Boss",
+              "display_name": "Officer Bob",
+              "id": "aabedcd6-be30-559d-b157-60325d582b98",
+              "image_data": "",
+              "image_source": "avatar",
+              "mode": "standard",
+              "name": "officer_bob",
+              "regard": 0,
+              "title": "Officer Bob",
+              "code": "OB"
+            },
+            {
+              "avatar": {
+                "background": "#fc8050",
+                "eyes": "oval",
+                "glasses": "none",
+                "hair": "womanShort",
+                "hair_color": "#171717",
+                "mouth": "smile",
+                "nose": "short",
+                "shirt": "polo",
+                "shirt_color": "#e8ab8a",
+                "skin": "#f5c1a5"
+              },
+              "biography": [
+                {
+                  "id": "3c304cb1-7d3a-434b-9ac3-b0925d515518",
+                  "label": "Gender",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "1031d48c-9f44-415c-9bd7-f29a0db76cff",
+                  "label": "Background",
+                  "multiline": true,
+                  "value": ""
+                },
+                {
+                  "id": "a807fa64-44cc-4e59-8daa-b3eecb538774",
+                  "label": "Ethnicity",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "bee9b6c8-ee85-463c-ba05-2f8847f69130",
+                  "label": "Age",
+                  "multiline": false,
+                  "value": ""
+                },
+                {
+                  "id": "325a3878-b65e-484f-8d44-409deb95ab22",
+                  "label": "Appearance",
+                  "multiline": true,
+                  "value": ""
+                }
+              ],
+              "description": "Evil person",
+              "display_name": "Paul Harrison",
+              "id": "96154240-b810-5ed0-876e-88491b08ea74",
+              "image_data": "",
+              "image_source": "avatar",
+              "mode": "standard",
+              "name": "paul_harrison",
+              "regard": 0,
+              "title": "Paul Harrison",
+              "code": "PH"
+            }
+          ],
+          "people_groups": [
+            {
+              "description": "Members of the American Bad Guy Association",
+              "id": "cb6d7d04-3511-5541-be5c-aabadae67758",
+              "name": "bad_guys",
+              "person_ids": [
+                "a91ad827-a17c-5990-b7d4-55d71b77edb4",
+                "1526d80b-1b25-5cac-9afa-90fb0021e885",
+                "aabedcd6-be30-559d-b157-60325d582b98",
+                "96154240-b810-5ed0-876e-88491b08ea74"
+              ],
+              "title": "Bad Guys"
+            }
+          ],
+          "state_flows": [
+            {
+              "id": "04053df5-1063-577d-a7d7-4dfaa25ff594",
+              "items": [
+                {
+                  "description": "",
+                  "id": "ffb6dda5-b8e0-5123-a314-88b5ca283f85",
+                  "kind": "stage",
+                  "title": "Start stage",
+                  "updates": []
+                }
+              ],
+              "title": "Start"
+            },
+            {
+              "id": "a175d79c-ce36-5afc-9689-36ee2515c707",
+              "items": [
+                {
+                  "description": "",
+                  "id": "331ecc5b-f9a8-5440-858b-01b2c1e0ae0f",
+                  "kind": "stage",
+                  "title": "Second stage",
+                  "updates": []
+                },
+                {
+                  "id": "8f1fb453-0347-523e-8309-859b30156eed",
+                  "kind": "stop"
+                }
+              ],
+              "title": "Second state"
+            }
+          ],
+          "state_initialized": true,
+          "blocks": [
+            {
+              "content_id": "38a6c151-86d3-5402-b868-701f9f711d99",
+              "flow_id": "6a3671d2-1b33-5f0c-ab73-8f024ef55fbd",
+              "id": "a17c3671-ed82-5d1f-b685-47a39499a183",
+              "position": 0
+            }
+          ],
+          "boards": [
+            {
+              "id": "764d60c4-ca48-5947-8758-6d966f771a3b",
+              "name": "main",
+              "title": "Main"
+            }
+          ],
+          "contents": [
+            {
+              "description": "The outcome establishes a new balance.",
+              "id": "38a6c151-86d3-5402-b868-701f9f711d99",
+              "kind": "completion",
+              "name": "resolution",
+              "title": "Resolution",
+              "options": []
+            }
+          ],
+          "flows": [
+            {
+              "board_id": "764d60c4-ca48-5947-8758-6d966f771a3b",
+              "id": "6a3671d2-1b33-5f0c-ab73-8f024ef55fbd",
+              "name": "main_flow",
+              "title": "Main Flow",
+              "position": 0
+            }
+          ],
+          "places": [],
+          "references": [],
+          "revision": 1,
+          "root_board_id": "764d60c4-ca48-5947-8758-6d966f771a3b",
+          "schema_version": 2,
+          "story_id": "00000000-0000-4000-8000-000000000001",
+          "story_name": "a_taste_for_danger",
+          "story_title": "A Taste for Danger"
+        }
+      }
+    }
+  },
+  {
+    "operation_id": "story-server_PlayerController_read",
+    "request": {
+      "method": "GET",
+      "path": "/story/00000000-0000-4000-8000-000000000001/user/00000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "content": [],
+        "count": 1,
+        "from": 0,
+        "next_from": 0,
+        "story_title": "Arrival"
+      }
+    }
+  },
+  {
+    "operation_id": "story-server_PlayerController_advance",
+    "request": {
+      "method": "POST",
+      "path": "/story/00000000-0000-4000-8000-000000000001/user/00000000-0000-4000-8000-000000000001",
+      "body": {
+        "choice": "example"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "content": [],
+        "count": 1,
+        "from": 0,
+        "next_from": 0,
+        "story_title": "Arrival"
+      }
+    }
+  },
+  {
+    "operation_id": "story-server_PlayerController_command",
+    "request": {
+      "method": "POST",
+      "path": "/story/00000000-0000-4000-8000-000000000001/user/00000000-0000-4000-8000-000000000001/command",
+      "body": {
+        "action_id": "00000000-0000-4000-8000-000000000001",
+        "expected_revision": 1,
+        "request_id": "00000000-0000-4000-8000-000000000001"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "content": [],
+        "count": 1,
+        "from": 0,
+        "next_from": 0,
+        "story_title": "Arrival"
+      }
+    }
+  },
+  {
+    "operation_id": "story-server_PlayerController_history",
+    "request": {
+      "method": "GET",
+      "path": "/story/00000000-0000-4000-8000-000000000001/user/00000000-0000-4000-8000-000000000001/history"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "content": [],
+        "count": 1,
+        "from": 0,
+        "steps": 0,
+        "total": 0
+      }
+    }
+  },
+  {
+    "operation_id": "story-server_ReaderController_session",
+    "request": {
+      "method": "GET",
+      "path": "/studio-api/public/stories/00000000-0000-4000-8000-000000000001/session"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "user": {
+          "id": "00000000-0000-4000-8000-000000000001"
+        }
+      }
+    }
+  },
+  {
+    "operation_id": "story-server_ReaderController_read_0_read",
+    "request": {
+      "method": "GET",
+      "path": "/studio-api/public/stories/00000000-0000-4000-8000-000000000001/user/00000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "content": [],
+        "count": 1,
+        "from": 0,
+        "next_from": 0,
+        "story_title": "Arrival"
+      }
+    }
+  },
+  {
+    "operation_id": "story-server_ReaderController_read_0_advance",
+    "request": {
+      "method": "POST",
+      "path": "/studio-api/public/stories/00000000-0000-4000-8000-000000000001/user/00000000-0000-4000-8000-000000000001",
+      "body": {
+        "choice": "example"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "content": [],
+        "count": 1,
+        "from": 0,
+        "next_from": 0,
+        "story_title": "Arrival"
+      }
+    }
+  },
+  {
+    "operation_id": "story-server_ReaderController_read_1_command",
+    "request": {
+      "method": "POST",
+      "path": "/studio-api/public/stories/00000000-0000-4000-8000-000000000001/user/00000000-0000-4000-8000-000000000001/command",
+      "body": {
+        "action_id": "00000000-0000-4000-8000-000000000001",
+        "expected_revision": 1,
+        "request_id": "00000000-0000-4000-8000-000000000001"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "content": [],
+        "count": 1,
+        "from": 0,
+        "next_from": 0,
+        "story_title": "Arrival"
+      }
+    }
+  },
+  {
+    "operation_id": "story-server_ReaderController_read_1_history",
+    "request": {
+      "method": "GET",
+      "path": "/studio-api/public/stories/00000000-0000-4000-8000-000000000001/user/00000000-0000-4000-8000-000000000001/history"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "content": [],
+        "count": 1,
+        "from": 0,
+        "steps": 0,
+        "total": 0
+      }
+    }
+  },
+  {
+    "operation_id": "story-server_ReaderController_image",
+    "request": {
+      "method": "GET",
+      "path": "/studio-api/public/stories/00000000-0000-4000-8000-000000000001/images/00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "image/*"
+      },
+      "body_file": "downloaded-media.bin"
+    }
+  },
+  {
+    "operation_id": "story-server_CollectionController_opalfern",
+    "request": {
+      "method": "GET",
+      "path": "/studio-api/public/collections/opalfern"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "intro_story_id": "00000000-0000-4000-8000-000000000001",
+        "stories": []
+      }
+    }
+  },
+  {
+    "operation_id": "story-server_PublicationController_capture",
+    "request": {
+      "method": "POST",
+      "path": "/studio-api/stories/00000000-0000-4000-8000-000000000001/editions/00000000-0000-4000-8000-000000000001/capture"
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "edition_id": "00000000-0000-4000-8000-000000000001",
+        "revision": 1
+      }
+    }
+  }
+]

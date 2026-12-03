@@ -1,0 +1,14 @@
+{
+  "main": {
+    "declared_external_routes": 127,
+    "http_operations": 129,
+    "schemas": 733,
+    "excluded_internal_or_socket_declarations": 149
+  },
+  "compatible": {
+    "declared_external_routes": 122,
+    "http_operations": 124,
+    "schemas": 733,
+    "excluded_internal_or_socket_declarations": 147
+  }
+}

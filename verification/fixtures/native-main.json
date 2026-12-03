@@ -1,0 +1,95 @@
+{
+  "containment_nodes": [
+    {
+      "content_type": "character",
+      "description": "",
+      "id": "4a5c79a2-5afa-429c-81fa-f7d231414540",
+      "kind": "root",
+      "name": "untitled",
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "title": ""
+    },
+    {
+      "content_type": "content",
+      "description": "",
+      "id": "865330e4-c981-452e-81da-e774ab737512",
+      "kind": "root",
+      "name": "untitled",
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "title": ""
+    },
+    {
+      "content_type": "conversation",
+      "description": "",
+      "id": "af8ce2f1-48ec-5b46-be1d-c22d47a5822b",
+      "kind": "root",
+      "name": "initial_conversation",
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "title": "Initial Conversation"
+    },
+    {
+      "content_type": "fact",
+      "description": "",
+      "id": "7d8bc1bd-09aa-4b53-802b-ab0d2b70ddcf",
+      "kind": "root",
+      "name": "untitled",
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "title": ""
+    },
+    {
+      "content_type": "image",
+      "description": "",
+      "id": "1c41eaf8-0d65-426e-8898-8948f2ab42ca",
+      "kind": "root",
+      "name": "untitled",
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "title": ""
+    },
+    {
+      "content_type": "place",
+      "description": "",
+      "id": "7ef6175a-35ae-41d8-8038-938a5a55226c",
+      "kind": "root",
+      "name": "untitled",
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "title": ""
+    },
+    {
+      "content_type": "state",
+      "description": "",
+      "id": "72758714-894b-41aa-84ac-2b049836e966",
+      "kind": "root",
+      "name": "untitled",
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "title": ""
+    },
+    {
+      "content_type": "story",
+      "description": "",
+      "id": "99af1a80-653c-5b35-b158-183e150304da",
+      "kind": "sequence",
+      "name": "main",
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "title": "Main"
+    }
+  ],
+  "conversation_root_id": "af8ce2f1-48ec-5b46-be1d-c22d47a5822b",
+  "conversations": [],
+  "facts": [],
+  "people": [],
+  "state_initialized": true,
+  "contents": [],
+  "places": [],
+  "references": [],
+  "revision": 1,
+  "schema_version": 3,
+  "story_id": "00000000-0000-4000-8000-000000000001",
+  "story_name": "a_taste_for_danger",
+  "story_title": "A Taste for Danger",
+  "containment_records": [],
+  "containment_version": 3,
+  "root_node_id": "99af1a80-653c-5b35-b158-183e150304da",
+  "state_items": [],
+  "state_options": [],
+  "state_rules": []
+}
