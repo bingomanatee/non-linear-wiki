@@ -5,7 +5,7 @@ export interface GetStoryStructureOutput {
     edition_id: string | null;
     editing_revision: number | null;
   };
-  schema_profile: "studio-containment-v3";
+  schema_profile: "studio-containment-v5";
   root: StoryStructureItem;
   editing_revision: number;
   node_count: number;

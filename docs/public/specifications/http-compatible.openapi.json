@@ -5,6 +5,7 @@
     "version": "b0a23791ec26",
     "description": "Source-derived contracts, not an assertion that every source operation is deployed. See the versioning guide. No internal system endpoints or socket events are included."
   },
+  "x-native-schema-version": 2,
   "servers": [
     {
       "url": "https://api.nonlinearstory.com"

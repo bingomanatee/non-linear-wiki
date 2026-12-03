@@ -1,8 +1,10 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { external, reachable } from './api/helpers.mjs';
 
-for (const profile of ['main', 'compatible']) {
+const profiles = process.argv.slice(2);
+for (const profile of profiles.length ? profiles : ['main', 'compatible']) {
   const source = JSON.parse(readFileSync('.data/api/' + profile + '.json'));
+  const all_declarations = source.operations.length;
   source.operations = source.operations.filter(external);
   const traceKeys = new Set(source.operations.flatMap((o) => o.contract));
   source.traces = Object.fromEntries(
@@ -46,10 +48,9 @@ for (const profile of ['main', 'compatible']) {
     source.models,
     ...named,
   ]);
-  source.inventory = {
-    all_declarations: profile === 'main' ? 276 : 269,
-    excluded_system_or_socket: profile === 'main' ? 149 : 147,
-  };
+  source.inventory = { all_declarations,
+    excluded_system_or_socket: all_declarations - source.operations.length };
+
   writeFileSync(
     'verification/api-sources/' + profile + '.json',
     JSON.stringify(source, null, 2) + '\n',

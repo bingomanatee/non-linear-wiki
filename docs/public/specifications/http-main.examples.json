@@ -2231,12 +2231,12 @@
           "places": [],
           "references": [],
           "revision": 1,
-          "schema_version": 3,
+          "schema_version": 5,
           "story_id": "00000000-0000-4000-8000-000000000001",
           "story_name": "a_taste_for_danger",
           "story_title": "A Taste for Danger",
           "containment_records": [],
-          "containment_version": 3,
+          "containment_version": 5,
           "root_node_id": "99af1a80-653c-5b35-b158-183e150304da",
           "state_items": [],
           "state_options": [],
@@ -2408,12 +2408,12 @@
           "places": [],
           "references": [],
           "revision": 1,
-          "schema_version": 3,
+          "schema_version": 5,
           "story_id": "00000000-0000-4000-8000-000000000001",
           "story_name": "a_taste_for_danger",
           "story_title": "A Taste for Danger",
           "containment_records": [],
-          "containment_version": 3,
+          "containment_version": 5,
           "root_node_id": "99af1a80-653c-5b35-b158-183e150304da",
           "state_items": [],
           "state_options": [],
@@ -2513,12 +2513,12 @@
           "places": [],
           "references": [],
           "revision": 1,
-          "schema_version": 3,
+          "schema_version": 5,
           "story_id": "00000000-0000-4000-8000-000000000001",
           "story_name": "a_taste_for_danger",
           "story_title": "A Taste for Danger",
           "containment_records": [],
-          "containment_version": 3,
+          "containment_version": 5,
           "root_node_id": "99af1a80-653c-5b35-b158-183e150304da",
           "state_items": [],
           "state_options": [],
@@ -2614,12 +2614,12 @@
           "places": [],
           "references": [],
           "revision": 2,
-          "schema_version": 3,
+          "schema_version": 5,
           "story_id": "00000000-0000-4000-8000-000000000001",
           "story_name": "a_taste_for_danger",
           "story_title": "A Taste for Danger",
           "containment_records": [],
-          "containment_version": 3,
+          "containment_version": 5,
           "root_node_id": "99af1a80-653c-5b35-b158-183e150304da",
           "state_items": [],
           "state_options": [],
@@ -2721,12 +2721,12 @@
           "places": [],
           "references": [],
           "revision": 1,
-          "schema_version": 3,
+          "schema_version": 5,
           "story_id": "00000000-0000-4000-8000-000000000001",
           "story_name": "a_taste_for_danger",
           "story_title": "A Taste for Danger",
           "containment_records": [],
-          "containment_version": 3,
+          "containment_version": 5,
           "root_node_id": "99af1a80-653c-5b35-b158-183e150304da",
           "state_items": [],
           "state_options": [],
@@ -2993,6 +2993,53 @@
         "edition_id": "00000000-0000-4000-8000-000000000001",
         "story_id": "00000000-0000-4000-8000-000000000001",
         "title": "Arrival"
+      }
+    }
+  },
+  {
+    "operation_id": "story-server_AuthorTokensController_list",
+    "request": {
+      "method": "GET",
+      "path": "/studio-api/stories/00000000-0000-4000-8000-000000000001/author-tokens"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "tokens": []
+      }
+    }
+  },
+  {
+    "operation_id": "story-server_AuthorTokensController_create",
+    "request": {
+      "method": "POST",
+      "path": "/studio-api/stories/00000000-0000-4000-8000-000000000001/author-tokens",
+      "body": {
+        "hours": 1,
+        "label": "0"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "created_at": "example",
+        "expires_at": "example",
+        "id": "00000000-0000-4000-8000-000000000001",
+        "label": "Continue",
+        "token": "example"
+      }
+    }
+  },
+  {
+    "operation_id": "story-server_AuthorTokensController_revoke",
+    "request": {
+      "method": "DELETE",
+      "path": "/studio-api/stories/00000000-0000-4000-8000-000000000001/author-tokens/00000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "tokens": []
       }
     }
   }

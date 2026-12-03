@@ -33,16 +33,16 @@ contracts are excluded. External clients do not need Socket.IO.
 - [Author-token contract](./author-tokens)
 - [Working with AI editors](./ai-editors)
 
-## Proposed MCP
+## Authoring MCP v5
 
-[The complete authoring MCP proposal](./mcp) specifies all eight requested
+[The complete authoring MCP contract](./mcp) specifies all eight requested
 tools: structural map, images, block reads, native block updates, soft deletion,
 named edition snapshots, edition listing, and read-only flow previews.
 
 It includes input/output schemas, version resolution, authorization, atomic
 writes, revision checks, retries, limits, and error semantics. Block creation
 and movement are documented as optional extensions, not assumed additions.
-**This MCP is a proposal, not a deployed service.** HTML and Markdown are
+**The eight core tools are implemented; deployment is not yet confirmed.** HTML and Markdown are
 read-only preview outputs; updates use native structured JSON only.
 
 ## Downloadable specifications
@@ -50,7 +50,7 @@ read-only preview outputs; updates use native structured JSON only.
 - [Current source HTTP API — OpenAPI 3.1](/specifications/http-main.openapi.json)
 - [Compatible source HTTP API — OpenAPI 3.1](/specifications/http-compatible.openapi.json)
 - [Access, media, and author-token extensions — OpenAPI 3.1](/specifications/http-extensions.openapi.json)
-- [Proposed MCP tool input/output schemas](/specifications/mcp-tools.json)
+- [MCP v5 tool input/output schemas](/specifications/mcp-tools.json)
 
 The two HTTP specifications identify exact source commits. They describe
 source contracts, not a claim that every development route is deployed.

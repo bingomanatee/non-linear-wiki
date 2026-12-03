@@ -6,7 +6,7 @@ profile; source availability is separate from deployment. Read
 
 ## main source profile
 
-Pinned source: `cf9250e2cc63ed4ca5acb858eaea0891ae34a182`.
+Pinned source: `ba4b9b0a848b721283f48c514d67d3c7182f7d26`.
 
 ### GET `/studio-api/stories/{story_id}/access`
 
@@ -77,6 +77,10 @@ Default success status: `200`. See the shared HTTP rules for response headers an
 <details>
 <summary>Validation, access, and error rules</summary>
 
+- When `request.headers.authorization`: `fail("403", "forbidden")`
+- When `context.authorization !== undefined`: `fail("401", "errors.invalid")`; `fail("401", "errors.invalid")`
+- When `!match`: `fail("401", "errors.invalid")`
+- When `!user`: `fail("401", "errors.invalid")`
 - When `context.origin && !this.config.origins.includes(context.origin)`: `fail("403", "forbidden")`
 
 </details>
@@ -84,7 +88,7 @@ Default success status: `200`. See the shared HTTP rules for response headers an
 Read the [shared HTTP rules](../http-contract) for body limits,
 headers, binary delivery, pagination, and failure envelopes.
 
-Source: `apps/story-server/src/reader/AccessController.ts:25`.
+Source: `apps/story-server/src/reader/AccessController.ts:27`.
 
 ### PUT `/studio-api/stories/{story_id}/access`
 
@@ -188,6 +192,10 @@ Default success status: `200`. See the shared HTTP rules for response headers an
 <summary>Validation, access, and error rules</summary>
 
 - When `conflict.status !== 409 || !conflict.current`: `throw error;`
+- When `request.headers.authorization`: `fail("403", "forbidden")`
+- When `context.authorization !== undefined`: `fail("401", "errors.invalid")`; `fail("401", "errors.invalid")`
+- When `!match`: `fail("401", "errors.invalid")`
+- When `!user`: `fail("401", "errors.invalid")`
 - When `context.origin && !this.config.origins.includes(context.origin)`: `fail("403", "forbidden")`
 - When `!value || typeof value !== 'object' || Array.isArray(value)`: `fail("422", "invalid_document")`
 
@@ -196,5 +204,5 @@ Default success status: `200`. See the shared HTTP rules for response headers an
 Read the [shared HTTP rules](../http-contract) for body limits,
 headers, binary delivery, pagination, and failure envelopes.
 
-Source: `apps/story-server/src/reader/AccessController.ts:30`.
+Source: `apps/story-server/src/reader/AccessController.ts:32`.
 

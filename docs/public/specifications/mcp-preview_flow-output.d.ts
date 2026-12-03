@@ -5,7 +5,7 @@ export interface PreviewFlowOutput {
     edition_id: string | null;
     editing_revision: number | null;
   };
-  schema_profile: "studio-containment-v3";
+  schema_profile: "studio-containment-v5";
   flow_id: string;
   format: "markdown" | "html";
   content: string;

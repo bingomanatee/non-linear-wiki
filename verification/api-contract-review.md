@@ -1,7 +1,9 @@
 # External API documentation acceptance
 
-Reviewed source profiles: main cf9250e2; compatible b0a23791. No application
-records, runtime code, access policies, publication state, or schemas changed.
+Reviewed profiles: schema 5 alignment source and compatible b0a23791. This
+documentation pass does not edit author content, production data or deployment.
+The source snapshot records its commit and working-tree status. The schema 5
+implementation is a separate isolated database clone, not a production update.
 
 ## Included
 
@@ -11,9 +13,9 @@ records, runtime code, access policies, publication state, or schemas changed.
 - TypeScript declarations and JSON exchanges for each operation; streamed and
   binary responses are identified rather than presented as JSON bodies.
 - Narration, access, and author-token extension contracts with source and
-  deployment status. Tokens are implemented in a separate feature branch;
+  deployment status. Tokens are implemented in the v5 source;
   production rollout is not claimed by these documentation checks.
-- All eight proposed MCP tools, plus two separately marked recommendations.
+- All eight implemented MCP v5 tools, plus two separately marked recommendations.
 - MCP schemas, TypeScript inputs/outputs, JSON examples, version defaults,
   immutable edition handling, sparse native writes, soft deletion, previews,
   authorization, retries, limits, and acceptance criteria.
@@ -22,7 +24,7 @@ records, runtime code, access policies, publication state, or schemas changed.
 ## Explicit exclusions
 
 Internal account/system/billing APIs, Socket.IO contracts, direct database
-writers, runtime implementation of the MCP, OAuth rollout, and unrestricted
+writers, deployment or OAuth rollout, and unrestricted
 HTML/Markdown write translation. No author story is used as a sample fixture.
 
 ## Verification

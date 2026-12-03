@@ -11,7 +11,7 @@
         "edition_id": "00000000-0000-4000-8000-000000000010",
         "editing_revision": null
       },
-      "schema_profile": "studio-containment-v3",
+      "schema_profile": "studio-containment-v5",
       "editing_revision": 42,
       "node_count": 2,
       "root": {
@@ -55,7 +55,7 @@
         "edition_id": "00000000-0000-4000-8000-000000000010",
         "editing_revision": null
       },
-      "schema_profile": "studio-containment-v3",
+      "schema_profile": "studio-containment-v5",
       "images": [
         {
           "id": "00000000-0000-4000-8000-000000000030",
@@ -87,7 +87,7 @@
         "edition_id": null,
         "editing_revision": 42
       },
-      "schema_profile": "studio-containment-v3",
+      "schema_profile": "studio-containment-v5",
       "blocks": [
         {
           "block_id": "00000000-0000-4000-8000-000000000020",
@@ -245,7 +245,7 @@
         "edition_id": null,
         "editing_revision": 42
       },
-      "schema_profile": "studio-containment-v3",
+      "schema_profile": "studio-containment-v5",
       "flow_id": "00000000-0000-4000-8000-000000000003",
       "format": "markdown",
       "content": "```text\nid: 00000000-0000-4000-8000-000000000020\n```\n\nWelcome to the valley.",

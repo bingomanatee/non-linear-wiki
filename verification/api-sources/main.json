@@ -1,5 +1,5 @@
 {
-  "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+  "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
   "operations": [
     {
       "id": "server_SessionController_command",
@@ -8895,13 +8895,14 @@
       "sse": false,
       "parameters": [],
       "response": {
-        "$ref": "#/components/schemas/story_server_612"
+        "$ref": "#/components/schemas/story_server_780"
       },
       "contract": [
         "apps/story-server/src/stories/StoriesController.ts:22",
         "apps/story-server/src/stories/StoriesService.ts:25",
-        "apps/story-server/src/auth/StoryAuth.ts:36",
-        "apps/story-server/src/auth/StoryAuth.ts:24"
+        "apps/story-server/src/auth/StoryAuth.ts:38",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
+        "apps/story-server/src/auth/StoryAuth.ts:57"
       ],
       "decorators": [
         "Get('session')"
@@ -8918,13 +8919,14 @@
       "sse": false,
       "parameters": [],
       "response": {
-        "$ref": "#/components/schemas/story_server_639"
+        "$ref": "#/components/schemas/story_server_846"
       },
       "contract": [
         "apps/story-server/src/stories/StoriesController.ts:26",
-        "apps/story-server/src/stories/StoriesService.ts:28",
-        "apps/story-server/src/auth/StoryAuth.ts:36",
-        "apps/story-server/src/auth/StoryAuth.ts:24"
+        "apps/story-server/src/stories/StoriesService.ts:30",
+        "apps/story-server/src/auth/StoryAuth.ts:38",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
+        "apps/story-server/src/auth/StoryAuth.ts:57"
       ],
       "decorators": [
         "Get('stories')"
@@ -8958,13 +8960,14 @@
         }
       ],
       "response": {
-        "$ref": "#/components/schemas/story_server_687"
+        "$ref": "#/components/schemas/story_server_893"
       },
       "contract": [
         "apps/story-server/src/stories/StoriesController.ts:30",
-        "apps/story-server/src/stories/StoriesService.ts:32",
-        "apps/story-server/src/auth/StoryAuth.ts:36",
-        "apps/story-server/src/auth/StoryAuth.ts:24",
+        "apps/story-server/src/stories/StoriesService.ts:36",
+        "apps/story-server/src/auth/StoryAuth.ts:38",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
+        "apps/story-server/src/auth/StoryAuth.ts:57",
         "apps/story-server/src/transport/input.ts:4",
         "apps/story-server/src/stories/present_document.ts:9"
       ],
@@ -9008,21 +9011,21 @@
           ],
           "optional": false,
           "schema": {
-            "$ref": "#/components/schemas/story_server_644"
+            "$ref": "#/components/schemas/story_server_851"
           },
           "type": "Record<string, unknown>"
         }
       ],
       "response": {
-        "$ref": "#/components/schemas/story_server_1056"
+        "$ref": "#/components/schemas/story_server_1258"
       },
       "contract": [
         "apps/story-server/src/stories/StoriesController.ts:34",
-        "apps/story-server/src/stories/StoriesService.ts:74",
-        "apps/story-server/src/auth/StoryAuth.ts:36",
-        "apps/story-server/src/auth/StoryAuth.ts:24",
-        "apps/story-server/src/transport/input.ts:4",
-        "apps/story-server/src/auth/StoryAuth.ts:44"
+        "apps/story-server/src/stories/StoriesService.ts:79",
+        "apps/story-server/src/auth/StoryAuth.ts:38",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
+        "apps/story-server/src/auth/StoryAuth.ts:57",
+        "apps/story-server/src/transport/input.ts:4"
       ],
       "decorators": [
         "Post('stories/:id/edit')"
@@ -9120,11 +9123,11 @@
       },
       "contract": [
         "apps/story-server/src/stories/StoriesController.ts:39",
-        "apps/story-server/src/stories/StoriesService.ts:105",
-        "apps/story-server/src/auth/StoryAuth.ts:36",
-        "apps/story-server/src/auth/StoryAuth.ts:24",
-        "apps/story-server/src/transport/input.ts:4",
-        "apps/story-server/src/auth/StoryAuth.ts:44"
+        "apps/story-server/src/stories/StoriesService.ts:110",
+        "apps/story-server/src/auth/StoryAuth.ts:38",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
+        "apps/story-server/src/auth/StoryAuth.ts:57",
+        "apps/story-server/src/transport/input.ts:4"
       ],
       "decorators": [
         "Get('stories/:id/images/:type/:image_id')"
@@ -9172,15 +9175,15 @@
         }
       ],
       "response": {
-        "$ref": "#/components/schemas/story_server_1799"
+        "$ref": "#/components/schemas/story_server_1991"
       },
       "contract": [
         "apps/story-server/src/stories/StoriesController.ts:53",
-        "apps/story-server/src/stories/StoriesService.ts:129",
-        "apps/story-server/src/auth/StoryAuth.ts:36",
-        "apps/story-server/src/auth/StoryAuth.ts:24",
-        "apps/story-server/src/transport/input.ts:4",
-        "apps/story-server/src/auth/StoryAuth.ts:44"
+        "apps/story-server/src/stories/StoriesService.ts:134",
+        "apps/story-server/src/auth/StoryAuth.ts:38",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
+        "apps/story-server/src/auth/StoryAuth.ts:57",
+        "apps/story-server/src/transport/input.ts:4"
       ],
       "decorators": [
         "Get('stories/:id/query')"
@@ -9213,14 +9216,14 @@
         }
       ],
       "response": {
-        "$ref": "#/components/schemas/story_server_1860"
+        "$ref": "#/components/schemas/story_server_2052"
       },
       "contract": [
         "apps/story-server/src/stories/StoriesController.ts:58",
-        "apps/story-server/src/stories/StoriesService.ts:149",
-        "apps/story-server/src/auth/StoryAuth.ts:36",
-        "apps/story-server/src/auth/StoryAuth.ts:24",
-        "apps/story-server/src/auth/StoryAuth.ts:44",
+        "apps/story-server/src/stories/StoriesService.ts:154",
+        "apps/story-server/src/auth/StoryAuth.ts:38",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
+        "apps/story-server/src/auth/StoryAuth.ts:57",
         "apps/story-server/src/stories/present_document.ts:9"
       ],
       "decorators": [
@@ -9254,14 +9257,14 @@
         }
       ],
       "response": {
-        "$ref": "#/components/schemas/story_server_1876"
+        "$ref": "#/components/schemas/story_server_2068"
       },
       "contract": [
         "apps/story-server/src/stories/StoriesController.ts:62",
-        "apps/story-server/src/stories/StoriesService.ts:157",
-        "apps/story-server/src/auth/StoryAuth.ts:36",
-        "apps/story-server/src/auth/StoryAuth.ts:24",
-        "apps/story-server/src/auth/StoryAuth.ts:44",
+        "apps/story-server/src/stories/StoriesService.ts:162",
+        "apps/story-server/src/auth/StoryAuth.ts:38",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
+        "apps/story-server/src/auth/StoryAuth.ts:57",
         "apps/story-server/src/stories/present_document.ts:9"
       ],
       "decorators": [
@@ -9311,14 +9314,14 @@
         }
       ],
       "response": {
-        "$ref": "#/components/schemas/story_server_1894"
+        "$ref": "#/components/schemas/story_server_2086"
       },
       "contract": [
         "apps/story-server/src/stories/StoriesController.ts:72",
-        "apps/story-server/src/stories/StoriesService.ts:173",
-        "apps/story-server/src/auth/StoryAuth.ts:36",
-        "apps/story-server/src/auth/StoryAuth.ts:24",
-        "apps/story-server/src/auth/StoryAuth.ts:44",
+        "apps/story-server/src/stories/StoriesService.ts:178",
+        "apps/story-server/src/auth/StoryAuth.ts:38",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
+        "apps/story-server/src/auth/StoryAuth.ts:57",
         "apps/story-server/src/transport/input.ts:4",
         "apps/story-server/src/stories/present_document.ts:9"
       ],
@@ -9362,7 +9365,7 @@
           ],
           "optional": false,
           "schema": {
-            "$ref": "#/components/schemas/story_server_644"
+            "$ref": "#/components/schemas/story_server_851"
           },
           "type": "Record<string, unknown>"
         }
@@ -9375,9 +9378,9 @@
         "apps/story-server/src/player/PlayerController.ts:22",
         "apps/story-server/src/player/PlayerService.ts:43",
         "apps/story-server/src/transport/input.ts:4",
-        "apps/story-server/src/auth/StoryAuth.ts:36",
-        "apps/story-server/src/auth/StoryAuth.ts:24",
-        "apps/story-server/src/auth/StoryAuth.ts:44",
+        "apps/story-server/src/auth/StoryAuth.ts:38",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
+        "apps/story-server/src/auth/StoryAuth.ts:57",
         "apps/story-server/src/player/PlayerService.ts:56",
         "apps/story-server/src/player/PlayerService.ts:22",
         "apps/story-server/src/transport/failure.ts:5"
@@ -9422,7 +9425,7 @@
           ],
           "optional": false,
           "schema": {
-            "$ref": "#/components/schemas/story_server_644"
+            "$ref": "#/components/schemas/story_server_851"
           },
           "type": "Record<string, unknown>"
         },
@@ -9451,9 +9454,9 @@
         "apps/story-server/src/player/PlayerController.ts:37",
         "apps/story-server/src/transport/input.ts:4",
         "apps/story-server/src/player/PlayerService.ts:43",
-        "apps/story-server/src/auth/StoryAuth.ts:36",
-        "apps/story-server/src/auth/StoryAuth.ts:24",
-        "apps/story-server/src/auth/StoryAuth.ts:44",
+        "apps/story-server/src/auth/StoryAuth.ts:38",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
+        "apps/story-server/src/auth/StoryAuth.ts:57",
         "apps/story-server/src/player/PlayerService.ts:56",
         "apps/story-server/src/player/PlayerService.ts:22",
         "apps/story-server/src/transport/failure.ts:5"
@@ -9513,9 +9516,9 @@
         "apps/story-server/src/player/PlayerController.ts:64",
         "apps/story-server/src/player/PlayerService.ts:43",
         "apps/story-server/src/transport/input.ts:4",
-        "apps/story-server/src/auth/StoryAuth.ts:36",
-        "apps/story-server/src/auth/StoryAuth.ts:24",
-        "apps/story-server/src/auth/StoryAuth.ts:44",
+        "apps/story-server/src/auth/StoryAuth.ts:38",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
+        "apps/story-server/src/auth/StoryAuth.ts:57",
         "apps/story-server/src/player/PlayerService.ts:56",
         "apps/story-server/src/player/PlayerService.ts:22",
         "apps/story-server/src/transport/failure.ts:5"
@@ -9561,7 +9564,7 @@
           ],
           "optional": false,
           "schema": {
-            "$ref": "#/components/schemas/story_server_644"
+            "$ref": "#/components/schemas/story_server_851"
           },
           "type": "Record<string, unknown>"
         }
@@ -9574,9 +9577,9 @@
         "apps/story-server/src/player/PlayerController.ts:79",
         "apps/story-server/src/player/PlayerService.ts:43",
         "apps/story-server/src/transport/input.ts:4",
-        "apps/story-server/src/auth/StoryAuth.ts:36",
-        "apps/story-server/src/auth/StoryAuth.ts:24",
-        "apps/story-server/src/auth/StoryAuth.ts:44",
+        "apps/story-server/src/auth/StoryAuth.ts:38",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
+        "apps/story-server/src/auth/StoryAuth.ts:57",
         "apps/story-server/src/player/PlayerService.ts:56",
         "apps/story-server/src/player/PlayerService.ts:22",
         "apps/story-server/src/transport/failure.ts:5"
@@ -9612,13 +9615,13 @@
         }
       ],
       "response": {
-        "$ref": "#/components/schemas/story_server_2428"
+        "$ref": "#/components/schemas/story_server_2611"
       },
       "contract": [
         "apps/story-server/src/reader/ReaderController.ts:29",
-        "apps/story-server/src/auth/StoryAuth.ts:29",
-        "apps/story-server/src/auth/StoryAuth.ts:24",
-        "apps/story-server/src/reader/PublicationService.ts:52",
+        "apps/story-server/src/auth/StoryAuth.ts:31",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
+        "apps/story-server/src/reader/PublicationService.ts:53",
         "apps/story-server/src/reader/identity.ts:5",
         "apps/story-server/src/reader/identity.ts:6"
       ],
@@ -9688,11 +9691,11 @@
       },
       "contract": [
         "apps/story-server/src/reader/ReaderController.ts:55",
-        "apps/story-server/src/auth/StoryAuth.ts:29",
-        "apps/story-server/src/auth/StoryAuth.ts:24",
+        "apps/story-server/src/auth/StoryAuth.ts:31",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
         "apps/story-server/src/reader/identity.ts:5",
         "apps/story-server/src/reader/identity.ts:6",
-        "apps/story-server/src/reader/PublicationService.ts:52",
+        "apps/story-server/src/reader/PublicationService.ts:53",
         "apps/story-server/src/transport/input.ts:4",
         "apps/story-server/src/player/PlayerService.ts:56",
         "apps/story-server/src/player/PlayerService.ts:22",
@@ -9766,11 +9769,11 @@
       },
       "contract": [
         "apps/story-server/src/reader/ReaderController.ts:55",
-        "apps/story-server/src/auth/StoryAuth.ts:29",
-        "apps/story-server/src/auth/StoryAuth.ts:24",
+        "apps/story-server/src/auth/StoryAuth.ts:31",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
         "apps/story-server/src/reader/identity.ts:5",
         "apps/story-server/src/reader/identity.ts:6",
-        "apps/story-server/src/reader/PublicationService.ts:52",
+        "apps/story-server/src/reader/PublicationService.ts:53",
         "apps/story-server/src/transport/input.ts:4",
         "apps/story-server/src/player/PlayerService.ts:56",
         "apps/story-server/src/player/PlayerService.ts:22",
@@ -9844,9 +9847,9 @@
       },
       "contract": [
         "apps/story-server/src/reader/ReaderController.ts:113",
-        "apps/story-server/src/auth/StoryAuth.ts:29",
-        "apps/story-server/src/auth/StoryAuth.ts:24",
-        "apps/story-server/src/reader/PublicationService.ts:52"
+        "apps/story-server/src/auth/StoryAuth.ts:31",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
+        "apps/story-server/src/reader/PublicationService.ts:53"
       ],
       "decorators": [
         "Get('images/:type/:image_id')"
@@ -9863,12 +9866,12 @@
       "sse": false,
       "parameters": [],
       "response": {
-        "$ref": "#/components/schemas/story_server_2950"
+        "$ref": "#/components/schemas/story_server_3053"
       },
       "contract": [
         "apps/story-server/src/reader/CollectionController.ts:16",
-        "apps/story-server/src/auth/StoryAuth.ts:29",
-        "apps/story-server/src/auth/StoryAuth.ts:24"
+        "apps/story-server/src/auth/StoryAuth.ts:31",
+        "apps/story-server/src/auth/StoryAuth.ts:26"
       ],
       "decorators": [
         "Get('opalfern')"
@@ -9916,14 +9919,14 @@
         }
       ],
       "response": {
-        "$ref": "#/components/schemas/story_server_2966"
+        "$ref": "#/components/schemas/story_server_3069"
       },
       "contract": [
         "apps/story-server/src/reader/PublicationController.ts:12",
         "apps/story-server/src/reader/PublicationService.ts:18",
-        "apps/story-server/src/auth/StoryAuth.ts:36",
-        "apps/story-server/src/auth/StoryAuth.ts:24",
-        "apps/story-server/src/auth/StoryAuth.ts:44"
+        "apps/story-server/src/auth/StoryAuth.ts:38",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
+        "apps/story-server/src/auth/StoryAuth.ts:57"
       ],
       "decorators": [
         "Post('capture')"
@@ -9956,20 +9959,20 @@
         }
       ],
       "response": {
-        "$ref": "#/components/schemas/story_server_2981"
+        "$ref": "#/components/schemas/story_server_3084"
       },
       "contract": [
-        "apps/story-server/src/reader/AccessController.ts:25",
-        "apps/story-server/src/reader/AccessController.ts:20",
-        "apps/story-server/src/auth/StoryAuth.ts:36",
-        "apps/story-server/src/auth/StoryAuth.ts:24",
-        "apps/story-server/src/auth/StoryAuth.ts:44"
+        "apps/story-server/src/reader/AccessController.ts:27",
+        "apps/story-server/src/reader/AccessController.ts:21",
+        "apps/story-server/src/auth/StoryAuth.ts:38",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
+        "apps/story-server/src/auth/StoryAuth.ts:57"
       ],
       "decorators": [
         "Get()"
       ],
       "source": "apps/story-server/src/reader/AccessController.ts",
-      "line": 25
+      "line": 27
     },
     {
       "id": "story-server_AccessController_edit",
@@ -10012,21 +10015,21 @@
         }
       ],
       "response": {
-        "$ref": "#/components/schemas/story_server_3014"
+        "$ref": "#/components/schemas/story_server_3117"
       },
       "contract": [
-        "apps/story-server/src/reader/AccessController.ts:30",
-        "apps/story-server/src/reader/AccessController.ts:20",
-        "apps/story-server/src/auth/StoryAuth.ts:36",
-        "apps/story-server/src/auth/StoryAuth.ts:24",
-        "apps/story-server/src/auth/StoryAuth.ts:44",
+        "apps/story-server/src/reader/AccessController.ts:32",
+        "apps/story-server/src/reader/AccessController.ts:21",
+        "apps/story-server/src/auth/StoryAuth.ts:38",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
+        "apps/story-server/src/auth/StoryAuth.ts:57",
         "apps/story-server/src/transport/input.ts:4"
       ],
       "decorators": [
         "Put()"
       ],
       "source": "apps/story-server/src/reader/AccessController.ts",
-      "line": 30
+      "line": 32
     },
     {
       "id": "story-server_DeliveryController_read",
@@ -10053,19 +10056,171 @@
         }
       ],
       "response": {
-        "$ref": "#/components/schemas/story_server_3020"
+        "$ref": "#/components/schemas/story_server_3123"
       },
       "contract": [
         "apps/story-server/src/reader/DeliveryController.ts:16",
-        "apps/story-server/src/auth/StoryAuth.ts:29",
-        "apps/story-server/src/auth/StoryAuth.ts:24",
-        "apps/story-server/src/reader/PublicationService.ts:52"
+        "apps/story-server/src/auth/StoryAuth.ts:31",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
+        "apps/story-server/src/reader/PublicationService.ts:53"
       ],
       "decorators": [
         "Get()"
       ],
       "source": "apps/story-server/src/reader/DeliveryController.ts",
       "line": 16
+    },
+    {
+      "id": "story-server_AuthorTokensController_list",
+      "app": "story-server",
+      "controller": "AuthorTokensController",
+      "method": "GET",
+      "path": "/studio-api/stories/:story_id/author-tokens",
+      "sse": false,
+      "parameters": [
+        {
+          "name": "story_id",
+          "bindings": [
+            {
+              "kind": "Param",
+              "key": "story_id",
+              "pipes": []
+            }
+          ],
+          "optional": false,
+          "schema": {
+            "type": "string"
+          },
+          "type": "string"
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/story_server_3133"
+      },
+      "contract": [
+        "apps/story-server/src/author-tokens/AuthorTokensController.ts:26",
+        "apps/story-server/src/author-tokens/AuthorTokensController.ts:19",
+        "apps/story-server/src/auth/StoryAuth.ts:38",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
+        "apps/story-server/src/auth/StoryAuth.ts:57"
+      ],
+      "decorators": [
+        "Get()"
+      ],
+      "source": "apps/story-server/src/author-tokens/AuthorTokensController.ts",
+      "line": 26
+    },
+    {
+      "id": "story-server_AuthorTokensController_create",
+      "app": "story-server",
+      "controller": "AuthorTokensController",
+      "method": "POST",
+      "path": "/studio-api/stories/:story_id/author-tokens",
+      "sse": false,
+      "parameters": [
+        {
+          "name": "story_id",
+          "bindings": [
+            {
+              "kind": "Param",
+              "key": "story_id",
+              "pipes": []
+            }
+          ],
+          "optional": false,
+          "schema": {
+            "type": "string"
+          },
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "bindings": [
+            {
+              "kind": "Body",
+              "key": "",
+              "pipes": []
+            }
+          ],
+          "optional": false,
+          "schema": {
+            "description": "Unconstrained at the TypeScript boundary; see runtime validation in this operation’s contract trace.",
+            "x-typescript": "unknown"
+          },
+          "type": "unknown"
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/story_server_3141"
+      },
+      "contract": [
+        "apps/story-server/src/author-tokens/AuthorTokensController.ts:31",
+        "apps/story-server/src/author-tokens/AuthorTokensController.ts:19",
+        "apps/story-server/src/auth/StoryAuth.ts:38",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
+        "apps/story-server/src/auth/StoryAuth.ts:57",
+        "apps/story-server/src/transport/input.ts:4"
+      ],
+      "decorators": [
+        "Post()"
+      ],
+      "source": "apps/story-server/src/author-tokens/AuthorTokensController.ts",
+      "line": 31
+    },
+    {
+      "id": "story-server_AuthorTokensController_revoke",
+      "app": "story-server",
+      "controller": "AuthorTokensController",
+      "method": "DELETE",
+      "path": "/studio-api/stories/:story_id/author-tokens/:token_id",
+      "sse": false,
+      "parameters": [
+        {
+          "name": "story_id",
+          "bindings": [
+            {
+              "kind": "Param",
+              "key": "story_id",
+              "pipes": []
+            }
+          ],
+          "optional": false,
+          "schema": {
+            "type": "string"
+          },
+          "type": "string"
+        },
+        {
+          "name": "token_id",
+          "bindings": [
+            {
+              "kind": "Param",
+              "key": "token_id",
+              "pipes": []
+            }
+          ],
+          "optional": false,
+          "schema": {
+            "type": "string"
+          },
+          "type": "string"
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/story_server_3144"
+      },
+      "contract": [
+        "apps/story-server/src/author-tokens/AuthorTokensController.ts:39",
+        "apps/story-server/src/author-tokens/AuthorTokensController.ts:19",
+        "apps/story-server/src/auth/StoryAuth.ts:38",
+        "apps/story-server/src/auth/StoryAuth.ts:26",
+        "apps/story-server/src/auth/StoryAuth.ts:57"
+      ],
+      "decorators": [
+        "Delete(':token_id')"
+      ],
+      "source": "apps/story-server/src/author-tokens/AuthorTokensController.ts",
+      "line": 39
     }
   ],
   "schemas": {
@@ -18559,12 +18714,12 @@
       ],
       "additionalProperties": true
     },
-    "story_server_612": {
-      "title": "story_server_612",
+    "story_server_780": {
+      "title": "story_server_780",
       "type": "object",
       "properties": {
         "user": {
-          "$ref": "#/components/schemas/story_server_607"
+          "$ref": "#/components/schemas/story_server_782"
         }
       },
       "required": [
@@ -18572,12 +18727,18 @@
       ],
       "additionalProperties": true
     },
-    "story_server_607": {
-      "title": "StoryUser",
+    "story_server_782": {
+      "title": "story_server_782",
       "type": "object",
       "properties": {
         "actions": {
           "$ref": "#/components/schemas/story_server_136"
+        },
+        "token_id": {
+          "$ref": "#/components/schemas/story_server_91"
+        },
+        "token_story_id": {
+          "$ref": "#/components/schemas/story_server_91"
         },
         "id": {
           "type": "string"
@@ -18599,12 +18760,15 @@
         "type": "string"
       }
     },
-    "story_server_639": {
-      "title": "story_server_639",
+    "story_server_91": {
+      "type": "string"
+    },
+    "story_server_846": {
+      "title": "story_server_846",
       "type": "object",
       "properties": {
         "stories": {
-          "$ref": "#/components/schemas/story_server_634"
+          "$ref": "#/components/schemas/story_server_831"
         }
       },
       "required": [
@@ -18612,14 +18776,14 @@
       ],
       "additionalProperties": true
     },
-    "story_server_634": {
+    "story_server_831": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_633"
+        "$ref": "#/components/schemas/story_server_830"
       }
     },
-    "story_server_633": {
-      "title": "story_server_633",
+    "story_server_830": {
+      "title": "story_server_830",
       "type": "object",
       "properties": {
         "id": {
@@ -18635,22 +18799,22 @@
       ],
       "additionalProperties": true
     },
-    "story_server_687": {
+    "story_server_893": {
       "anyOf": [
         {
-          "$ref": "#/components/schemas/story_server_685"
+          "$ref": "#/components/schemas/story_server_891"
         },
         {
-          "$ref": "#/components/schemas/story_server_686"
+          "$ref": "#/components/schemas/story_server_892"
         }
       ]
     },
-    "story_server_685": {
-      "title": "story_server_685",
+    "story_server_891": {
+      "title": "story_server_891",
       "type": "object",
       "properties": {
         "story": {
-          "$ref": "#/components/schemas/story_server_689"
+          "$ref": "#/components/schemas/story_server_895"
         },
         "story_id": {
           "description": "Unconstrained at the TypeScript boundary; see runtime validation in this operation’s contract trace.",
@@ -18663,8 +18827,8 @@
       ],
       "additionalProperties": true
     },
-    "story_server_689": {
-      "title": "story_server_689",
+    "story_server_895": {
+      "title": "story_server_895",
       "type": "object",
       "properties": {
         "id": {
@@ -18681,12 +18845,12 @@
       ],
       "additionalProperties": true
     },
-    "story_server_686": {
-      "title": "story_server_686",
+    "story_server_892": {
+      "title": "story_server_892",
       "type": "object",
       "properties": {
         "document": {
-          "$ref": "#/components/schemas/story_server_653"
+          "$ref": "#/components/schemas/story_server_860"
         },
         "story_id": {
           "description": "Unconstrained at the TypeScript boundary; see runtime validation in this operation’s contract trace.",
@@ -18699,28 +18863,28 @@
       ],
       "additionalProperties": true
     },
-    "story_server_653": {
+    "story_server_860": {
       "title": "StoryDocument",
       "type": "object",
       "properties": {
         "actions": {
-          "$ref": "#/components/schemas/story_server_692"
+          "$ref": "#/components/schemas/story_server_898"
         },
         "default_styles": {
           "$ref": "#/components/schemas/story_server_330"
         },
         "image_catalog": {
-          "$ref": "#/components/schemas/story_server_709"
+          "$ref": "#/components/schemas/story_server_915"
         },
         "containment_version": {
           "type": "number",
-          "const": 3
+          "const": 5
         },
         "contents": {
-          "$ref": "#/components/schemas/story_server_713"
+          "$ref": "#/components/schemas/story_server_919"
         },
         "references": {
-          "$ref": "#/components/schemas/story_server_803"
+          "$ref": "#/components/schemas/story_server_1009"
         },
         "revision": {
           "type": "number"
@@ -18730,7 +18894,7 @@
         },
         "schema_version": {
           "type": "number",
-          "const": 3
+          "const": 5
         },
         "story_id": {
           "type": "string"
@@ -18742,55 +18906,55 @@
           "type": "string"
         },
         "facts": {
-          "$ref": "#/components/schemas/story_server_815"
+          "$ref": "#/components/schemas/story_server_1021"
         },
         "containment_nodes": {
-          "$ref": "#/components/schemas/story_server_838"
+          "$ref": "#/components/schemas/story_server_1044"
         },
         "containment_records": {
-          "$ref": "#/components/schemas/story_server_865"
+          "$ref": "#/components/schemas/story_server_1071"
         },
         "state_items": {
-          "$ref": "#/components/schemas/story_server_881"
+          "$ref": "#/components/schemas/story_server_1087"
         },
         "state_options": {
-          "$ref": "#/components/schemas/story_server_904"
+          "$ref": "#/components/schemas/story_server_1110"
         },
         "state_rules": {
-          "$ref": "#/components/schemas/story_server_745"
+          "$ref": "#/components/schemas/story_server_951"
         },
         "state_initialized": {
-          "$ref": "#/components/schemas/story_server_905"
+          "$ref": "#/components/schemas/story_server_1111"
         },
         "people": {
-          "$ref": "#/components/schemas/story_server_907"
+          "$ref": "#/components/schemas/story_server_1113"
         },
         "places": {
-          "$ref": "#/components/schemas/story_server_924"
+          "$ref": "#/components/schemas/story_server_1130"
         },
         "conversation_root_id": {
           "$ref": "#/components/schemas/story_server_91"
         },
         "conversations": {
-          "$ref": "#/components/schemas/story_server_929"
+          "$ref": "#/components/schemas/story_server_1135"
         },
         "inventory_control": {
-          "$ref": "#/components/schemas/story_server_941"
+          "$ref": "#/components/schemas/story_server_1146"
         },
         "carrying_capacities": {
-          "$ref": "#/components/schemas/story_server_944"
+          "$ref": "#/components/schemas/story_server_1149"
         },
         "item_instances": {
-          "$ref": "#/components/schemas/story_server_947"
+          "$ref": "#/components/schemas/story_server_1152"
         },
         "item_types": {
-          "$ref": "#/components/schemas/story_server_950"
+          "$ref": "#/components/schemas/story_server_1155"
         },
         "role_selling": {
-          "$ref": "#/components/schemas/story_server_954"
+          "$ref": "#/components/schemas/story_server_1159"
         },
         "shops": {
-          "$ref": "#/components/schemas/story_server_959"
+          "$ref": "#/components/schemas/story_server_1164"
         }
       },
       "required": [
@@ -18815,16 +18979,16 @@
       ],
       "additionalProperties": true
     },
-    "story_server_692": {
-      "$ref": "#/components/schemas/story_server_691"
+    "story_server_898": {
+      "$ref": "#/components/schemas/story_server_897"
     },
-    "story_server_691": {
+    "story_server_897": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_690"
+        "$ref": "#/components/schemas/story_server_896"
       }
     },
-    "story_server_690": {
+    "story_server_896": {
       "title": "Action",
       "type": "object",
       "properties": {
@@ -18835,10 +18999,10 @@
           "type": "string"
         },
         "output_type": {
-          "$ref": "#/components/schemas/story_server_699"
+          "$ref": "#/components/schemas/story_server_905"
         },
         "parameters": {
-          "$ref": "#/components/schemas/story_server_702"
+          "$ref": "#/components/schemas/story_server_908"
         },
         "script": {
           "type": "string"
@@ -18856,7 +19020,7 @@
       ],
       "additionalProperties": true
     },
-    "story_server_699": {
+    "story_server_905": {
       "anyOf": [
         {
           "type": "string",
@@ -18876,16 +19040,16 @@
         }
       ]
     },
-    "story_server_702": {
-      "$ref": "#/components/schemas/story_server_701"
+    "story_server_908": {
+      "$ref": "#/components/schemas/story_server_907"
     },
-    "story_server_701": {
+    "story_server_907": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_700"
+        "$ref": "#/components/schemas/story_server_906"
       }
     },
-    "story_server_700": {
+    "story_server_906": {
       "title": "Parameter",
       "type": "object",
       "properties": {
@@ -18893,7 +19057,7 @@
           "type": "string"
         },
         "type": {
-          "$ref": "#/components/schemas/story_server_706"
+          "$ref": "#/components/schemas/story_server_912"
         }
       },
       "required": [
@@ -18902,7 +19066,7 @@
       ],
       "additionalProperties": true
     },
-    "story_server_706": {
+    "story_server_912": {
       "anyOf": [
         {
           "type": "string",
@@ -18989,9 +19153,6 @@
       },
       "additionalProperties": true
     },
-    "story_server_91": {
-      "type": "string"
-    },
     "story_server_122": {
       "type": "number"
     },
@@ -19039,16 +19200,16 @@
         }
       ]
     },
-    "story_server_709": {
-      "$ref": "#/components/schemas/story_server_708"
+    "story_server_915": {
+      "$ref": "#/components/schemas/story_server_914"
     },
-    "story_server_708": {
+    "story_server_914": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_707"
+        "$ref": "#/components/schemas/story_server_913"
       }
     },
-    "story_server_707": {
+    "story_server_913": {
       "title": "StudioCatalogImage",
       "type": "object",
       "properties": {
@@ -19101,21 +19262,21 @@
         }
       ]
     },
-    "story_server_713": {
+    "story_server_919": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_712"
+        "$ref": "#/components/schemas/story_server_918"
       }
     },
-    "story_server_712": {
+    "story_server_918": {
       "title": "StudioContent",
       "type": "object",
       "properties": {
         "branch_predicate": {
-          "$ref": "#/components/schemas/story_server_719"
+          "$ref": "#/components/schemas/story_server_925"
         },
         "inventory_test": {
-          "$ref": "#/components/schemas/story_server_730"
+          "$ref": "#/components/schemas/story_server_936"
         },
         "action_id": {
           "$ref": "#/components/schemas/story_server_91"
@@ -19127,10 +19288,10 @@
           "$ref": "#/components/schemas/story_server_91"
         },
         "mode": {
-          "$ref": "#/components/schemas/story_server_743"
+          "$ref": "#/components/schemas/story_server_949"
         },
         "rules": {
-          "$ref": "#/components/schemas/story_server_746"
+          "$ref": "#/components/schemas/story_server_952"
         },
         "continue": {
           "$ref": "#/components/schemas/story_server_128"
@@ -19142,7 +19303,7 @@
           "type": "string"
         },
         "kind": {
-          "$ref": "#/components/schemas/story_server_784"
+          "$ref": "#/components/schemas/story_server_990"
         },
         "name": {
           "type": "string"
@@ -19151,13 +19312,13 @@
           "type": "string"
         },
         "options": {
-          "$ref": "#/components/schemas/story_server_786"
+          "$ref": "#/components/schemas/story_server_992"
         },
         "character_ids": {
           "$ref": "#/components/schemas/story_server_137"
         },
         "page_image": {
-          "$ref": "#/components/schemas/story_server_791"
+          "$ref": "#/components/schemas/story_server_997"
         },
         "page_text": {
           "$ref": "#/components/schemas/story_server_91"
@@ -19185,24 +19346,24 @@
       ],
       "additionalProperties": true
     },
-    "story_server_719": {
+    "story_server_925": {
       "anyOf": [
         {
-          "$ref": "#/components/schemas/story_server_714"
+          "$ref": "#/components/schemas/story_server_920"
         },
         {
-          "$ref": "#/components/schemas/story_server_715"
+          "$ref": "#/components/schemas/story_server_921"
         },
         {
-          "$ref": "#/components/schemas/story_server_716"
+          "$ref": "#/components/schemas/story_server_922"
         },
         {
-          "$ref": "#/components/schemas/story_server_717"
+          "$ref": "#/components/schemas/story_server_923"
         }
       ]
     },
-    "story_server_714": {
-      "title": "story_server_714",
+    "story_server_920": {
+      "title": "story_server_920",
       "type": "object",
       "properties": {
         "fact_id": {
@@ -19219,8 +19380,8 @@
       ],
       "additionalProperties": true
     },
-    "story_server_715": {
-      "title": "story_server_715",
+    "story_server_921": {
+      "title": "story_server_921",
       "type": "object",
       "properties": {
         "action_id": {
@@ -19241,8 +19402,8 @@
       ],
       "additionalProperties": true
     },
-    "story_server_716": {
-      "title": "story_server_716",
+    "story_server_922": {
+      "title": "story_server_922",
       "type": "object",
       "properties": {
         "kind": {
@@ -19250,7 +19411,7 @@
           "const": "equation"
         },
         "output_type": {
-          "$ref": "#/components/schemas/story_server_726"
+          "$ref": "#/components/schemas/story_server_932"
         },
         "source": {
           "type": "string"
@@ -19263,7 +19424,7 @@
       ],
       "additionalProperties": true
     },
-    "story_server_726": {
+    "story_server_932": {
       "anyOf": [
         {
           "type": "string",
@@ -19279,8 +19440,8 @@
         }
       ]
     },
-    "story_server_717": {
-      "title": "story_server_717",
+    "story_server_923": {
+      "title": "story_server_923",
       "type": "object",
       "properties": {
         "kind": {
@@ -19293,10 +19454,10 @@
       ],
       "additionalProperties": true
     },
-    "story_server_730": {
-      "$ref": "#/components/schemas/story_server_729"
+    "story_server_936": {
+      "$ref": "#/components/schemas/story_server_935"
     },
-    "story_server_729": {
+    "story_server_935": {
       "title": "InventoryTest",
       "type": "object",
       "properties": {
@@ -19304,13 +19465,13 @@
           "type": "string"
         },
         "mode": {
-          "$ref": "#/components/schemas/story_server_735"
+          "$ref": "#/components/schemas/story_server_941"
         },
         "owner_id": {
           "type": "string"
         },
         "requirements": {
-          "$ref": "#/components/schemas/story_server_737"
+          "$ref": "#/components/schemas/story_server_943"
         }
       },
       "required": [
@@ -19321,7 +19482,7 @@
       ],
       "additionalProperties": true
     },
-    "story_server_735": {
+    "story_server_941": {
       "anyOf": [
         {
           "type": "string",
@@ -19333,13 +19494,13 @@
         }
       ]
     },
-    "story_server_737": {
+    "story_server_943": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_736"
+        "$ref": "#/components/schemas/story_server_942"
       }
     },
-    "story_server_736": {
+    "story_server_942": {
       "title": "InventoryRequirement",
       "type": "object",
       "properties": {
@@ -19360,7 +19521,7 @@
       ],
       "additionalProperties": true
     },
-    "story_server_743": {
+    "story_server_949": {
       "anyOf": [
         {
           "type": "string",
@@ -19372,21 +19533,21 @@
         }
       ]
     },
-    "story_server_746": {
-      "$ref": "#/components/schemas/story_server_745"
+    "story_server_952": {
+      "$ref": "#/components/schemas/story_server_951"
     },
-    "story_server_745": {
+    "story_server_951": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_744"
+        "$ref": "#/components/schemas/story_server_950"
       }
     },
-    "story_server_744": {
+    "story_server_950": {
       "title": "StateRule",
       "type": "object",
       "properties": {
         "expressions": {
-          "$ref": "#/components/schemas/story_server_749"
+          "$ref": "#/components/schemas/story_server_955"
         },
         "fact_id": {
           "type": "string"
@@ -19395,7 +19556,7 @@
           "type": "string"
         },
         "value": {
-          "$ref": "#/components/schemas/story_server_765"
+          "$ref": "#/components/schemas/story_server_971"
         }
       },
       "required": [
@@ -19405,16 +19566,16 @@
       ],
       "additionalProperties": true
     },
-    "story_server_749": {
-      "$ref": "#/components/schemas/story_server_748"
+    "story_server_955": {
+      "$ref": "#/components/schemas/story_server_954"
     },
-    "story_server_748": {
+    "story_server_954": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_747"
+        "$ref": "#/components/schemas/story_server_953"
       }
     },
-    "story_server_747": {
+    "story_server_953": {
       "title": "FactExpression",
       "type": "object",
       "properties": {
@@ -19422,13 +19583,13 @@
           "type": "string"
         },
         "predicate": {
-          "$ref": "#/components/schemas/story_server_762"
+          "$ref": "#/components/schemas/story_server_968"
         },
         "upper": {
-          "$ref": "#/components/schemas/story_server_763"
+          "$ref": "#/components/schemas/story_server_969"
         },
         "value": {
-          "$ref": "#/components/schemas/story_server_764"
+          "$ref": "#/components/schemas/story_server_970"
         }
       },
       "required": [
@@ -19438,7 +19599,7 @@
       ],
       "additionalProperties": true
     },
-    "story_server_762": {
+    "story_server_968": {
       "anyOf": [
         {
           "type": "string",
@@ -19466,7 +19627,7 @@
         }
       ]
     },
-    "story_server_763": {
+    "story_server_969": {
       "anyOf": [
         {
           "type": "string"
@@ -19476,7 +19637,7 @@
         }
       ]
     },
-    "story_server_764": {
+    "story_server_970": {
       "anyOf": [
         {
           "type": "null"
@@ -19497,7 +19658,7 @@
         }
       ]
     },
-    "story_server_765": {
+    "story_server_971": {
       "anyOf": [
         {
           "type": "null"
@@ -19533,7 +19694,7 @@
         }
       ]
     },
-    "story_server_784": {
+    "story_server_990": {
       "anyOf": [
         {
           "type": "string",
@@ -19581,18 +19742,18 @@
         }
       ]
     },
-    "story_server_786": {
+    "story_server_992": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_785"
+        "$ref": "#/components/schemas/story_server_991"
       }
     },
-    "story_server_785": {
+    "story_server_991": {
       "title": "StudioOption",
       "type": "object",
       "properties": {
         "branch_condition": {
-          "$ref": "#/components/schemas/story_server_788"
+          "$ref": "#/components/schemas/story_server_994"
         },
         "inventory_quantity": {
           "$ref": "#/components/schemas/story_server_122"
@@ -19601,7 +19762,7 @@
           "$ref": "#/components/schemas/story_server_128"
         },
         "image": {
-          "$ref": "#/components/schemas/story_server_791"
+          "$ref": "#/components/schemas/story_server_997"
         },
         "fact_id": {
           "$ref": "#/components/schemas/story_server_91"
@@ -19613,10 +19774,10 @@
           "$ref": "#/components/schemas/story_server_91"
         },
         "statement": {
-          "$ref": "#/components/schemas/story_server_798"
+          "$ref": "#/components/schemas/story_server_1004"
         },
         "expressions": {
-          "$ref": "#/components/schemas/story_server_749"
+          "$ref": "#/components/schemas/story_server_955"
         },
         "description": {
           "type": "string"
@@ -19628,7 +19789,7 @@
           "type": "string"
         },
         "outcome": {
-          "$ref": "#/components/schemas/story_server_801"
+          "$ref": "#/components/schemas/story_server_1007"
         },
         "reference_id": {
           "$ref": "#/components/schemas/story_server_91"
@@ -19642,10 +19803,10 @@
       ],
       "additionalProperties": true
     },
-    "story_server_788": {
-      "$ref": "#/components/schemas/story_server_787"
+    "story_server_994": {
+      "$ref": "#/components/schemas/story_server_993"
     },
-    "story_server_787": {
+    "story_server_993": {
       "title": "BranchCondition",
       "type": "object",
       "properties": {
@@ -19661,17 +19822,17 @@
       },
       "additionalProperties": true
     },
-    "story_server_791": {
+    "story_server_997": {
       "anyOf": [
         {
           "type": "null"
         },
         {
-          "$ref": "#/components/schemas/story_server_789"
+          "$ref": "#/components/schemas/story_server_995"
         }
       ]
     },
-    "story_server_789": {
+    "story_server_995": {
       "title": "StudioPageImage",
       "type": "object",
       "properties": {
@@ -19688,7 +19849,7 @@
           "$ref": "#/components/schemas/story_server_175"
         },
         "crop": {
-          "$ref": "#/components/schemas/story_server_794"
+          "$ref": "#/components/schemas/story_server_1000"
         },
         "aspect_ratio": {
           "type": "number"
@@ -19829,10 +19990,10 @@
         }
       ]
     },
-    "story_server_794": {
-      "$ref": "#/components/schemas/story_server_792"
+    "story_server_1000": {
+      "$ref": "#/components/schemas/story_server_998"
     },
-    "story_server_792": {
+    "story_server_998": {
       "title": "PercentCrop",
       "type": "object",
       "properties": {
@@ -19862,10 +20023,10 @@
       ],
       "additionalProperties": true
     },
-    "story_server_798": {
-      "$ref": "#/components/schemas/story_server_797"
+    "story_server_1004": {
+      "$ref": "#/components/schemas/story_server_1003"
     },
-    "story_server_797": {
+    "story_server_1003": {
       "title": "Statement",
       "type": "object",
       "properties": {
@@ -19889,7 +20050,7 @@
       ],
       "additionalProperties": true
     },
-    "story_server_801": {
+    "story_server_1007": {
       "anyOf": [
         {
           "type": "string",
@@ -19995,13 +20156,13 @@
         "$ref": "#/components/schemas/story_server_410"
       }
     },
-    "story_server_803": {
+    "story_server_1009": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_802"
+        "$ref": "#/components/schemas/story_server_1008"
       }
     },
-    "story_server_802": {
+    "story_server_1008": {
       "title": "StudioReference",
       "type": "object",
       "properties": {
@@ -20012,7 +20173,7 @@
           "type": "string"
         },
         "target_type": {
-          "$ref": "#/components/schemas/story_server_808"
+          "$ref": "#/components/schemas/story_server_1014"
         }
       },
       "required": [
@@ -20022,7 +20183,7 @@
       ],
       "additionalProperties": true
     },
-    "story_server_808": {
+    "story_server_1014": {
       "anyOf": [
         {
           "type": "string",
@@ -20034,34 +20195,34 @@
         }
       ]
     },
-    "story_server_815": {
+    "story_server_1021": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_814"
+        "$ref": "#/components/schemas/story_server_1020"
       }
     },
-    "story_server_814": {
+    "story_server_1020": {
       "anyOf": [
         {
-          "$ref": "#/components/schemas/story_server_809"
+          "$ref": "#/components/schemas/story_server_1015"
         },
         {
-          "$ref": "#/components/schemas/story_server_811"
+          "$ref": "#/components/schemas/story_server_1017"
         },
         {
-          "$ref": "#/components/schemas/story_server_812"
+          "$ref": "#/components/schemas/story_server_1018"
         },
         {
-          "$ref": "#/components/schemas/story_server_813"
+          "$ref": "#/components/schemas/story_server_1019"
         }
       ]
     },
-    "story_server_809": {
+    "story_server_1015": {
       "title": "TruthFact",
       "type": "object",
       "properties": {
         "default_value": {
-          "$ref": "#/components/schemas/story_server_816"
+          "$ref": "#/components/schemas/story_server_1022"
         },
         "kind": {
           "type": "string",
@@ -20071,10 +20232,10 @@
           "$ref": "#/components/schemas/story_server_128"
         },
         "source": {
-          "$ref": "#/components/schemas/story_server_823"
+          "$ref": "#/components/schemas/story_server_1029"
         },
         "system_key": {
-          "$ref": "#/components/schemas/story_server_828"
+          "$ref": "#/components/schemas/story_server_1034"
         },
         "code": {
           "$ref": "#/components/schemas/story_server_91"
@@ -20106,7 +20267,7 @@
       ],
       "additionalProperties": true
     },
-    "story_server_816": {
+    "story_server_1022": {
       "anyOf": [
         {
           "type": "null"
@@ -20121,7 +20282,7 @@
         }
       ]
     },
-    "story_server_823": {
+    "story_server_1029": {
       "anyOf": [
         {
           "type": "string",
@@ -20133,7 +20294,7 @@
         }
       ]
     },
-    "story_server_828": {
+    "story_server_1034": {
       "anyOf": [
         {
           "type": "string",
@@ -20144,12 +20305,12 @@
         }
       ]
     },
-    "story_server_811": {
+    "story_server_1017": {
       "title": "NumericFact",
       "type": "object",
       "properties": {
         "benchmarks": {
-          "$ref": "#/components/schemas/story_server_832"
+          "$ref": "#/components/schemas/story_server_1038"
         },
         "default_value": {
           "$ref": "#/components/schemas/story_server_89"
@@ -20168,10 +20329,10 @@
           "$ref": "#/components/schemas/story_server_128"
         },
         "source": {
-          "$ref": "#/components/schemas/story_server_823"
+          "$ref": "#/components/schemas/story_server_1029"
         },
         "system_key": {
-          "$ref": "#/components/schemas/story_server_828"
+          "$ref": "#/components/schemas/story_server_1034"
         },
         "code": {
           "$ref": "#/components/schemas/story_server_91"
@@ -20205,16 +20366,16 @@
       ],
       "additionalProperties": true
     },
-    "story_server_832": {
-      "$ref": "#/components/schemas/story_server_831"
+    "story_server_1038": {
+      "$ref": "#/components/schemas/story_server_1037"
     },
-    "story_server_831": {
+    "story_server_1037": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_829"
+        "$ref": "#/components/schemas/story_server_1035"
       }
     },
-    "story_server_829": {
+    "story_server_1035": {
       "title": "NumericBenchmark",
       "type": "object",
       "properties": {
@@ -20245,12 +20406,12 @@
         }
       ]
     },
-    "story_server_812": {
+    "story_server_1018": {
       "title": "ListFact",
       "type": "object",
       "properties": {
         "default_value": {
-          "$ref": "#/components/schemas/story_server_833"
+          "$ref": "#/components/schemas/story_server_1039"
         },
         "kind": {
           "type": "string",
@@ -20260,16 +20421,16 @@
           "type": "boolean"
         },
         "options": {
-          "$ref": "#/components/schemas/story_server_834"
+          "$ref": "#/components/schemas/story_server_1040"
         },
         "show_in_summary": {
           "$ref": "#/components/schemas/story_server_128"
         },
         "source": {
-          "$ref": "#/components/schemas/story_server_823"
+          "$ref": "#/components/schemas/story_server_1029"
         },
         "system_key": {
-          "$ref": "#/components/schemas/story_server_828"
+          "$ref": "#/components/schemas/story_server_1034"
         },
         "code": {
           "$ref": "#/components/schemas/story_server_91"
@@ -20303,7 +20464,7 @@
       ],
       "additionalProperties": true
     },
-    "story_server_833": {
+    "story_server_1039": {
       "anyOf": [
         {
           "type": "null"
@@ -20316,13 +20477,13 @@
         }
       ]
     },
-    "story_server_834": {
+    "story_server_1040": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_830"
+        "$ref": "#/components/schemas/story_server_1036"
       }
     },
-    "story_server_830": {
+    "story_server_1036": {
       "title": "FactOption",
       "type": "object",
       "properties": {
@@ -20339,7 +20500,7 @@
       ],
       "additionalProperties": true
     },
-    "story_server_813": {
+    "story_server_1019": {
       "title": "TextFact",
       "type": "object",
       "properties": {
@@ -20354,10 +20515,10 @@
           "$ref": "#/components/schemas/story_server_128"
         },
         "source": {
-          "$ref": "#/components/schemas/story_server_823"
+          "$ref": "#/components/schemas/story_server_1029"
         },
         "system_key": {
-          "$ref": "#/components/schemas/story_server_828"
+          "$ref": "#/components/schemas/story_server_1034"
         },
         "code": {
           "$ref": "#/components/schemas/story_server_91"
@@ -20399,18 +20560,18 @@
         }
       ]
     },
-    "story_server_838": {
+    "story_server_1044": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_837"
+        "$ref": "#/components/schemas/story_server_1043"
       }
     },
-    "story_server_837": {
+    "story_server_1043": {
       "title": "ContainmentNode",
       "type": "object",
       "properties": {
         "content_type": {
-          "$ref": "#/components/schemas/story_server_852"
+          "$ref": "#/components/schemas/story_server_1058"
         },
         "description": {
           "type": "string"
@@ -20419,7 +20580,7 @@
           "type": "string"
         },
         "kind": {
-          "$ref": "#/components/schemas/story_server_863"
+          "$ref": "#/components/schemas/story_server_1069"
         },
         "name": {
           "type": "string"
@@ -20442,7 +20603,7 @@
       ],
       "additionalProperties": true
     },
-    "story_server_852": {
+    "story_server_1058": {
       "anyOf": [
         {
           "type": "string",
@@ -20478,7 +20639,7 @@
         }
       ]
     },
-    "story_server_863": {
+    "story_server_1069": {
       "anyOf": [
         {
           "type": "string",
@@ -20506,13 +20667,13 @@
         }
       ]
     },
-    "story_server_865": {
+    "story_server_1071": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_864"
+        "$ref": "#/components/schemas/story_server_1070"
       }
     },
-    "story_server_864": {
+    "story_server_1070": {
       "title": "ContainmentRecord",
       "type": "object",
       "properties": {
@@ -20529,10 +20690,10 @@
           "type": "string"
         },
         "record_type": {
-          "$ref": "#/components/schemas/story_server_874"
+          "$ref": "#/components/schemas/story_server_1080"
         },
         "role": {
-          "$ref": "#/components/schemas/story_server_879"
+          "$ref": "#/components/schemas/story_server_1085"
         },
         "story_id": {
           "type": "string"
@@ -20549,7 +20710,7 @@
       ],
       "additionalProperties": true
     },
-    "story_server_874": {
+    "story_server_1080": {
       "anyOf": [
         {
           "type": "string",
@@ -20593,7 +20754,7 @@
         }
       ]
     },
-    "story_server_879": {
+    "story_server_1085": {
       "anyOf": [
         {
           "type": "string",
@@ -20605,18 +20766,18 @@
         }
       ]
     },
-    "story_server_881": {
+    "story_server_1087": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_880"
+        "$ref": "#/components/schemas/story_server_1086"
       }
     },
-    "story_server_880": {
+    "story_server_1086": {
       "title": "StateItemPayload",
       "type": "object",
       "properties": {
         "branch_predicate": {
-          "$ref": "#/components/schemas/story_server_719"
+          "$ref": "#/components/schemas/story_server_925"
         },
         "fact_id": {
           "$ref": "#/components/schemas/story_server_91"
@@ -20625,10 +20786,10 @@
           "type": "string"
         },
         "kind": {
-          "$ref": "#/components/schemas/story_server_902"
+          "$ref": "#/components/schemas/story_server_1108"
         },
         "mode": {
-          "$ref": "#/components/schemas/story_server_743"
+          "$ref": "#/components/schemas/story_server_949"
         },
         "target_flow_id": {
           "$ref": "#/components/schemas/story_server_91"
@@ -20640,7 +20801,7 @@
       ],
       "additionalProperties": true
     },
-    "story_server_902": {
+    "story_server_1108": {
       "anyOf": [
         {
           "type": "string",
@@ -20672,24 +20833,24 @@
         }
       ]
     },
-    "story_server_904": {
+    "story_server_1110": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_903"
+        "$ref": "#/components/schemas/story_server_1109"
       }
     },
-    "story_server_903": {
+    "story_server_1109": {
       "title": "StateBranchOption",
       "type": "object",
       "properties": {
         "branch_condition": {
-          "$ref": "#/components/schemas/story_server_788"
+          "$ref": "#/components/schemas/story_server_994"
         },
         "fact_id": {
           "$ref": "#/components/schemas/story_server_91"
         },
         "expressions": {
-          "$ref": "#/components/schemas/story_server_749"
+          "$ref": "#/components/schemas/story_server_955"
         },
         "description": {
           "type": "string"
@@ -20712,25 +20873,25 @@
       ],
       "additionalProperties": true
     },
-    "story_server_905": {
+    "story_server_1111": {
       "type": "boolean",
       "const": true
     },
-    "story_server_907": {
+    "story_server_1113": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_906"
+        "$ref": "#/components/schemas/story_server_1112"
       }
     },
-    "story_server_906": {
+    "story_server_1112": {
       "title": "StoryPerson",
       "type": "object",
       "properties": {
         "avatar_relationship": {
-          "$ref": "#/components/schemas/story_server_909"
+          "$ref": "#/components/schemas/story_server_1115"
         },
         "relationships": {
-          "$ref": "#/components/schemas/story_server_912"
+          "$ref": "#/components/schemas/story_server_1118"
         },
         "code": {
           "$ref": "#/components/schemas/story_server_91"
@@ -20739,7 +20900,7 @@
           "$ref": "#/components/schemas/story_server_241"
         },
         "biography": {
-          "$ref": "#/components/schemas/story_server_914"
+          "$ref": "#/components/schemas/story_server_1120"
         },
         "description": {
           "type": "string"
@@ -20754,10 +20915,10 @@
           "type": "string"
         },
         "image_source": {
-          "$ref": "#/components/schemas/story_server_915"
+          "$ref": "#/components/schemas/story_server_1121"
         },
         "mode": {
-          "$ref": "#/components/schemas/story_server_922"
+          "$ref": "#/components/schemas/story_server_1128"
         },
         "name": {
           "type": "string"
@@ -20784,10 +20945,10 @@
       ],
       "additionalProperties": true
     },
-    "story_server_909": {
-      "$ref": "#/components/schemas/story_server_908"
+    "story_server_1115": {
+      "$ref": "#/components/schemas/story_server_1114"
     },
-    "story_server_908": {
+    "story_server_1114": {
       "title": "RelationshipSettings",
       "type": "object",
       "properties": {
@@ -20814,15 +20975,15 @@
       ],
       "additionalProperties": true
     },
-    "story_server_912": {
-      "$ref": "#/components/schemas/story_server_910"
+    "story_server_1118": {
+      "$ref": "#/components/schemas/story_server_1116"
     },
-    "story_server_910": {
+    "story_server_1116": {
       "title": "Record",
       "type": "object",
       "properties": {},
       "additionalProperties": {
-        "$ref": "#/components/schemas/story_server_908"
+        "$ref": "#/components/schemas/story_server_1114"
       }
     },
     "story_server_241": {
@@ -20978,13 +21139,13 @@
         }
       ]
     },
-    "story_server_914": {
+    "story_server_1120": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_913"
+        "$ref": "#/components/schemas/story_server_1119"
       }
     },
-    "story_server_913": {
+    "story_server_1119": {
       "title": "BiographyField",
       "type": "object",
       "properties": {
@@ -21009,7 +21170,7 @@
       ],
       "additionalProperties": true
     },
-    "story_server_915": {
+    "story_server_1121": {
       "anyOf": [
         {
           "type": "string",
@@ -21025,7 +21186,7 @@
         }
       ]
     },
-    "story_server_922": {
+    "story_server_1128": {
       "anyOf": [
         {
           "type": "string",
@@ -21041,13 +21202,13 @@
         }
       ]
     },
-    "story_server_924": {
+    "story_server_1130": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_923"
+        "$ref": "#/components/schemas/story_server_1129"
       }
     },
-    "story_server_923": {
+    "story_server_1129": {
       "title": "StoryPlace",
       "type": "object",
       "properties": {
@@ -21061,7 +21222,7 @@
           "$ref": "#/components/schemas/story_server_136"
         },
         "coordinates": {
-          "$ref": "#/components/schemas/story_server_926"
+          "$ref": "#/components/schemas/story_server_1132"
         },
         "description": {
           "type": "string"
@@ -21073,10 +21234,10 @@
           "$ref": "#/components/schemas/story_server_136"
         },
         "kind": {
-          "$ref": "#/components/schemas/story_server_927"
+          "$ref": "#/components/schemas/story_server_1133"
         },
         "map_coordinates": {
-          "$ref": "#/components/schemas/story_server_926"
+          "$ref": "#/components/schemas/story_server_1132"
         },
         "map_image": {
           "type": "string"
@@ -21111,19 +21272,19 @@
       ],
       "additionalProperties": true
     },
-    "story_server_926": {
+    "story_server_1132": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_925"
+        "$ref": "#/components/schemas/story_server_1131"
       }
     },
-    "story_server_925": {
+    "story_server_1131": {
       "type": "array",
       "items": {
         "type": "number"
       }
     },
-    "story_server_927": {
+    "story_server_1133": {
       "anyOf": [
         {
           "type": "string",
@@ -21139,13 +21300,13 @@
         }
       ]
     },
-    "story_server_929": {
+    "story_server_1135": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_928"
+        "$ref": "#/components/schemas/story_server_1134"
       }
     },
-    "story_server_928": {
+    "story_server_1134": {
       "title": "Conversation",
       "type": "object",
       "properties": {
@@ -21156,7 +21317,7 @@
           "$ref": "#/components/schemas/story_server_91"
         },
         "kind": {
-          "$ref": "#/components/schemas/story_server_937"
+          "$ref": "#/components/schemas/story_server_1143"
         },
         "target_id": {
           "$ref": "#/components/schemas/story_server_91"
@@ -21165,7 +21326,7 @@
           "type": "string"
         },
         "statements": {
-          "$ref": "#/components/schemas/story_server_938"
+          "$ref": "#/components/schemas/story_server_1144"
         },
         "title": {
           "type": "string"
@@ -21178,7 +21339,7 @@
       ],
       "additionalProperties": true
     },
-    "story_server_937": {
+    "story_server_1143": {
       "anyOf": [
         {
           "type": "string",
@@ -21198,26 +21359,26 @@
         }
       ]
     },
-    "story_server_938": {
+    "story_server_1144": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_797"
+        "$ref": "#/components/schemas/story_server_1003"
       }
     },
-    "story_server_941": {
+    "story_server_1146": {
       "type": "string",
       "const": "actions"
     },
-    "story_server_944": {
-      "$ref": "#/components/schemas/story_server_943"
+    "story_server_1149": {
+      "$ref": "#/components/schemas/story_server_1148"
     },
-    "story_server_943": {
+    "story_server_1148": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_942"
+        "$ref": "#/components/schemas/story_server_1147"
       }
     },
-    "story_server_942": {
+    "story_server_1147": {
       "title": "CarryingCapacity",
       "type": "object",
       "properties": {
@@ -21238,16 +21399,16 @@
       ],
       "additionalProperties": true
     },
-    "story_server_947": {
-      "$ref": "#/components/schemas/story_server_946"
+    "story_server_1152": {
+      "$ref": "#/components/schemas/story_server_1151"
     },
-    "story_server_946": {
+    "story_server_1151": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_945"
+        "$ref": "#/components/schemas/story_server_1150"
       }
     },
-    "story_server_945": {
+    "story_server_1150": {
       "title": "ItemInstance",
       "type": "object",
       "properties": {
@@ -21288,16 +21449,16 @@
       ],
       "additionalProperties": true
     },
-    "story_server_950": {
-      "$ref": "#/components/schemas/story_server_949"
+    "story_server_1155": {
+      "$ref": "#/components/schemas/story_server_1154"
     },
-    "story_server_949": {
+    "story_server_1154": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_948"
+        "$ref": "#/components/schemas/story_server_1153"
       }
     },
-    "story_server_948": {
+    "story_server_1153": {
       "title": "ItemType",
       "type": "object",
       "properties": {
@@ -21334,16 +21495,16 @@
       ],
       "additionalProperties": true
     },
-    "story_server_954": {
-      "$ref": "#/components/schemas/story_server_953"
+    "story_server_1159": {
+      "$ref": "#/components/schemas/story_server_1158"
     },
-    "story_server_953": {
+    "story_server_1158": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_951"
+        "$ref": "#/components/schemas/story_server_1156"
       }
     },
-    "story_server_951": {
+    "story_server_1156": {
       "title": "RoleSelling",
       "type": "object",
       "properties": {
@@ -21354,7 +21515,7 @@
           "$ref": "#/components/schemas/story_server_135"
         },
         "profiles": {
-          "$ref": "#/components/schemas/story_server_956"
+          "$ref": "#/components/schemas/story_server_1161"
         },
         "sell_enabled": {
           "type": "boolean"
@@ -21384,13 +21545,13 @@
       ],
       "additionalProperties": true
     },
-    "story_server_956": {
+    "story_server_1161": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_955"
+        "$ref": "#/components/schemas/story_server_1160"
       }
     },
-    "story_server_955": {
+    "story_server_1160": {
       "title": "SellingProfile",
       "type": "object",
       "properties": {
@@ -21415,16 +21576,16 @@
       ],
       "additionalProperties": true
     },
-    "story_server_959": {
-      "$ref": "#/components/schemas/story_server_958"
+    "story_server_1164": {
+      "$ref": "#/components/schemas/story_server_1163"
     },
-    "story_server_958": {
+    "story_server_1163": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_957"
+        "$ref": "#/components/schemas/story_server_1162"
       }
     },
-    "story_server_957": {
+    "story_server_1162": {
       "title": "StoryShop",
       "type": "object",
       "properties": {
@@ -21453,7 +21614,7 @@
       ],
       "additionalProperties": true
     },
-    "story_server_644": {
+    "story_server_851": {
       "title": "Record",
       "type": "object",
       "properties": {},
@@ -21462,8 +21623,8 @@
         "x-typescript": "unknown"
       }
     },
-    "story_server_1056": {
-      "title": "story_server_1056",
+    "story_server_1258": {
+      "title": "story_server_1258",
       "type": "object",
       "properties": {
         "actor_id": {
@@ -21476,7 +21637,7 @@
           "$ref": "#/components/schemas/story_server_136"
         },
         "resources": {
-          "$ref": "#/components/schemas/story_server_1053"
+          "$ref": "#/components/schemas/story_server_1255"
         },
         "revision": {
           "type": "number"
@@ -21491,13 +21652,13 @@
       ],
       "additionalProperties": true
     },
-    "story_server_1053": {
+    "story_server_1255": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_1052"
+        "$ref": "#/components/schemas/story_server_1254"
       }
     },
-    "story_server_1052": {
+    "story_server_1254": {
       "title": "StudioResource",
       "type": "object",
       "properties": {
@@ -21511,7 +21672,7 @@
           "type": "number"
         },
         "data": {
-          "$ref": "#/components/schemas/story_server_644"
+          "$ref": "#/components/schemas/story_server_851"
         },
         "id": {
           "type": "string"
@@ -21520,7 +21681,7 @@
           "type": "string"
         },
         "resource_type": {
-          "$ref": "#/components/schemas/story_server_1120"
+          "$ref": "#/components/schemas/story_server_1322"
         },
         "revision": {
           "type": "number"
@@ -21537,15 +21698,15 @@
       ],
       "additionalProperties": true
     },
-    "story_server_1120": {
+    "story_server_1322": {
       "anyOf": [
         {
           "type": "string",
-          "const": "story"
+          "const": "actions"
         },
         {
           "type": "string",
-          "const": "actions"
+          "const": "story"
         },
         {
           "type": "string",
@@ -21629,8 +21790,8 @@
         "type": "string"
       }
     },
-    "story_server_1799": {
-      "title": "story_server_1799",
+    "story_server_1991": {
+      "title": "story_server_1991",
       "type": "object",
       "properties": {
         "actor_id": {
@@ -21640,13 +21801,13 @@
           "type": "string"
         },
         "resources": {
-          "$ref": "#/components/schemas/story_server_1053"
+          "$ref": "#/components/schemas/story_server_1255"
         },
         "revision": {
           "type": "number"
         },
         "query": {
-          "$ref": "#/components/schemas/story_server_1796"
+          "$ref": "#/components/schemas/story_server_1988"
         },
         "complete_nodes": {
           "$ref": "#/components/schemas/story_server_136"
@@ -21662,12 +21823,12 @@
       ],
       "additionalProperties": true
     },
-    "story_server_1796": {
+    "story_server_1988": {
       "title": "StudioQuery",
       "type": "object",
       "properties": {
         "route": {
-          "$ref": "#/components/schemas/story_server_1827"
+          "$ref": "#/components/schemas/story_server_2019"
         },
         "node_id": {
           "$ref": "#/components/schemas/story_server_91"
@@ -21681,11 +21842,15 @@
       ],
       "additionalProperties": true
     },
-    "story_server_1827": {
+    "story_server_2019": {
       "anyOf": [
         {
           "type": "string",
           "const": "page"
+        },
+        {
+          "type": "string",
+          "const": "actions"
         },
         {
           "type": "string",
@@ -21694,10 +21859,6 @@
         {
           "type": "string",
           "const": "state"
-        },
-        {
-          "type": "string",
-          "const": "actions"
         },
         {
           "type": "string",
@@ -21733,15 +21894,15 @@
         }
       ]
     },
-    "story_server_1860": {
-      "title": "story_server_1860",
+    "story_server_2052": {
+      "title": "story_server_2052",
       "type": "object",
       "properties": {
         "actor_id": {
           "type": "string"
         },
         "document": {
-          "$ref": "#/components/schemas/story_server_653"
+          "$ref": "#/components/schemas/story_server_860"
         }
       },
       "required": [
@@ -21750,22 +21911,22 @@
       ],
       "additionalProperties": true
     },
-    "story_server_1876": {
+    "story_server_2068": {
       "anyOf": [
         {
-          "$ref": "#/components/schemas/story_server_1874"
+          "$ref": "#/components/schemas/story_server_2066"
         },
         {
-          "$ref": "#/components/schemas/story_server_1875"
+          "$ref": "#/components/schemas/story_server_2067"
         }
       ]
     },
-    "story_server_1874": {
-      "title": "story_server_1874",
+    "story_server_2066": {
+      "title": "story_server_2066",
       "type": "object",
       "properties": {
         "document": {
-          "$ref": "#/components/schemas/story_server_653"
+          "$ref": "#/components/schemas/story_server_860"
         }
       },
       "required": [
@@ -21773,12 +21934,12 @@
       ],
       "additionalProperties": true
     },
-    "story_server_1875": {
-      "title": "story_server_1875",
+    "story_server_2067": {
+      "title": "story_server_2067",
       "type": "object",
       "properties": {
         "document": {
-          "$ref": "#/components/schemas/story_server_653"
+          "$ref": "#/components/schemas/story_server_860"
         },
         "revision": {
           "type": "number"
@@ -21790,12 +21951,12 @@
       ],
       "additionalProperties": true
     },
-    "story_server_1894": {
-      "title": "story_server_1894",
+    "story_server_2086": {
+      "title": "story_server_2086",
       "type": "object",
       "properties": {
         "document": {
-          "$ref": "#/components/schemas/story_server_653"
+          "$ref": "#/components/schemas/story_server_860"
         },
         "revision": {
           "type": "number"
@@ -21807,12 +21968,12 @@
       ],
       "additionalProperties": true
     },
-    "story_server_2428": {
-      "title": "story_server_2428",
+    "story_server_2611": {
+      "title": "story_server_2611",
       "type": "object",
       "properties": {
         "user": {
-          "$ref": "#/components/schemas/story_server_2427"
+          "$ref": "#/components/schemas/story_server_2610"
         }
       },
       "required": [
@@ -21820,8 +21981,8 @@
       ],
       "additionalProperties": true
     },
-    "story_server_2427": {
-      "title": "story_server_2427",
+    "story_server_2610": {
+      "title": "story_server_2610",
       "type": "object",
       "properties": {
         "id": {
@@ -21833,15 +21994,15 @@
       ],
       "additionalProperties": true
     },
-    "story_server_2950": {
-      "title": "story_server_2950",
+    "story_server_3053": {
+      "title": "story_server_3053",
       "type": "object",
       "properties": {
         "intro_story_id": {
           "type": "string"
         },
         "stories": {
-          "$ref": "#/components/schemas/story_server_2934"
+          "$ref": "#/components/schemas/story_server_3040"
         }
       },
       "required": [
@@ -21850,24 +22011,24 @@
       ],
       "additionalProperties": true
     },
-    "story_server_2934": {
+    "story_server_3040": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_2893"
+        "$ref": "#/components/schemas/story_server_2999"
       }
     },
-    "story_server_2893": {
+    "story_server_2999": {
       "anyOf": [
         {
           "type": "null"
         },
         {
-          "$ref": "#/components/schemas/story_server_2768"
+          "$ref": "#/components/schemas/story_server_2947"
         }
       ]
     },
-    "story_server_2768": {
-      "title": "story_server_2768",
+    "story_server_2947": {
+      "title": "story_server_2947",
       "type": "object",
       "properties": {
         "id": {
@@ -21883,8 +22044,8 @@
       ],
       "additionalProperties": true
     },
-    "story_server_2966": {
-      "title": "story_server_2966",
+    "story_server_3069": {
+      "title": "story_server_3069",
       "type": "object",
       "properties": {
         "edition_id": {
@@ -21900,15 +22061,15 @@
       ],
       "additionalProperties": true
     },
-    "story_server_2981": {
+    "story_server_3084": {
       "title": "PublicPolicy",
       "type": "object",
       "properties": {
         "grants": {
-          "$ref": "#/components/schemas/story_server_2992"
+          "$ref": "#/components/schemas/story_server_3095"
         },
         "mode": {
-          "$ref": "#/components/schemas/story_server_2999"
+          "$ref": "#/components/schemas/story_server_3102"
         },
         "revision": {
           "type": "number"
@@ -21921,13 +22082,13 @@
       ],
       "additionalProperties": true
     },
-    "story_server_2992": {
+    "story_server_3095": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/story_server_2990"
+        "$ref": "#/components/schemas/story_server_3093"
       }
     },
-    "story_server_2990": {
+    "story_server_3093": {
       "title": "Omit",
       "type": "object",
       "properties": {
@@ -21948,7 +22109,7 @@
       ],
       "additionalProperties": true
     },
-    "story_server_2999": {
+    "story_server_3102": {
       "anyOf": [
         {
           "type": "string",
@@ -21960,25 +22121,25 @@
         }
       ]
     },
-    "story_server_3014": {
+    "story_server_3117": {
       "anyOf": [
         {
-          "$ref": "#/components/schemas/story_server_3006"
+          "$ref": "#/components/schemas/story_server_3109"
         },
         {
-          "$ref": "#/components/schemas/story_server_3013"
+          "$ref": "#/components/schemas/story_server_3116"
         }
       ]
     },
-    "story_server_3006": {
-      "title": "story_server_3006",
+    "story_server_3109": {
+      "title": "story_server_3109",
       "type": "object",
       "properties": {
         "grants": {
-          "$ref": "#/components/schemas/story_server_2992"
+          "$ref": "#/components/schemas/story_server_3095"
         },
         "mode": {
-          "$ref": "#/components/schemas/story_server_2999"
+          "$ref": "#/components/schemas/story_server_3102"
         },
         "revision": {
           "type": "number"
@@ -21994,8 +22155,8 @@
       ],
       "additionalProperties": true
     },
-    "story_server_3013": {
-      "title": "story_server_3013",
+    "story_server_3116": {
+      "title": "story_server_3116",
       "type": "object",
       "properties": {
         "code": {
@@ -22017,8 +22178,8 @@
       "properties": {},
       "additionalProperties": true
     },
-    "story_server_3020": {
-      "title": "story_server_3020",
+    "story_server_3123": {
+      "title": "story_server_3123",
       "type": "object",
       "properties": {
         "edition_id": {
@@ -22035,6 +22196,92 @@
         "edition_id",
         "story_id",
         "title"
+      ],
+      "additionalProperties": true
+    },
+    "story_server_3133": {
+      "title": "story_server_3133",
+      "type": "object",
+      "properties": {
+        "tokens": {
+          "$ref": "#/components/schemas/story_server_3130"
+        }
+      },
+      "required": [
+        "tokens"
+      ],
+      "additionalProperties": true
+    },
+    "story_server_3130": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/story_server_3129"
+      }
+    },
+    "story_server_3129": {
+      "title": "AuthorTokenSummary",
+      "type": "object",
+      "properties": {
+        "created_at": {
+          "type": "string"
+        },
+        "expires_at": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "created_at",
+        "expires_at",
+        "id",
+        "label"
+      ],
+      "additionalProperties": true
+    },
+    "story_server_3141": {
+      "title": "story_server_3141",
+      "type": "object",
+      "properties": {
+        "created_at": {
+          "type": "string"
+        },
+        "expires_at": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "token": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "created_at",
+        "expires_at",
+        "id",
+        "label",
+        "token"
+      ],
+      "additionalProperties": true
+    },
+    "story_server_3144": {
+      "title": "story_server_3144",
+      "type": "object",
+      "properties": {
+        "tokens": {
+          "$ref": "#/components/schemas/story_server_3130"
+        }
+      },
+      "required": [
+        "tokens"
       ],
       "additionalProperties": true
     },
@@ -34999,15 +35246,35 @@
       "checks": [],
       "declaration": ""
     },
-    "apps/story-server/src/auth/StoryAuth.ts:36": {
+    "apps/story-server/src/auth/StoryAuth.ts:38": {
       "source": "apps/story-server/src/auth/StoryAuth.ts",
-      "line": 36,
-      "checks": [],
+      "line": 38,
+      "checks": [
+        {
+          "condition": "context.authorization !== undefined",
+          "errors": [
+            "fail(\"401\", \"errors.invalid\")",
+            "fail(\"401\", \"errors.invalid\")"
+          ]
+        },
+        {
+          "condition": "!match",
+          "errors": [
+            "fail(\"401\", \"errors.invalid\")"
+          ]
+        },
+        {
+          "condition": "!user",
+          "errors": [
+            "fail(\"401\", \"errors.invalid\")"
+          ]
+        }
+      ],
       "declaration": ""
     },
-    "apps/story-server/src/auth/StoryAuth.ts:24": {
+    "apps/story-server/src/auth/StoryAuth.ts:26": {
       "source": "apps/story-server/src/auth/StoryAuth.ts",
-      "line": 24,
+      "line": 26,
       "checks": [
         {
           "condition": "context.origin && !this.config.origins.includes(context.origin)",
@@ -35018,15 +35285,21 @@
       ],
       "declaration": ""
     },
+    "apps/story-server/src/auth/StoryAuth.ts:57": {
+      "source": "apps/story-server/src/auth/StoryAuth.ts",
+      "line": 57,
+      "checks": [],
+      "declaration": ""
+    },
     "apps/story-server/src/stories/StoriesController.ts:26": {
       "source": "apps/story-server/src/stories/StoriesController.ts",
       "line": 26,
       "checks": [],
       "declaration": ""
     },
-    "apps/story-server/src/stories/StoriesService.ts:28": {
+    "apps/story-server/src/stories/StoriesService.ts:30": {
       "source": "apps/story-server/src/stories/StoriesService.ts",
-      "line": 28,
+      "line": 30,
       "checks": [],
       "declaration": ""
     },
@@ -35036,10 +35309,16 @@
       "checks": [],
       "declaration": ""
     },
-    "apps/story-server/src/stories/StoriesService.ts:32": {
+    "apps/story-server/src/stories/StoriesService.ts:36": {
       "source": "apps/story-server/src/stories/StoriesService.ts",
-      "line": 32,
+      "line": 36,
       "checks": [
+        {
+          "condition": "user.token_story_id",
+          "errors": [
+            "fail(\"403\", \"forbidden\")"
+          ]
+        },
         {
           "condition": "!user.actions.includes('story_edit_own') &&\n      !user.actions.includes('story_edit_any')",
           "errors": [
@@ -35104,9 +35383,9 @@
       "checks": [],
       "declaration": ""
     },
-    "apps/story-server/src/stories/StoriesService.ts:74": {
+    "apps/story-server/src/stories/StoriesService.ts:79": {
       "source": "apps/story-server/src/stories/StoriesService.ts",
-      "line": 74,
+      "line": 79,
       "checks": [
         {
           "condition": "input.actor_id && input.actor_id !== user.id",
@@ -35129,21 +35408,15 @@
       ],
       "declaration": ""
     },
-    "apps/story-server/src/auth/StoryAuth.ts:44": {
-      "source": "apps/story-server/src/auth/StoryAuth.ts",
-      "line": 44,
-      "checks": [],
-      "declaration": ""
-    },
     "apps/story-server/src/stories/StoriesController.ts:39": {
       "source": "apps/story-server/src/stories/StoriesController.ts",
       "line": 39,
       "checks": [],
       "declaration": ""
     },
-    "apps/story-server/src/stories/StoriesService.ts:105": {
+    "apps/story-server/src/stories/StoriesService.ts:110": {
       "source": "apps/story-server/src/stories/StoriesService.ts",
-      "line": 105,
+      "line": 110,
       "checks": [
         {
           "condition": "!['blob', 'page', 'option', 'inline'].includes(String(input.type)) ||\n      !['display', 'source'].includes(String(input.slot))",
@@ -35178,9 +35451,9 @@
       "checks": [],
       "declaration": ""
     },
-    "apps/story-server/src/stories/StoriesService.ts:129": {
+    "apps/story-server/src/stories/StoriesService.ts:134": {
       "source": "apps/story-server/src/stories/StoriesService.ts",
-      "line": 129,
+      "line": 134,
       "checks": [
         {
           "condition": "!studio_routes.includes(input.route as StudioRoute)",
@@ -35209,9 +35482,9 @@
       "checks": [],
       "declaration": ""
     },
-    "apps/story-server/src/stories/StoriesService.ts:149": {
+    "apps/story-server/src/stories/StoriesService.ts:154": {
       "source": "apps/story-server/src/stories/StoriesService.ts",
-      "line": 149,
+      "line": 154,
       "checks": [
         {
           "condition": "!document",
@@ -35228,9 +35501,9 @@
       "checks": [],
       "declaration": ""
     },
-    "apps/story-server/src/stories/StoriesService.ts:157": {
+    "apps/story-server/src/stories/StoriesService.ts:162": {
       "source": "apps/story-server/src/stories/StoriesService.ts",
-      "line": 157,
+      "line": 162,
       "checks": [],
       "declaration": ""
     },
@@ -35240,9 +35513,9 @@
       "checks": [],
       "declaration": ""
     },
-    "apps/story-server/src/stories/StoriesService.ts:173": {
+    "apps/story-server/src/stories/StoriesService.ts:178": {
       "source": "apps/story-server/src/stories/StoriesService.ts",
-      "line": 173,
+      "line": 178,
       "checks": [
         {
           "condition": "input.actor_id && input.actor_id !== user.id",
@@ -35372,15 +35645,15 @@
       "checks": [],
       "declaration": ""
     },
-    "apps/story-server/src/auth/StoryAuth.ts:29": {
+    "apps/story-server/src/auth/StoryAuth.ts:31": {
       "source": "apps/story-server/src/auth/StoryAuth.ts",
-      "line": 29,
+      "line": 31,
       "checks": [],
       "declaration": ""
     },
-    "apps/story-server/src/reader/PublicationService.ts:52": {
+    "apps/story-server/src/reader/PublicationService.ts:53": {
       "source": "apps/story-server/src/reader/PublicationService.ts",
-      "line": 52,
+      "line": 53,
       "checks": [
         {
           "condition": "!edition || !(await this.repositories.documents.exists(edition.id))",
@@ -35513,6 +35786,12 @@
       "line": 18,
       "checks": [
         {
+          "condition": "user.token_story_id",
+          "errors": [
+            "fail(\"403\", \"forbidden\")"
+          ]
+        },
+        {
           "condition": "story.creator_id !== user.id",
           "errors": [
             "fail(\"403\", \"forbidden\")"
@@ -35545,21 +35824,28 @@
       ],
       "declaration": ""
     },
-    "apps/story-server/src/reader/AccessController.ts:25": {
+    "apps/story-server/src/reader/AccessController.ts:27": {
       "source": "apps/story-server/src/reader/AccessController.ts",
-      "line": 25,
+      "line": 27,
       "checks": [],
       "declaration": ""
     },
-    "apps/story-server/src/reader/AccessController.ts:20": {
+    "apps/story-server/src/reader/AccessController.ts:21": {
       "source": "apps/story-server/src/reader/AccessController.ts",
-      "line": 20,
-      "checks": [],
+      "line": 21,
+      "checks": [
+        {
+          "condition": "request.headers.authorization",
+          "errors": [
+            "fail(\"403\", \"forbidden\")"
+          ]
+        }
+      ],
       "declaration": ""
     },
-    "apps/story-server/src/reader/AccessController.ts:30": {
+    "apps/story-server/src/reader/AccessController.ts:32": {
       "source": "apps/story-server/src/reader/AccessController.ts",
-      "line": 30,
+      "line": 32,
       "checks": [
         {
           "condition": "conflict.status !== 409 || !conflict.current",
@@ -35573,6 +35859,43 @@
     "apps/story-server/src/reader/DeliveryController.ts:16": {
       "source": "apps/story-server/src/reader/DeliveryController.ts",
       "line": 16,
+      "checks": [],
+      "declaration": ""
+    },
+    "apps/story-server/src/author-tokens/AuthorTokensController.ts:26": {
+      "source": "apps/story-server/src/author-tokens/AuthorTokensController.ts",
+      "line": 26,
+      "checks": [],
+      "declaration": ""
+    },
+    "apps/story-server/src/author-tokens/AuthorTokensController.ts:19": {
+      "source": "apps/story-server/src/author-tokens/AuthorTokensController.ts",
+      "line": 19,
+      "checks": [
+        {
+          "condition": "request.headers.authorization",
+          "errors": [
+            "fail(\"403\", \"errors.denied\")"
+          ]
+        },
+        {
+          "condition": "story.creator_id !== user.id",
+          "errors": [
+            "fail(\"403\", \"errors.denied\")"
+          ]
+        }
+      ],
+      "declaration": ""
+    },
+    "apps/story-server/src/author-tokens/AuthorTokensController.ts:31": {
+      "source": "apps/story-server/src/author-tokens/AuthorTokensController.ts",
+      "line": 31,
+      "checks": [],
+      "declaration": ""
+    },
+    "apps/story-server/src/author-tokens/AuthorTokensController.ts:39": {
+      "source": "apps/story-server/src/author-tokens/AuthorTokensController.ts",
+      "line": 39,
       "checks": [],
       "declaration": ""
     }
@@ -41412,6 +41735,8 @@
       "$ref": "#/components/schemas/story_server_418"
     }
   },
+  "source_branch": "codex/api-v5-alignment",
+  "working_tree": true,
   "resource_fields": {
     "story": [
       "story_name",
@@ -41617,7 +41942,7 @@
     ]
   },
   "inventory": {
-    "all_declarations": 276,
+    "all_declarations": 279,
     "excluded_system_or_socket": 149
   }
 }

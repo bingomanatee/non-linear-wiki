@@ -88,7 +88,7 @@ Source: `apps/story-server/src/reader/PublicationController.ts:12`.
 
 ## main source profile
 
-Pinned source: `cf9250e2cc63ed4ca5acb858eaea0891ae34a182`.
+Pinned source: `ba4b9b0a848b721283f48c514d67d3c7182f7d26`.
 
 ### POST `/studio-api/stories/{story_id}/editions/{edition_id}/capture`
 
@@ -154,11 +154,15 @@ Default success status: `201`. See the shared HTTP rules for response headers an
 <details>
 <summary>Validation, access, and error rules</summary>
 
+- When `user.token_story_id`: `fail("403", "forbidden")`
 - When `story.creator_id !== user.id`: `fail("403", "forbidden")`
 - When `!edition || edition.story_id !== story_id`: `fail("404", "edition_missing")`
 - When `edition!.status === 'published' || edition!.review_status !== 'draft'`: `fail("409", "edition_already_reviewed")`
 - When `!document`: `fail("404", "content_missing")`
 - When `!reading || (await document_hash(reading)) !== (await document_hash(document!))`: `fail("500", "edition_capture_mismatch")`
+- When `context.authorization !== undefined`: `fail("401", "errors.invalid")`; `fail("401", "errors.invalid")`
+- When `!match`: `fail("401", "errors.invalid")`
+- When `!user`: `fail("401", "errors.invalid")`
 - When `context.origin && !this.config.origins.includes(context.origin)`: `fail("403", "forbidden")`
 
 </details>

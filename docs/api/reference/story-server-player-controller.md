@@ -481,7 +481,7 @@ Source: `apps/story-server/src/player/PlayerController.ts:79`.
 
 ## main source profile
 
-Pinned source: `cf9250e2cc63ed4ca5acb858eaea0891ae34a182`.
+Pinned source: `ba4b9b0a848b721283f48c514d67d3c7182f7d26`.
 
 ### GET `/story/{story_id}/user/{user_id}`
 
@@ -586,6 +586,9 @@ Default success status: `200`. See the shared HTTP rules for response headers an
 
 - When `user.id !== user_id`: `fail("403", "forbidden")`
 - When `!value || typeof value !== 'object' || Array.isArray(value)`: `fail("422", "invalid_document")`
+- When `context.authorization !== undefined`: `fail("401", "errors.invalid")`; `fail("401", "errors.invalid")`
+- When `!match`: `fail("401", "errors.invalid")`
+- When `!user`: `fail("401", "errors.invalid")`
 - When `context.origin && !this.config.origins.includes(context.origin)`: `fail("403", "forbidden")`
 - When `mode === 'advance' && (typeof input.choice !== 'string' || !input.choice || input.choice.length > 256)`: `fail("422", "choice_required")`
 - When `mode !== 'advance' && input.choice !== undefined`: `fail("422", "invalid_choice")`
@@ -711,6 +714,9 @@ Default success status: `201`. See the shared HTTP rules for response headers an
 - When `Object.keys(input).length !== 1`: `fail("422", "choice_required")`
 - When `!value || typeof value !== 'object' || Array.isArray(value)`: `fail("422", "invalid_document")`
 - When `user.id !== user_id`: `fail("403", "forbidden")`
+- When `context.authorization !== undefined`: `fail("401", "errors.invalid")`; `fail("401", "errors.invalid")`
+- When `!match`: `fail("401", "errors.invalid")`
+- When `!user`: `fail("401", "errors.invalid")`
 - When `context.origin && !this.config.origins.includes(context.origin)`: `fail("403", "forbidden")`
 - When `mode === 'advance' && (typeof input.choice !== 'string' || !input.choice || input.choice.length > 256)`: `fail("422", "choice_required")`
 - When `mode !== 'advance' && input.choice !== undefined`: `fail("422", "invalid_choice")`
@@ -828,6 +834,9 @@ Default success status: `201`. See the shared HTTP rules for response headers an
 - When `!request.headers['content-type']?.startsWith('application/json')`: `fail("415", "json_required")`
 - When `user.id !== user_id`: `fail("403", "forbidden")`
 - When `!value || typeof value !== 'object' || Array.isArray(value)`: `fail("422", "invalid_document")`
+- When `context.authorization !== undefined`: `fail("401", "errors.invalid")`; `fail("401", "errors.invalid")`
+- When `!match`: `fail("401", "errors.invalid")`
+- When `!user`: `fail("401", "errors.invalid")`
 - When `context.origin && !this.config.origins.includes(context.origin)`: `fail("403", "forbidden")`
 - When `mode === 'advance' && (typeof input.choice !== 'string' || !input.choice || input.choice.length > 256)`: `fail("422", "choice_required")`
 - When `mode !== 'advance' && input.choice !== undefined`: `fail("422", "invalid_choice")`
@@ -943,6 +952,9 @@ Default success status: `200`. See the shared HTTP rules for response headers an
 
 - When `user.id !== user_id`: `fail("403", "forbidden")`
 - When `!value || typeof value !== 'object' || Array.isArray(value)`: `fail("422", "invalid_document")`
+- When `context.authorization !== undefined`: `fail("401", "errors.invalid")`; `fail("401", "errors.invalid")`
+- When `!match`: `fail("401", "errors.invalid")`
+- When `!user`: `fail("401", "errors.invalid")`
 - When `context.origin && !this.config.origins.includes(context.origin)`: `fail("403", "forbidden")`
 - When `mode === 'advance' && (typeof input.choice !== 'string' || !input.choice || input.choice.length > 256)`: `fail("422", "choice_required")`
 - When `mode !== 'advance' && input.choice !== undefined`: `fail("422", "invalid_choice")`

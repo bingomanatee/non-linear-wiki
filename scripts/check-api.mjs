@@ -15,6 +15,17 @@ for (const profile of ['main', 'compatible']) {
   const file = 'docs/public/specifications/http-' + profile + '.openapi.json';
   const spec = read(file);
   await SwaggerParser.validate(structuredClone(spec));
+  const document = Object.values(spec.components.schemas).find(schema =>
+    schema.properties?.schema_version);
+  const fixture = read('verification/fixtures/native-' + profile + '.json');
+  const expected_version = profile === 'main' ? 5 : 2;
+  assert.equal(document.properties.schema_version.const, expected_version);
+  assert.equal(fixture.schema_version, expected_version);
+  if (profile === 'main') {
+    assert.equal(spec.info.version, '5.0.0');
+    assert.equal(document.properties.containment_version.const, 5);
+    assert.equal(fixture.containment_version, 5);
+  }
   const inventory = read('verification/http-' + profile + '-coverage.json');
   const examples = read(
     'docs/public/specifications/http-' + profile + '.examples.json',
@@ -92,7 +103,8 @@ for (const profile of ['main', 'compatible']) {
 }
 const mcp = read('docs/public/specifications/mcp-tools.json');
 const cases = read('docs/public/specifications/mcp.examples.json');
-assert.equal(mcp.status, 'implemented-v3-not-deployed');
+assert.equal(mcp.status, 'implemented-v5-not-deployed');
+assert.equal(mcp.contract_version, '5.0.0');
 assert.equal(
   mcp.tools.filter((t) => t['x-status'] === 'implemented-core').length,
   8,
@@ -102,6 +114,9 @@ addFormats(ajv);
 for (const tool of mcp.tools) {
   const input = ajv.compile(tool.inputSchema);
   const output = ajv.compile(tool.outputSchema);
+  const schema_profile = tool.outputSchema.properties?.schema_profile;
+  if (schema_profile) assert.equal(schema_profile.const,
+    'studio-containment-v5');
   assert(input(cases[tool.name].input), tool.name + ' invalid input example');
   assert(
     output(cases[tool.name].output),

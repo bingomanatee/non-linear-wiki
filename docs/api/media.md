@@ -25,7 +25,7 @@ requests and native editor-data schemas are in the
 [image-record reference](./reference/server-image-records-controller). An
 image record belonging to another author is not made editable by attaching its
 UUID to a story. AI-generation routes can consume account credits; the MCP
-proposal does not include an image-generation tool.
+contract does not include an image-generation tool.
 
 ## Published images and payloads
 

@@ -2,9 +2,10 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Non Linear external HTTP API — main",
-    "version": "cf9250e2cc63",
+    "version": "5.0.0",
     "description": "Source-derived contracts, not an assertion that every source operation is deployed. See the versioning guide. No internal system endpoints or socket events are included."
   },
+  "x-native-schema-version": 5,
   "servers": [
     {
       "url": "https://api.nonlinearstory.com"
@@ -209,7 +210,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/playthrough/execution/SessionController.ts",
           "line": 12
         },
@@ -701,7 +703,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/playthrough/execution/SessionController.ts",
           "line": 18
         },
@@ -830,7 +833,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/state/StateTypesController.ts",
           "line": 28
         },
@@ -1105,7 +1109,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/state/StateTypesController.ts",
           "line": 37
         },
@@ -1317,7 +1322,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/content-search/ContentIndexController.ts",
           "line": 30
         },
@@ -1448,7 +1454,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/content-search/ContentIndexController.ts",
           "line": 40
         },
@@ -1588,7 +1595,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/content-search/ContentIndexController.ts",
           "line": 50
         },
@@ -1737,7 +1745,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/content-search/ContentIndexController.ts",
           "line": 61
         },
@@ -1927,7 +1936,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/content-search/ContentIndexController.ts",
           "line": 73
         },
@@ -2089,7 +2099,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/content-search/ContentIndexController.ts",
           "line": 85
         },
@@ -2978,7 +2989,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/conversation/ai/ConversationAiController.ts",
           "line": 16
         },
@@ -4347,7 +4359,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/character/ai/CharacterAiController.ts",
           "line": 16
         },
@@ -5340,7 +5353,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/staging-assist/StagingAssistController.ts",
           "line": 16
         },
@@ -5779,7 +5793,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/assist/AssistController.ts",
           "line": 16
         },
@@ -6052,7 +6067,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/assist/AssistController.ts",
           "line": 25
         },
@@ -6207,7 +6223,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/condition/ConditionsController.ts",
           "line": 23
         },
@@ -7842,7 +7859,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/condition/ConditionsController.ts",
           "line": 41
         },
@@ -8422,7 +8440,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/condition/ConditionsController.ts",
           "line": 50
         },
@@ -9063,7 +9082,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/condition/ConditionsController.ts",
           "line": 32
         },
@@ -9988,7 +10008,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/relationship/RelationshipsController.ts",
           "line": 20
         },
@@ -10156,7 +10177,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/relationship/RelationshipsController.ts",
           "line": 25
         },
@@ -10361,7 +10383,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/relationship/RelationshipsController.ts",
           "line": 30
         },
@@ -10602,7 +10625,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/relationship/RelationshipsController.ts",
           "line": 37
         },
@@ -10831,7 +10855,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/relationship/RelationshipsController.ts",
           "line": 47
         },
@@ -11007,7 +11032,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/relationship/RelationshipsController.ts",
           "line": 59
         },
@@ -11258,7 +11284,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/relationship/RelationshipsController.ts",
           "line": 70
         },
@@ -11540,7 +11567,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/character/CharactersController.ts",
           "line": 25
         },
@@ -12044,7 +12072,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/character/CharactersController.ts",
           "line": 45
         },
@@ -12559,7 +12588,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/character/CharactersController.ts",
           "line": 36
         },
@@ -13073,7 +13103,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/character/CharactersController.ts",
           "line": 54
         },
@@ -13589,7 +13620,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/character/CharactersController.ts",
           "line": 78
         },
@@ -13746,7 +13778,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/character/CharactersController.ts",
           "line": 66
         },
@@ -13906,7 +13939,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/conversation/ConversationsController.ts",
           "line": 29
         },
@@ -14770,7 +14804,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/conversation/ConversationsController.ts",
           "line": 96
         },
@@ -16473,7 +16508,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/conversation/ConversationsController.ts",
           "line": 37
         },
@@ -16608,7 +16644,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/conversation/ConversationsController.ts",
           "line": 51
         },
@@ -18267,7 +18304,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/conversation/ConversationsController.ts",
           "line": 107
         },
@@ -19951,7 +19989,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/conversation/ConversationsController.ts",
           "line": 144
         },
@@ -20883,7 +20922,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/conversation/ConversationsController.ts",
           "line": 62
         },
@@ -21814,7 +21854,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/conversation/ConversationsController.ts",
           "line": 73
         },
@@ -22744,7 +22785,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/conversation/ConversationsController.ts",
           "line": 85
         },
@@ -24439,7 +24481,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/conversation/ConversationsController.ts",
           "line": 119
         },
@@ -25380,7 +25423,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/conversation/ConversationsController.ts",
           "line": 131
         },
@@ -26263,7 +26307,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/edition/ReviewMessagesController.ts",
           "line": 16
         },
@@ -26510,7 +26555,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/edition/ReviewMessagesController.ts",
           "line": 24
         },
@@ -26786,7 +26832,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/edition/ReviewMessagesController.ts",
           "line": 60
         },
@@ -27009,7 +27056,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/edition/ReviewMessagesController.ts",
           "line": 36
         },
@@ -27243,7 +27291,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/edition/ReviewMessagesController.ts",
           "line": 48
         },
@@ -27389,7 +27438,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/edition/EditionOutlineController.ts",
           "line": 14
         },
@@ -28321,7 +28371,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/edition/EditionOutlineController.ts",
           "line": 23
         },
@@ -29236,7 +29287,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/edition/EditionsController.ts",
           "line": 24
         },
@@ -29359,7 +29411,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/edition/EditionsController.ts",
           "line": 32
         },
@@ -29525,7 +29578,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/edition/EditionsController.ts",
           "line": 40
         },
@@ -29686,7 +29740,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/edition/EditionsController.ts",
           "line": 52
         },
@@ -29831,7 +29886,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/edition/EditionsController.ts",
           "line": 63
         },
@@ -29966,7 +30022,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/edition/EditionsController.ts",
           "line": 74
         },
@@ -30112,7 +30169,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/edition/EditionsController.ts",
           "line": 86
         },
@@ -30258,7 +30316,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/edition/EditionsController.ts",
           "line": 98
         },
@@ -30399,7 +30458,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/edition/EditionsController.ts",
           "line": 110
         },
@@ -30546,7 +30606,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/edition/EditionsController.ts",
           "line": 118
         },
@@ -30771,7 +30832,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/edition/EditionsController.ts",
           "line": 127
         },
@@ -30924,7 +30986,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/edition/EditionsController.ts",
           "line": 136
         },
@@ -31072,7 +31135,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/export/StoryExportController.ts",
           "line": 19
         },
@@ -32081,7 +32145,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/playthrough/PlaythroughController.ts",
           "line": 16
         },
@@ -32758,7 +32823,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/playthrough/PlaythroughController.ts",
           "line": 27
         },
@@ -33422,7 +33488,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/playthrough/PlaythroughController.ts",
           "line": 37
         },
@@ -33864,7 +33931,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/playthrough/PlaythroughController.ts",
           "line": 46
         },
@@ -34316,7 +34384,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/comments/CommentsController.ts",
           "line": 16
         },
@@ -34705,7 +34774,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/comments/CommentsController.ts",
           "line": 27
         },
@@ -34843,7 +34913,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/comments/CommentsController.ts",
           "line": 35
         },
@@ -35000,7 +35071,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/comments/CommentsController.ts",
           "line": 45
         },
@@ -35145,7 +35217,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/creation/CreationPortraitController.ts",
           "line": 23
         },
@@ -35317,7 +35390,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/trash/TrashController.ts",
           "line": 17
         },
@@ -35467,7 +35541,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/trash/TrashController.ts",
           "line": 28
         },
@@ -35610,7 +35685,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/trash/TrashController.ts",
           "line": 39
         },
@@ -35739,7 +35815,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/stories.controller.ts",
           "line": 30
         },
@@ -35874,7 +35951,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/stories.controller.ts",
           "line": 35
         },
@@ -36019,7 +36097,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/stories.controller.ts",
           "line": 46
         },
@@ -36163,7 +36242,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/stories.controller.ts",
           "line": 57
         },
@@ -36312,7 +36392,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/stories.controller.ts",
           "line": 68
         },
@@ -36477,7 +36558,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/stories.controller.ts",
           "line": 83
         },
@@ -36617,7 +36699,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/stories.controller.ts",
           "line": 107
         },
@@ -36756,7 +36839,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/state/StoryStatesController.ts",
           "line": 31
         },
@@ -37726,7 +37810,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/state/StoryStatesController.ts",
           "line": 40
         },
@@ -37923,7 +38008,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/state/StoryStatesController.ts",
           "line": 58
         },
@@ -38068,7 +38154,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/state/StoryStatesController.ts",
           "line": 66
         },
@@ -38216,7 +38303,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/state/StoryStatesController.ts",
           "line": 75
         },
@@ -38362,7 +38450,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/state/StoryStatesController.ts",
           "line": 89
         },
@@ -38506,7 +38595,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/state/StoryStatesController.ts",
           "line": 98
         },
@@ -38902,7 +38992,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/state/StoryStatesController.ts",
           "line": 111
         },
@@ -39676,7 +39767,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/state/StoryStatesController.ts",
           "line": 120
         },
@@ -40086,7 +40178,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/state/StoryStatesController.ts",
           "line": 129
         },
@@ -40211,7 +40304,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/image-catalog/ImageInputController.ts",
           "line": 33
         },
@@ -40350,7 +40444,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/image-catalog/ImageInputController.ts",
           "line": 38
         },
@@ -40498,7 +40593,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/image-catalog/ImageRecordsController.ts",
           "line": 29
         },
@@ -40770,7 +40866,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/image-catalog/ImageRecordsController.ts",
           "line": 34
         },
@@ -41074,7 +41171,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/image-catalog/ImageRecordsController.ts",
           "line": 41
         },
@@ -41358,7 +41456,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/image-catalog/ImageRecordsController.ts",
           "line": 55
         },
@@ -41667,7 +41766,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/image-catalog/ImageRecordsController.ts",
           "line": 47
         },
@@ -41818,7 +41918,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/image-catalog/ImageRecordsController.ts",
           "line": 63
         },
@@ -42011,7 +42112,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/image-catalog/ImageRecordsController.ts",
           "line": 72
         },
@@ -42203,7 +42305,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/image-catalog/ImageRecordsController.ts",
           "line": 80
         },
@@ -42338,7 +42441,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/image-catalog/ImageRecordsController.ts",
           "line": 88
         },
@@ -42470,7 +42574,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/image-catalog/ImageRecordsController.ts",
           "line": 95
         },
@@ -42600,7 +42705,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/server/src/stories/image-catalog/ImageRecordsController.ts",
           "line": 102
         },
@@ -42647,7 +42753,7 @@
           "StoriesController"
         ],
         "summary": "session",
-        "description": "Signed-in story-service session and story authorization.\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
+        "description": "Signed-in story-service session and story authorization.\n\nWhen `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`\n\nWhen `!match`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `!user`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
         "parameters": [],
         "security": [
           {
@@ -42660,7 +42766,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/story_server_612"
+                  "$ref": "#/components/schemas/story_server_780"
                 }
               }
             }
@@ -42686,7 +42792,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/stories/StoriesController.ts",
           "line": 22
         },
@@ -42697,6 +42804,9 @@
         "x-runtime-validation": [],
         "x-record-concurrency": false,
         "x-runtime-checks": [
+          "When `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`",
+          "When `!match`: `fail(\"401\", \"errors.invalid\")`",
+          "When `!user`: `fail(\"401\", \"errors.invalid\")`",
           "When `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`"
         ]
       }
@@ -42708,7 +42818,7 @@
           "StoriesController"
         ],
         "summary": "list",
-        "description": "Signed-in story-service session and story authorization.\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
+        "description": "Signed-in story-service session and story authorization.\n\nWhen `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`\n\nWhen `!match`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `!user`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
         "parameters": [],
         "security": [
           {
@@ -42721,7 +42831,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/story_server_639"
+                  "$ref": "#/components/schemas/story_server_846"
                 }
               }
             }
@@ -42747,7 +42857,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/stories/StoriesController.ts",
           "line": 26
         },
@@ -42758,6 +42869,9 @@
         "x-runtime-validation": [],
         "x-record-concurrency": false,
         "x-runtime-checks": [
+          "When `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`",
+          "When `!match`: `fail(\"401\", \"errors.invalid\")`",
+          "When `!user`: `fail(\"401\", \"errors.invalid\")`",
           "When `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`"
         ]
       },
@@ -42767,7 +42881,7 @@
           "StoriesController"
         ],
         "summary": "create",
-        "description": "Signed-in story-service session and story authorization.\n\nWhen `!user.actions.includes('story_edit_own') && !user.actions.includes('story_edit_any')`: `fail(\"403\", \"forbidden\")`\n\nWhen `input.actor_id && input.actor_id !== user.id`: `fail(\"403\", \"actor_changed\")`\n\nWhen `await this.repositories.admin.get_edition(id)`: `fail(\"403\", \"forbidden\")`\n\nWhen `typeof input.title !== 'string' || !input.title.trim()`: `fail(\"422\", \"title_required\")`\n\nWhen `existing && existing.creator_id !== user.id`: `fail(\"403\", \"forbidden\")`\n\nWhen `existing && input.create_only === true`: `fail(\"409\", \"content_conflict\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`\n\nWhen `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`",
+        "description": "Signed-in story-service session and story authorization.\n\nWhen `user.token_story_id`: `fail(\"403\", \"forbidden\")`\n\nWhen `!user.actions.includes('story_edit_own') && !user.actions.includes('story_edit_any')`: `fail(\"403\", \"forbidden\")`\n\nWhen `input.actor_id && input.actor_id !== user.id`: `fail(\"403\", \"actor_changed\")`\n\nWhen `await this.repositories.admin.get_edition(id)`: `fail(\"403\", \"forbidden\")`\n\nWhen `typeof input.title !== 'string' || !input.title.trim()`: `fail(\"422\", \"title_required\")`\n\nWhen `existing && existing.creator_id !== user.id`: `fail(\"403\", \"forbidden\")`\n\nWhen `existing && input.create_only === true`: `fail(\"409\", \"content_conflict\")`\n\nWhen `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`\n\nWhen `!match`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `!user`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`\n\nWhen `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`",
         "parameters": [],
         "security": [
           {
@@ -42828,7 +42942,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/story_server_687"
+                  "$ref": "#/components/schemas/story_server_893"
                 }
               }
             }
@@ -42854,7 +42968,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/stories/StoriesController.ts",
           "line": 30
         },
@@ -42865,12 +42980,16 @@
         "x-runtime-validation": [],
         "x-record-concurrency": false,
         "x-runtime-checks": [
+          "When `user.token_story_id`: `fail(\"403\", \"forbidden\")`",
           "When `!user.actions.includes('story_edit_own') && !user.actions.includes('story_edit_any')`: `fail(\"403\", \"forbidden\")`",
           "When `input.actor_id && input.actor_id !== user.id`: `fail(\"403\", \"actor_changed\")`",
           "When `await this.repositories.admin.get_edition(id)`: `fail(\"403\", \"forbidden\")`",
           "When `typeof input.title !== 'string' || !input.title.trim()`: `fail(\"422\", \"title_required\")`",
           "When `existing && existing.creator_id !== user.id`: `fail(\"403\", \"forbidden\")`",
           "When `existing && input.create_only === true`: `fail(\"409\", \"content_conflict\")`",
+          "When `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`",
+          "When `!match`: `fail(\"401\", \"errors.invalid\")`",
+          "When `!user`: `fail(\"401\", \"errors.invalid\")`",
           "When `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
           "When `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`"
         ]
@@ -42883,7 +43002,7 @@
           "StoriesController"
         ],
         "summary": "edit",
-        "description": "Signed-in story-service session and story authorization.\n\nWhen `input.actor_id && input.actor_id !== user.id`: `fail(\"403\", \"actor_changed\")`\n\nWhen `!Number.isSafeInteger(input.base_revision) || Number(input.base_revision) < 1 || !Array.isArray(input.changes) || input.changes.length > 10000 || typeof input.idempotency_key !== 'string' || !input.idempotency_key || input.idempotency_key.length > 128`: `fail(\"422\", \"invalid_resource_edit\")`\n\nWhen `!resource_types.includes(change.resource_type as never) || !['put', 'delete'].includes(String(change.operation)) || !Number.isSafeInteger(change.expected_revision) || Number(change.expected_revision) < 0 || change.set !== undefined && (!change.set || typeof change.set !== 'object' || Array.isArray(change.set)) || change.unset !== undefined && (!Array.isArray(change.unset) || !change.unset.every(key => typeof key === 'string'))`: `fail(\"422\", \"invalid_resource_edit\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`\n\nWhen `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`",
+        "description": "Signed-in story-service session and story authorization.\n\nWhen `input.actor_id && input.actor_id !== user.id`: `fail(\"403\", \"actor_changed\")`\n\nWhen `!Number.isSafeInteger(input.base_revision) || Number(input.base_revision) < 1 || !Array.isArray(input.changes) || input.changes.length > 10000 || typeof input.idempotency_key !== 'string' || !input.idempotency_key || input.idempotency_key.length > 128`: `fail(\"422\", \"invalid_resource_edit\")`\n\nWhen `!resource_types.includes(change.resource_type as never) || !['put', 'delete'].includes(String(change.operation)) || !Number.isSafeInteger(change.expected_revision) || Number(change.expected_revision) < 0 || change.set !== undefined && (!change.set || typeof change.set !== 'object' || Array.isArray(change.set)) || change.unset !== undefined && (!Array.isArray(change.unset) || !change.unset.every(key => typeof key === 'string'))`: `fail(\"422\", \"invalid_resource_edit\")`\n\nWhen `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`\n\nWhen `!match`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `!user`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`\n\nWhen `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`",
         "parameters": [
           {
             "name": "id",
@@ -43004,7 +43123,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/story_server_1056"
+                  "$ref": "#/components/schemas/story_server_1258"
                 }
               }
             }
@@ -43030,7 +43149,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/stories/StoriesController.ts",
           "line": 34
         },
@@ -43044,6 +43164,9 @@
           "When `input.actor_id && input.actor_id !== user.id`: `fail(\"403\", \"actor_changed\")`",
           "When `!Number.isSafeInteger(input.base_revision) || Number(input.base_revision) < 1 || !Array.isArray(input.changes) || input.changes.length > 10000 || typeof input.idempotency_key !== 'string' || !input.idempotency_key || input.idempotency_key.length > 128`: `fail(\"422\", \"invalid_resource_edit\")`",
           "When `!resource_types.includes(change.resource_type as never) || !['put', 'delete'].includes(String(change.operation)) || !Number.isSafeInteger(change.expected_revision) || Number(change.expected_revision) < 0 || change.set !== undefined && (!change.set || typeof change.set !== 'object' || Array.isArray(change.set)) || change.unset !== undefined && (!Array.isArray(change.unset) || !change.unset.every(key => typeof key === 'string'))`: `fail(\"422\", \"invalid_resource_edit\")`",
+          "When `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`",
+          "When `!match`: `fail(\"401\", \"errors.invalid\")`",
+          "When `!user`: `fail(\"401\", \"errors.invalid\")`",
           "When `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
           "When `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`"
         ]
@@ -43056,7 +43179,7 @@
           "StoriesController"
         ],
         "summary": "image",
-        "description": "Signed-in story-service session and story authorization.\n\nWhen `!['blob', 'page', 'option', 'inline'].includes(String(input.type)) || !['display', 'source'].includes(String(input.slot))`: `fail(\"422\", \"invalid_image_query\")`\n\nWhen `input.type === 'inline' && (typeof input.path !== 'string' || !/^\\d+(?:\\.\\d+){0,63}$/.test(input.path))`: `fail(\"422\", \"invalid_image_query\")`\n\nWhen `!row`: `fail(\"404\", \"resource_missing\")`\n\nWhen `!match`: `fail(\"422\", \"invalid_image\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`\n\nWhen `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`",
+        "description": "Signed-in story-service session and story authorization.\n\nWhen `!['blob', 'page', 'option', 'inline'].includes(String(input.type)) || !['display', 'source'].includes(String(input.slot))`: `fail(\"422\", \"invalid_image_query\")`\n\nWhen `input.type === 'inline' && (typeof input.path !== 'string' || !/^\\d+(?:\\.\\d+){0,63}$/.test(input.path))`: `fail(\"422\", \"invalid_image_query\")`\n\nWhen `!row`: `fail(\"404\", \"resource_missing\")`\n\nWhen `!match`: `fail(\"422\", \"invalid_image\")`\n\nWhen `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`\n\nWhen `!match`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `!user`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`\n\nWhen `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`",
         "parameters": [
           {
             "name": "id",
@@ -43165,7 +43288,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/stories/StoriesController.ts",
           "line": 39
         },
@@ -43180,6 +43304,9 @@
           "When `input.type === 'inline' && (typeof input.path !== 'string' || !/^\\d+(?:\\.\\d+){0,63}$/.test(input.path))`: `fail(\"422\", \"invalid_image_query\")`",
           "When `!row`: `fail(\"404\", \"resource_missing\")`",
           "When `!match`: `fail(\"422\", \"invalid_image\")`",
+          "When `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`",
+          "When `!match`: `fail(\"401\", \"errors.invalid\")`",
+          "When `!user`: `fail(\"401\", \"errors.invalid\")`",
           "When `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
           "When `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`"
         ]
@@ -43192,7 +43319,7 @@
           "StoriesController"
         ],
         "summary": "query",
-        "description": "Signed-in story-service session and story authorization.\n\nWhen `!studio_routes.includes(input.route as StudioRoute)`: `fail(\"422\", \"invalid_resource_query\")`\n\nWhen `['page', 'place'].includes(route) && !record_id`: `fail(\"422\", \"resource_id_required\")`\n\nWhen `!result`: `fail(\"404\", \"content_missing\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`\n\nWhen `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`",
+        "description": "Signed-in story-service session and story authorization.\n\nWhen `!studio_routes.includes(input.route as StudioRoute)`: `fail(\"422\", \"invalid_resource_query\")`\n\nWhen `['page', 'place'].includes(route) && !record_id`: `fail(\"422\", \"resource_id_required\")`\n\nWhen `!result`: `fail(\"404\", \"content_missing\")`\n\nWhen `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`\n\nWhen `!match`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `!user`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`\n\nWhen `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`",
         "parameters": [
           {
             "name": "id",
@@ -43254,7 +43381,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/story_server_1799"
+                  "$ref": "#/components/schemas/story_server_1991"
                 }
               }
             }
@@ -43280,7 +43407,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/stories/StoriesController.ts",
           "line": 53
         },
@@ -43294,6 +43422,9 @@
           "When `!studio_routes.includes(input.route as StudioRoute)`: `fail(\"422\", \"invalid_resource_query\")`",
           "When `['page', 'place'].includes(route) && !record_id`: `fail(\"422\", \"resource_id_required\")`",
           "When `!result`: `fail(\"404\", \"content_missing\")`",
+          "When `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`",
+          "When `!match`: `fail(\"401\", \"errors.invalid\")`",
+          "When `!user`: `fail(\"401\", \"errors.invalid\")`",
           "When `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
           "When `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`"
         ]
@@ -43306,7 +43437,7 @@
           "StoriesController"
         ],
         "summary": "read",
-        "description": "Signed-in story-service session and story authorization.\n\nWhen `!document`: `fail(\"404\", \"content_missing\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
+        "description": "Signed-in story-service session and story authorization.\n\nWhen `!document`: `fail(\"404\", \"content_missing\")`\n\nWhen `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`\n\nWhen `!match`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `!user`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
         "parameters": [
           {
             "name": "id",
@@ -43328,7 +43459,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/story_server_1860"
+                  "$ref": "#/components/schemas/story_server_2052"
                 }
               }
             }
@@ -43354,7 +43485,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/stories/StoriesController.ts",
           "line": 58
         },
@@ -43366,6 +43498,9 @@
         "x-record-concurrency": false,
         "x-runtime-checks": [
           "When `!document`: `fail(\"404\", \"content_missing\")`",
+          "When `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`",
+          "When `!match`: `fail(\"401\", \"errors.invalid\")`",
+          "When `!user`: `fail(\"401\", \"errors.invalid\")`",
           "When `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`"
         ]
       },
@@ -43375,7 +43510,7 @@
           "StoriesController"
         ],
         "summary": "save",
-        "description": "Signed-in story-service session and story authorization.\n\nWhen `input.actor_id && input.actor_id !== user.id`: `fail(\"403\", \"actor_changed\")`\n\nWhen `!Number.isSafeInteger(input.base_revision) || Number(input.base_revision) < 1`: `fail(\"422\", \"revision_required\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`\n\nWhen `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`",
+        "description": "Signed-in story-service session and story authorization.\n\nWhen `input.actor_id && input.actor_id !== user.id`: `fail(\"403\", \"actor_changed\")`\n\nWhen `!Number.isSafeInteger(input.base_revision) || Number(input.base_revision) < 1`: `fail(\"422\", \"revision_required\")`\n\nWhen `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`\n\nWhen `!match`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `!user`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`\n\nWhen `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`",
         "parameters": [
           {
             "name": "id",
@@ -43407,7 +43542,7 @@
                     "minimum": 1
                   },
                   "document": {
-                    "$ref": "#/components/schemas/story_server_653"
+                    "$ref": "#/components/schemas/story_server_860"
                   },
                   "idempotency_key": {
                     "type": "string",
@@ -43430,7 +43565,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/story_server_1894"
+                  "$ref": "#/components/schemas/story_server_2086"
                 }
               }
             }
@@ -43456,7 +43591,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/stories/StoriesController.ts",
           "line": 72
         },
@@ -43469,6 +43605,9 @@
         "x-runtime-checks": [
           "When `input.actor_id && input.actor_id !== user.id`: `fail(\"403\", \"actor_changed\")`",
           "When `!Number.isSafeInteger(input.base_revision) || Number(input.base_revision) < 1`: `fail(\"422\", \"revision_required\")`",
+          "When `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`",
+          "When `!match`: `fail(\"401\", \"errors.invalid\")`",
+          "When `!user`: `fail(\"401\", \"errors.invalid\")`",
           "When `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
           "When `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`"
         ]
@@ -43481,7 +43620,7 @@
           "StoriesController"
         ],
         "summary": "initialize",
-        "description": "Signed-in story-service session and story authorization.\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
+        "description": "Signed-in story-service session and story authorization.\n\nWhen `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`\n\nWhen `!match`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `!user`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
         "parameters": [
           {
             "name": "id",
@@ -43503,7 +43642,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/story_server_1876"
+                  "$ref": "#/components/schemas/story_server_2068"
                 }
               }
             }
@@ -43513,7 +43652,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/story_server_1876"
+                  "$ref": "#/components/schemas/story_server_2068"
                 }
               }
             }
@@ -43539,7 +43678,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/stories/StoriesController.ts",
           "line": 62
         },
@@ -43550,6 +43690,9 @@
         "x-runtime-validation": [],
         "x-record-concurrency": false,
         "x-runtime-checks": [
+          "When `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`",
+          "When `!match`: `fail(\"401\", \"errors.invalid\")`",
+          "When `!user`: `fail(\"401\", \"errors.invalid\")`",
           "When `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`"
         ]
       }
@@ -43561,7 +43704,7 @@
           "PlayerController"
         ],
         "summary": "read",
-        "description": "Signed-in story-service session and story authorization.\n\nWhen `user.id !== user_id`: `fail(\"403\", \"forbidden\")`\n\nWhen `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`\n\nWhen `mode === 'advance' && (typeof input.choice !== 'string' || !input.choice || input.choice.length > 256)`: `fail(\"422\", \"choice_required\")`\n\nWhen `mode !== 'advance' && input.choice !== undefined`: `fail(\"422\", \"invalid_choice\")`\n\nWhen `mode === 'command' && !valid_session_command(input.command)`: `fail(\"422\", \"invalid_command\")`\n\nWhen `!/^\\d+$/.test(String(value)) || !Number.isSafeInteger(Number(value))`: `fail(\"400\", \"invalid_pagination\")`\n\nWhen `!count || (!history && from > page_limits.offset)`: `fail(\"400\", \"invalid_pagination\")`",
+        "description": "Signed-in story-service session and story authorization.\n\nWhen `user.id !== user_id`: `fail(\"403\", \"forbidden\")`\n\nWhen `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`\n\nWhen `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`\n\nWhen `!match`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `!user`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`\n\nWhen `mode === 'advance' && (typeof input.choice !== 'string' || !input.choice || input.choice.length > 256)`: `fail(\"422\", \"choice_required\")`\n\nWhen `mode !== 'advance' && input.choice !== undefined`: `fail(\"422\", \"invalid_choice\")`\n\nWhen `mode === 'command' && !valid_session_command(input.command)`: `fail(\"422\", \"invalid_command\")`\n\nWhen `!/^\\d+$/.test(String(value)) || !Number.isSafeInteger(Number(value))`: `fail(\"400\", \"invalid_pagination\")`\n\nWhen `!count || (!history && from > page_limits.offset)`: `fail(\"400\", \"invalid_pagination\")`",
         "parameters": [
           {
             "name": "story_id",
@@ -43658,7 +43801,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/player/PlayerController.ts",
           "line": 22
         },
@@ -43671,6 +43815,9 @@
         "x-runtime-checks": [
           "When `user.id !== user_id`: `fail(\"403\", \"forbidden\")`",
           "When `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`",
+          "When `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`",
+          "When `!match`: `fail(\"401\", \"errors.invalid\")`",
+          "When `!user`: `fail(\"401\", \"errors.invalid\")`",
           "When `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
           "When `mode === 'advance' && (typeof input.choice !== 'string' || !input.choice || input.choice.length > 256)`: `fail(\"422\", \"choice_required\")`",
           "When `mode !== 'advance' && input.choice !== undefined`: `fail(\"422\", \"invalid_choice\")`",
@@ -43685,7 +43832,7 @@
           "PlayerController"
         ],
         "summary": "advance",
-        "description": "Signed-in story-service session and story authorization.\n\nWhen `!request.headers['content-type']?.startsWith('application/json')`: `fail(\"415\", \"json_required\")`\n\nWhen `Object.keys(input).length !== 1`: `fail(\"422\", \"choice_required\")`\n\nWhen `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`\n\nWhen `user.id !== user_id`: `fail(\"403\", \"forbidden\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`\n\nWhen `mode === 'advance' && (typeof input.choice !== 'string' || !input.choice || input.choice.length > 256)`: `fail(\"422\", \"choice_required\")`\n\nWhen `mode !== 'advance' && input.choice !== undefined`: `fail(\"422\", \"invalid_choice\")`\n\nWhen `mode === 'command' && !valid_session_command(input.command)`: `fail(\"422\", \"invalid_command\")`\n\nWhen `!/^\\d+$/.test(String(value)) || !Number.isSafeInteger(Number(value))`: `fail(\"400\", \"invalid_pagination\")`\n\nWhen `!count || (!history && from > page_limits.offset)`: `fail(\"400\", \"invalid_pagination\")`",
+        "description": "Signed-in story-service session and story authorization.\n\nWhen `!request.headers['content-type']?.startsWith('application/json')`: `fail(\"415\", \"json_required\")`\n\nWhen `Object.keys(input).length !== 1`: `fail(\"422\", \"choice_required\")`\n\nWhen `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`\n\nWhen `user.id !== user_id`: `fail(\"403\", \"forbidden\")`\n\nWhen `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`\n\nWhen `!match`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `!user`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`\n\nWhen `mode === 'advance' && (typeof input.choice !== 'string' || !input.choice || input.choice.length > 256)`: `fail(\"422\", \"choice_required\")`\n\nWhen `mode !== 'advance' && input.choice !== undefined`: `fail(\"422\", \"invalid_choice\")`\n\nWhen `mode === 'command' && !valid_session_command(input.command)`: `fail(\"422\", \"invalid_command\")`\n\nWhen `!/^\\d+$/.test(String(value)) || !Number.isSafeInteger(Number(value))`: `fail(\"400\", \"invalid_pagination\")`\n\nWhen `!count || (!history && from > page_limits.offset)`: `fail(\"400\", \"invalid_pagination\")`",
         "parameters": [
           {
             "name": "story_id",
@@ -43803,7 +43950,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/player/PlayerController.ts",
           "line": 37
         },
@@ -43819,6 +43967,9 @@
           "When `Object.keys(input).length !== 1`: `fail(\"422\", \"choice_required\")`",
           "When `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`",
           "When `user.id !== user_id`: `fail(\"403\", \"forbidden\")`",
+          "When `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`",
+          "When `!match`: `fail(\"401\", \"errors.invalid\")`",
+          "When `!user`: `fail(\"401\", \"errors.invalid\")`",
           "When `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
           "When `mode === 'advance' && (typeof input.choice !== 'string' || !input.choice || input.choice.length > 256)`: `fail(\"422\", \"choice_required\")`",
           "When `mode !== 'advance' && input.choice !== undefined`: `fail(\"422\", \"invalid_choice\")`",
@@ -43835,7 +43986,7 @@
           "PlayerController"
         ],
         "summary": "command",
-        "description": "Signed-in story-service session and story authorization.\n\nWhen `!request.headers['content-type']?.startsWith('application/json')`: `fail(\"415\", \"json_required\")`\n\nWhen `user.id !== user_id`: `fail(\"403\", \"forbidden\")`\n\nWhen `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`\n\nWhen `mode === 'advance' && (typeof input.choice !== 'string' || !input.choice || input.choice.length > 256)`: `fail(\"422\", \"choice_required\")`\n\nWhen `mode !== 'advance' && input.choice !== undefined`: `fail(\"422\", \"invalid_choice\")`\n\nWhen `mode === 'command' && !valid_session_command(input.command)`: `fail(\"422\", \"invalid_command\")`\n\nWhen `!/^\\d+$/.test(String(value)) || !Number.isSafeInteger(Number(value))`: `fail(\"400\", \"invalid_pagination\")`\n\nWhen `!count || (!history && from > page_limits.offset)`: `fail(\"400\", \"invalid_pagination\")`",
+        "description": "Signed-in story-service session and story authorization.\n\nWhen `!request.headers['content-type']?.startsWith('application/json')`: `fail(\"415\", \"json_required\")`\n\nWhen `user.id !== user_id`: `fail(\"403\", \"forbidden\")`\n\nWhen `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`\n\nWhen `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`\n\nWhen `!match`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `!user`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`\n\nWhen `mode === 'advance' && (typeof input.choice !== 'string' || !input.choice || input.choice.length > 256)`: `fail(\"422\", \"choice_required\")`\n\nWhen `mode !== 'advance' && input.choice !== undefined`: `fail(\"422\", \"invalid_choice\")`\n\nWhen `mode === 'command' && !valid_session_command(input.command)`: `fail(\"422\", \"invalid_command\")`\n\nWhen `!/^\\d+$/.test(String(value)) || !Number.isSafeInteger(Number(value))`: `fail(\"400\", \"invalid_pagination\")`\n\nWhen `!count || (!history && from > page_limits.offset)`: `fail(\"400\", \"invalid_pagination\")`",
         "parameters": [
           {
             "name": "story_id",
@@ -43978,7 +44129,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/player/PlayerController.ts",
           "line": 64
         },
@@ -43993,6 +44145,9 @@
           "When `!request.headers['content-type']?.startsWith('application/json')`: `fail(\"415\", \"json_required\")`",
           "When `user.id !== user_id`: `fail(\"403\", \"forbidden\")`",
           "When `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`",
+          "When `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`",
+          "When `!match`: `fail(\"401\", \"errors.invalid\")`",
+          "When `!user`: `fail(\"401\", \"errors.invalid\")`",
           "When `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
           "When `mode === 'advance' && (typeof input.choice !== 'string' || !input.choice || input.choice.length > 256)`: `fail(\"422\", \"choice_required\")`",
           "When `mode !== 'advance' && input.choice !== undefined`: `fail(\"422\", \"invalid_choice\")`",
@@ -44009,7 +44164,7 @@
           "PlayerController"
         ],
         "summary": "history",
-        "description": "Signed-in story-service session and story authorization.\n\nWhen `user.id !== user_id`: `fail(\"403\", \"forbidden\")`\n\nWhen `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`\n\nWhen `mode === 'advance' && (typeof input.choice !== 'string' || !input.choice || input.choice.length > 256)`: `fail(\"422\", \"choice_required\")`\n\nWhen `mode !== 'advance' && input.choice !== undefined`: `fail(\"422\", \"invalid_choice\")`\n\nWhen `mode === 'command' && !valid_session_command(input.command)`: `fail(\"422\", \"invalid_command\")`\n\nWhen `!/^\\d+$/.test(String(value)) || !Number.isSafeInteger(Number(value))`: `fail(\"400\", \"invalid_pagination\")`\n\nWhen `!count || (!history && from > page_limits.offset)`: `fail(\"400\", \"invalid_pagination\")`",
+        "description": "Signed-in story-service session and story authorization.\n\nWhen `user.id !== user_id`: `fail(\"403\", \"forbidden\")`\n\nWhen `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`\n\nWhen `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`\n\nWhen `!match`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `!user`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`\n\nWhen `mode === 'advance' && (typeof input.choice !== 'string' || !input.choice || input.choice.length > 256)`: `fail(\"422\", \"choice_required\")`\n\nWhen `mode !== 'advance' && input.choice !== undefined`: `fail(\"422\", \"invalid_choice\")`\n\nWhen `mode === 'command' && !valid_session_command(input.command)`: `fail(\"422\", \"invalid_command\")`\n\nWhen `!/^\\d+$/.test(String(value)) || !Number.isSafeInteger(Number(value))`: `fail(\"400\", \"invalid_pagination\")`\n\nWhen `!count || (!history && from > page_limits.offset)`: `fail(\"400\", \"invalid_pagination\")`",
         "parameters": [
           {
             "name": "story_id",
@@ -44106,7 +44261,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/player/PlayerController.ts",
           "line": 79
         },
@@ -44119,6 +44275,9 @@
         "x-runtime-checks": [
           "When `user.id !== user_id`: `fail(\"403\", \"forbidden\")`",
           "When `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`",
+          "When `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`",
+          "When `!match`: `fail(\"401\", \"errors.invalid\")`",
+          "When `!user`: `fail(\"401\", \"errors.invalid\")`",
           "When `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
           "When `mode === 'advance' && (typeof input.choice !== 'string' || !input.choice || input.choice.length > 256)`: `fail(\"422\", \"choice_required\")`",
           "When `mode !== 'advance' && input.choice !== undefined`: `fail(\"422\", \"invalid_choice\")`",
@@ -44158,7 +44317,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/story_server_2428"
+                  "$ref": "#/components/schemas/story_server_2611"
                 }
               }
             }
@@ -44184,7 +44343,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/reader/ReaderController.ts",
           "line": 29
         },
@@ -44317,7 +44477,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/reader/ReaderController.ts",
           "line": 55
         },
@@ -44481,7 +44642,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/reader/ReaderController.ts",
           "line": 55
         },
@@ -44672,7 +44834,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/reader/ReaderController.ts",
           "line": 55
         },
@@ -44817,7 +44980,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/reader/ReaderController.ts",
           "line": 55
         },
@@ -44950,7 +45114,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/reader/ReaderController.ts",
           "line": 113
         },
@@ -44991,7 +45156,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/story_server_2950"
+                  "$ref": "#/components/schemas/story_server_3053"
                 }
               }
             }
@@ -45017,7 +45182,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/reader/CollectionController.ts",
           "line": 16
         },
@@ -45039,7 +45205,7 @@
           "PublicationController"
         ],
         "summary": "capture",
-        "description": "Signed-in story-service session and story authorization.\n\nWhen `story.creator_id !== user.id`: `fail(\"403\", \"forbidden\")`\n\nWhen `!edition || edition.story_id !== story_id`: `fail(\"404\", \"edition_missing\")`\n\nWhen `edition!.status === 'published' || edition!.review_status !== 'draft'`: `fail(\"409\", \"edition_already_reviewed\")`\n\nWhen `!document`: `fail(\"404\", \"content_missing\")`\n\nWhen `!reading || (await document_hash(reading)) !== (await document_hash(document!))`: `fail(\"500\", \"edition_capture_mismatch\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
+        "description": "Signed-in story-service session and story authorization.\n\nWhen `user.token_story_id`: `fail(\"403\", \"forbidden\")`\n\nWhen `story.creator_id !== user.id`: `fail(\"403\", \"forbidden\")`\n\nWhen `!edition || edition.story_id !== story_id`: `fail(\"404\", \"edition_missing\")`\n\nWhen `edition!.status === 'published' || edition!.review_status !== 'draft'`: `fail(\"409\", \"edition_already_reviewed\")`\n\nWhen `!document`: `fail(\"404\", \"content_missing\")`\n\nWhen `!reading || (await document_hash(reading)) !== (await document_hash(document!))`: `fail(\"500\", \"edition_capture_mismatch\")`\n\nWhen `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`\n\nWhen `!match`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `!user`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
         "parameters": [
           {
             "name": "story_id",
@@ -45069,7 +45235,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/story_server_2966"
+                  "$ref": "#/components/schemas/story_server_3069"
                 }
               }
             }
@@ -45095,7 +45261,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/reader/PublicationController.ts",
           "line": 12
         },
@@ -45106,11 +45273,15 @@
         "x-runtime-validation": [],
         "x-record-concurrency": false,
         "x-runtime-checks": [
+          "When `user.token_story_id`: `fail(\"403\", \"forbidden\")`",
           "When `story.creator_id !== user.id`: `fail(\"403\", \"forbidden\")`",
           "When `!edition || edition.story_id !== story_id`: `fail(\"404\", \"edition_missing\")`",
           "When `edition!.status === 'published' || edition!.review_status !== 'draft'`: `fail(\"409\", \"edition_already_reviewed\")`",
           "When `!document`: `fail(\"404\", \"content_missing\")`",
           "When `!reading || (await document_hash(reading)) !== (await document_hash(document!))`: `fail(\"500\", \"edition_capture_mismatch\")`",
+          "When `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`",
+          "When `!match`: `fail(\"401\", \"errors.invalid\")`",
+          "When `!user`: `fail(\"401\", \"errors.invalid\")`",
           "When `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`"
         ]
       }
@@ -45122,7 +45293,7 @@
           "AccessController"
         ],
         "summary": "read",
-        "description": "Signed-in story-service session and story authorization.\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
+        "description": "Signed-in story-service session and story authorization.\n\nWhen `request.headers.authorization`: `fail(\"403\", \"forbidden\")`\n\nWhen `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`\n\nWhen `!match`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `!user`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
         "parameters": [
           {
             "name": "story_id",
@@ -45214,9 +45385,10 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/reader/AccessController.ts",
-          "line": 25
+          "line": 27
         },
         "x-availability": "source-contract",
         "x-handler-decorators": [
@@ -45225,6 +45397,10 @@
         "x-runtime-validation": [],
         "x-record-concurrency": false,
         "x-runtime-checks": [
+          "When `request.headers.authorization`: `fail(\"403\", \"forbidden\")`",
+          "When `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`",
+          "When `!match`: `fail(\"401\", \"errors.invalid\")`",
+          "When `!user`: `fail(\"401\", \"errors.invalid\")`",
           "When `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`"
         ]
       },
@@ -45234,7 +45410,7 @@
           "AccessController"
         ],
         "summary": "edit",
-        "description": "Signed-in story-service session and story authorization.\n\nWhen `conflict.status !== 409 || !conflict.current`: `throw error;`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`\n\nWhen `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`",
+        "description": "Signed-in story-service session and story authorization.\n\nWhen `conflict.status !== 409 || !conflict.current`: `throw error;`\n\nWhen `request.headers.authorization`: `fail(\"403\", \"forbidden\")`\n\nWhen `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`\n\nWhen `!match`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `!user`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`\n\nWhen `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`",
         "parameters": [
           {
             "name": "story_id",
@@ -45414,9 +45590,10 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/reader/AccessController.ts",
-          "line": 30
+          "line": 32
         },
         "x-availability": "source-contract",
         "x-handler-decorators": [
@@ -45426,6 +45603,10 @@
         "x-record-concurrency": false,
         "x-runtime-checks": [
           "When `conflict.status !== 409 || !conflict.current`: `throw error;`",
+          "When `request.headers.authorization`: `fail(\"403\", \"forbidden\")`",
+          "When `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`",
+          "When `!match`: `fail(\"401\", \"errors.invalid\")`",
+          "When `!user`: `fail(\"401\", \"errors.invalid\")`",
           "When `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
           "When `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`"
         ]
@@ -45461,7 +45642,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/story_server_3020"
+                  "$ref": "#/components/schemas/story_server_3123"
                 }
               }
             }
@@ -45487,7 +45668,8 @@
           }
         },
         "x-source": {
-          "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
           "file": "apps/story-server/src/reader/DeliveryController.ts",
           "line": 16
         },
@@ -45500,6 +45682,271 @@
         "x-runtime-checks": [
           "When `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
           "When `!edition || !(await this.repositories.documents.exists(edition.id))`: `fail(\"404\", \"publication_missing\")`"
+        ]
+      }
+    },
+    "/studio-api/stories/{story_id}/author-tokens": {
+      "get": {
+        "operationId": "story-server_AuthorTokensController_list",
+        "tags": [
+          "AuthorTokensController"
+        ],
+        "summary": "list",
+        "description": "Signed-in story-service session and story authorization.\n\nWhen `request.headers.authorization`: `fail(\"403\", \"errors.denied\")`\n\nWhen `story.creator_id !== user.id`: `fail(\"403\", \"errors.denied\")`\n\nWhen `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`\n\nWhen `!match`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `!user`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
+        "parameters": [
+          {
+            "name": "story_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "applicationSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation. See source status overrides and binary behavior in x-handler-decorators.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/story_server_3133"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Authentication, validation, authorization, conflict, or service failure; see the errors and concurrency guide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "x-source": {
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
+          "file": "apps/story-server/src/author-tokens/AuthorTokensController.ts",
+          "line": 26
+        },
+        "x-availability": "source-contract",
+        "x-handler-decorators": [
+          "Get()"
+        ],
+        "x-runtime-validation": [],
+        "x-record-concurrency": false,
+        "x-runtime-checks": [
+          "When `request.headers.authorization`: `fail(\"403\", \"errors.denied\")`",
+          "When `story.creator_id !== user.id`: `fail(\"403\", \"errors.denied\")`",
+          "When `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`",
+          "When `!match`: `fail(\"401\", \"errors.invalid\")`",
+          "When `!user`: `fail(\"401\", \"errors.invalid\")`",
+          "When `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`"
+        ]
+      },
+      "post": {
+        "operationId": "story-server_AuthorTokensController_create",
+        "tags": [
+          "AuthorTokensController"
+        ],
+        "summary": "create",
+        "description": "Signed-in story-service session and story authorization.\n\nWhen `request.headers.authorization`: `fail(\"403\", \"errors.denied\")`\n\nWhen `story.creator_id !== user.id`: `fail(\"403\", \"errors.denied\")`\n\nWhen `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`\n\nWhen `!match`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `!user`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`\n\nWhen `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`",
+        "parameters": [
+          {
+            "name": "story_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "applicationSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "hours": {
+                    "type": "integer",
+                    "enum": [
+                      1,
+                      8,
+                      24
+                    ]
+                  },
+                  "label": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "description": "Trimmed label must contain 1–100 characters."
+                  }
+                },
+                "required": [
+                  "hours",
+                  "label"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful operation. See source status overrides and binary behavior in x-handler-decorators.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/story_server_3141"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Authentication, validation, authorization, conflict, or service failure; see the errors and concurrency guide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "x-source": {
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
+          "file": "apps/story-server/src/author-tokens/AuthorTokensController.ts",
+          "line": 31
+        },
+        "x-availability": "source-contract",
+        "x-handler-decorators": [
+          "Post()"
+        ],
+        "x-runtime-validation": [],
+        "x-record-concurrency": false,
+        "x-runtime-checks": [
+          "When `request.headers.authorization`: `fail(\"403\", \"errors.denied\")`",
+          "When `story.creator_id !== user.id`: `fail(\"403\", \"errors.denied\")`",
+          "When `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`",
+          "When `!match`: `fail(\"401\", \"errors.invalid\")`",
+          "When `!user`: `fail(\"401\", \"errors.invalid\")`",
+          "When `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
+          "When `!value || typeof value !== 'object' || Array.isArray(value)`: `fail(\"422\", \"invalid_document\")`"
+        ]
+      }
+    },
+    "/studio-api/stories/{story_id}/author-tokens/{token_id}": {
+      "delete": {
+        "operationId": "story-server_AuthorTokensController_revoke",
+        "tags": [
+          "AuthorTokensController"
+        ],
+        "summary": "revoke",
+        "description": "Signed-in story-service session and story authorization.\n\nWhen `request.headers.authorization`: `fail(\"403\", \"errors.denied\")`\n\nWhen `story.creator_id !== user.id`: `fail(\"403\", \"errors.denied\")`\n\nWhen `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`\n\nWhen `!match`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `!user`: `fail(\"401\", \"errors.invalid\")`\n\nWhen `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`",
+        "parameters": [
+          {
+            "name": "story_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "applicationSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation. See source status overrides and binary behavior in x-handler-decorators.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/story_server_3144"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Authentication, validation, authorization, conflict, or service failure; see the errors and concurrency guide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "x-source": {
+          "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
+          "working_tree": true,
+          "file": "apps/story-server/src/author-tokens/AuthorTokensController.ts",
+          "line": 39
+        },
+        "x-availability": "source-contract",
+        "x-handler-decorators": [
+          "Delete(':token_id')"
+        ],
+        "x-runtime-validation": [],
+        "x-record-concurrency": false,
+        "x-runtime-checks": [
+          "When `request.headers.authorization`: `fail(\"403\", \"errors.denied\")`",
+          "When `story.creator_id !== user.id`: `fail(\"403\", \"errors.denied\")`",
+          "When `context.authorization !== undefined`: `fail(\"401\", \"errors.invalid\")`; `fail(\"401\", \"errors.invalid\")`",
+          "When `!match`: `fail(\"401\", \"errors.invalid\")`",
+          "When `!user`: `fail(\"401\", \"errors.invalid\")`",
+          "When `context.origin && !this.config.origins.includes(context.origin)`: `fail(\"403\", \"forbidden\")`"
         ]
       }
     }
@@ -56362,12 +56809,12 @@
         ],
         "additionalProperties": true
       },
-      "story_server_612": {
-        "title": "story_server_612",
+      "story_server_780": {
+        "title": "story_server_780",
         "type": "object",
         "properties": {
           "user": {
-            "$ref": "#/components/schemas/story_server_607"
+            "$ref": "#/components/schemas/story_server_782"
           }
         },
         "required": [
@@ -56375,12 +56822,18 @@
         ],
         "additionalProperties": true
       },
-      "story_server_607": {
-        "title": "StoryUser",
+      "story_server_782": {
+        "title": "story_server_782",
         "type": "object",
         "properties": {
           "actions": {
             "$ref": "#/components/schemas/story_server_136"
+          },
+          "token_id": {
+            "$ref": "#/components/schemas/story_server_91"
+          },
+          "token_story_id": {
+            "$ref": "#/components/schemas/story_server_91"
           },
           "id": {
             "type": "string"
@@ -56396,12 +56849,12 @@
         ],
         "additionalProperties": true
       },
-      "story_server_639": {
-        "title": "story_server_639",
+      "story_server_846": {
+        "title": "story_server_846",
         "type": "object",
         "properties": {
           "stories": {
-            "$ref": "#/components/schemas/story_server_634"
+            "$ref": "#/components/schemas/story_server_831"
           }
         },
         "required": [
@@ -56409,14 +56862,14 @@
         ],
         "additionalProperties": true
       },
-      "story_server_634": {
+      "story_server_831": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_633"
+          "$ref": "#/components/schemas/story_server_830"
         }
       },
-      "story_server_633": {
-        "title": "story_server_633",
+      "story_server_830": {
+        "title": "story_server_830",
         "type": "object",
         "properties": {
           "id": {
@@ -56432,22 +56885,22 @@
         ],
         "additionalProperties": true
       },
-      "story_server_687": {
+      "story_server_893": {
         "anyOf": [
           {
-            "$ref": "#/components/schemas/story_server_685"
+            "$ref": "#/components/schemas/story_server_891"
           },
           {
-            "$ref": "#/components/schemas/story_server_686"
+            "$ref": "#/components/schemas/story_server_892"
           }
         ]
       },
-      "story_server_685": {
-        "title": "story_server_685",
+      "story_server_891": {
+        "title": "story_server_891",
         "type": "object",
         "properties": {
           "story": {
-            "$ref": "#/components/schemas/story_server_689"
+            "$ref": "#/components/schemas/story_server_895"
           },
           "story_id": {
             "description": "Unconstrained at the TypeScript boundary; see runtime validation in this operation’s contract trace.",
@@ -56460,8 +56913,8 @@
         ],
         "additionalProperties": true
       },
-      "story_server_689": {
-        "title": "story_server_689",
+      "story_server_895": {
+        "title": "story_server_895",
         "type": "object",
         "properties": {
           "id": {
@@ -56478,12 +56931,12 @@
         ],
         "additionalProperties": true
       },
-      "story_server_686": {
-        "title": "story_server_686",
+      "story_server_892": {
+        "title": "story_server_892",
         "type": "object",
         "properties": {
           "document": {
-            "$ref": "#/components/schemas/story_server_653"
+            "$ref": "#/components/schemas/story_server_860"
           },
           "story_id": {
             "description": "Unconstrained at the TypeScript boundary; see runtime validation in this operation’s contract trace.",
@@ -56496,28 +56949,28 @@
         ],
         "additionalProperties": true
       },
-      "story_server_653": {
+      "story_server_860": {
         "title": "StoryDocument",
         "type": "object",
         "properties": {
           "actions": {
-            "$ref": "#/components/schemas/story_server_692"
+            "$ref": "#/components/schemas/story_server_898"
           },
           "default_styles": {
             "$ref": "#/components/schemas/story_server_330"
           },
           "image_catalog": {
-            "$ref": "#/components/schemas/story_server_709"
+            "$ref": "#/components/schemas/story_server_915"
           },
           "containment_version": {
             "type": "number",
-            "const": 3
+            "const": 5
           },
           "contents": {
-            "$ref": "#/components/schemas/story_server_713"
+            "$ref": "#/components/schemas/story_server_919"
           },
           "references": {
-            "$ref": "#/components/schemas/story_server_803"
+            "$ref": "#/components/schemas/story_server_1009"
           },
           "revision": {
             "type": "number"
@@ -56527,7 +56980,7 @@
           },
           "schema_version": {
             "type": "number",
-            "const": 3
+            "const": 5
           },
           "story_id": {
             "type": "string"
@@ -56539,55 +56992,55 @@
             "type": "string"
           },
           "facts": {
-            "$ref": "#/components/schemas/story_server_815"
+            "$ref": "#/components/schemas/story_server_1021"
           },
           "containment_nodes": {
-            "$ref": "#/components/schemas/story_server_838"
+            "$ref": "#/components/schemas/story_server_1044"
           },
           "containment_records": {
-            "$ref": "#/components/schemas/story_server_865"
+            "$ref": "#/components/schemas/story_server_1071"
           },
           "state_items": {
-            "$ref": "#/components/schemas/story_server_881"
+            "$ref": "#/components/schemas/story_server_1087"
           },
           "state_options": {
-            "$ref": "#/components/schemas/story_server_904"
+            "$ref": "#/components/schemas/story_server_1110"
           },
           "state_rules": {
-            "$ref": "#/components/schemas/story_server_745"
+            "$ref": "#/components/schemas/story_server_951"
           },
           "state_initialized": {
-            "$ref": "#/components/schemas/story_server_905"
+            "$ref": "#/components/schemas/story_server_1111"
           },
           "people": {
-            "$ref": "#/components/schemas/story_server_907"
+            "$ref": "#/components/schemas/story_server_1113"
           },
           "places": {
-            "$ref": "#/components/schemas/story_server_924"
+            "$ref": "#/components/schemas/story_server_1130"
           },
           "conversation_root_id": {
             "$ref": "#/components/schemas/story_server_91"
           },
           "conversations": {
-            "$ref": "#/components/schemas/story_server_929"
+            "$ref": "#/components/schemas/story_server_1135"
           },
           "inventory_control": {
-            "$ref": "#/components/schemas/story_server_941"
+            "$ref": "#/components/schemas/story_server_1146"
           },
           "carrying_capacities": {
-            "$ref": "#/components/schemas/story_server_944"
+            "$ref": "#/components/schemas/story_server_1149"
           },
           "item_instances": {
-            "$ref": "#/components/schemas/story_server_947"
+            "$ref": "#/components/schemas/story_server_1152"
           },
           "item_types": {
-            "$ref": "#/components/schemas/story_server_950"
+            "$ref": "#/components/schemas/story_server_1155"
           },
           "role_selling": {
-            "$ref": "#/components/schemas/story_server_954"
+            "$ref": "#/components/schemas/story_server_1159"
           },
           "shops": {
-            "$ref": "#/components/schemas/story_server_959"
+            "$ref": "#/components/schemas/story_server_1164"
           }
         },
         "required": [
@@ -56612,16 +57065,16 @@
         ],
         "additionalProperties": true
       },
-      "story_server_692": {
-        "$ref": "#/components/schemas/story_server_691"
+      "story_server_898": {
+        "$ref": "#/components/schemas/story_server_897"
       },
-      "story_server_691": {
+      "story_server_897": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_690"
+          "$ref": "#/components/schemas/story_server_896"
         }
       },
-      "story_server_690": {
+      "story_server_896": {
         "title": "Action",
         "type": "object",
         "properties": {
@@ -56632,10 +57085,10 @@
             "type": "string"
           },
           "output_type": {
-            "$ref": "#/components/schemas/story_server_699"
+            "$ref": "#/components/schemas/story_server_905"
           },
           "parameters": {
-            "$ref": "#/components/schemas/story_server_702"
+            "$ref": "#/components/schemas/story_server_908"
           },
           "script": {
             "type": "string"
@@ -56653,7 +57106,7 @@
         ],
         "additionalProperties": true
       },
-      "story_server_699": {
+      "story_server_905": {
         "anyOf": [
           {
             "type": "string",
@@ -56673,16 +57126,16 @@
           }
         ]
       },
-      "story_server_702": {
-        "$ref": "#/components/schemas/story_server_701"
+      "story_server_908": {
+        "$ref": "#/components/schemas/story_server_907"
       },
-      "story_server_701": {
+      "story_server_907": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_700"
+          "$ref": "#/components/schemas/story_server_906"
         }
       },
-      "story_server_700": {
+      "story_server_906": {
         "title": "Parameter",
         "type": "object",
         "properties": {
@@ -56690,7 +57143,7 @@
             "type": "string"
           },
           "type": {
-            "$ref": "#/components/schemas/story_server_706"
+            "$ref": "#/components/schemas/story_server_912"
           }
         },
         "required": [
@@ -56699,7 +57152,7 @@
         ],
         "additionalProperties": true
       },
-      "story_server_706": {
+      "story_server_912": {
         "anyOf": [
           {
             "type": "string",
@@ -56830,16 +57283,16 @@
           }
         ]
       },
-      "story_server_709": {
-        "$ref": "#/components/schemas/story_server_708"
+      "story_server_915": {
+        "$ref": "#/components/schemas/story_server_914"
       },
-      "story_server_708": {
+      "story_server_914": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_707"
+          "$ref": "#/components/schemas/story_server_913"
         }
       },
-      "story_server_707": {
+      "story_server_913": {
         "title": "StudioCatalogImage",
         "type": "object",
         "properties": {
@@ -56880,21 +57333,21 @@
         ],
         "additionalProperties": true
       },
-      "story_server_713": {
+      "story_server_919": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_712"
+          "$ref": "#/components/schemas/story_server_918"
         }
       },
-      "story_server_712": {
+      "story_server_918": {
         "title": "StudioContent",
         "type": "object",
         "properties": {
           "branch_predicate": {
-            "$ref": "#/components/schemas/story_server_719"
+            "$ref": "#/components/schemas/story_server_925"
           },
           "inventory_test": {
-            "$ref": "#/components/schemas/story_server_730"
+            "$ref": "#/components/schemas/story_server_936"
           },
           "action_id": {
             "$ref": "#/components/schemas/story_server_91"
@@ -56906,10 +57359,10 @@
             "$ref": "#/components/schemas/story_server_91"
           },
           "mode": {
-            "$ref": "#/components/schemas/story_server_743"
+            "$ref": "#/components/schemas/story_server_949"
           },
           "rules": {
-            "$ref": "#/components/schemas/story_server_746"
+            "$ref": "#/components/schemas/story_server_952"
           },
           "continue": {
             "$ref": "#/components/schemas/story_server_128"
@@ -56921,7 +57374,7 @@
             "type": "string"
           },
           "kind": {
-            "$ref": "#/components/schemas/story_server_784"
+            "$ref": "#/components/schemas/story_server_990"
           },
           "name": {
             "type": "string"
@@ -56930,13 +57383,13 @@
             "type": "string"
           },
           "options": {
-            "$ref": "#/components/schemas/story_server_786"
+            "$ref": "#/components/schemas/story_server_992"
           },
           "character_ids": {
             "$ref": "#/components/schemas/story_server_137"
           },
           "page_image": {
-            "$ref": "#/components/schemas/story_server_791"
+            "$ref": "#/components/schemas/story_server_997"
           },
           "page_text": {
             "$ref": "#/components/schemas/story_server_91"
@@ -56964,24 +57417,24 @@
         ],
         "additionalProperties": true
       },
-      "story_server_719": {
+      "story_server_925": {
         "anyOf": [
           {
-            "$ref": "#/components/schemas/story_server_714"
+            "$ref": "#/components/schemas/story_server_920"
           },
           {
-            "$ref": "#/components/schemas/story_server_715"
+            "$ref": "#/components/schemas/story_server_921"
           },
           {
-            "$ref": "#/components/schemas/story_server_716"
+            "$ref": "#/components/schemas/story_server_922"
           },
           {
-            "$ref": "#/components/schemas/story_server_717"
+            "$ref": "#/components/schemas/story_server_923"
           }
         ]
       },
-      "story_server_714": {
-        "title": "story_server_714",
+      "story_server_920": {
+        "title": "story_server_920",
         "type": "object",
         "properties": {
           "fact_id": {
@@ -56998,8 +57451,8 @@
         ],
         "additionalProperties": true
       },
-      "story_server_715": {
-        "title": "story_server_715",
+      "story_server_921": {
+        "title": "story_server_921",
         "type": "object",
         "properties": {
           "action_id": {
@@ -57020,8 +57473,8 @@
         ],
         "additionalProperties": true
       },
-      "story_server_716": {
-        "title": "story_server_716",
+      "story_server_922": {
+        "title": "story_server_922",
         "type": "object",
         "properties": {
           "kind": {
@@ -57029,7 +57482,7 @@
             "const": "equation"
           },
           "output_type": {
-            "$ref": "#/components/schemas/story_server_726"
+            "$ref": "#/components/schemas/story_server_932"
           },
           "source": {
             "type": "string"
@@ -57042,7 +57495,7 @@
         ],
         "additionalProperties": true
       },
-      "story_server_726": {
+      "story_server_932": {
         "anyOf": [
           {
             "type": "string",
@@ -57058,8 +57511,8 @@
           }
         ]
       },
-      "story_server_717": {
-        "title": "story_server_717",
+      "story_server_923": {
+        "title": "story_server_923",
         "type": "object",
         "properties": {
           "kind": {
@@ -57072,10 +57525,10 @@
         ],
         "additionalProperties": true
       },
-      "story_server_730": {
-        "$ref": "#/components/schemas/story_server_729"
+      "story_server_936": {
+        "$ref": "#/components/schemas/story_server_935"
       },
-      "story_server_729": {
+      "story_server_935": {
         "title": "InventoryTest",
         "type": "object",
         "properties": {
@@ -57083,13 +57536,13 @@
             "type": "string"
           },
           "mode": {
-            "$ref": "#/components/schemas/story_server_735"
+            "$ref": "#/components/schemas/story_server_941"
           },
           "owner_id": {
             "type": "string"
           },
           "requirements": {
-            "$ref": "#/components/schemas/story_server_737"
+            "$ref": "#/components/schemas/story_server_943"
           }
         },
         "required": [
@@ -57100,7 +57553,7 @@
         ],
         "additionalProperties": true
       },
-      "story_server_735": {
+      "story_server_941": {
         "anyOf": [
           {
             "type": "string",
@@ -57112,13 +57565,13 @@
           }
         ]
       },
-      "story_server_737": {
+      "story_server_943": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_736"
+          "$ref": "#/components/schemas/story_server_942"
         }
       },
-      "story_server_736": {
+      "story_server_942": {
         "title": "InventoryRequirement",
         "type": "object",
         "properties": {
@@ -57139,7 +57592,7 @@
         ],
         "additionalProperties": true
       },
-      "story_server_743": {
+      "story_server_949": {
         "anyOf": [
           {
             "type": "string",
@@ -57151,21 +57604,21 @@
           }
         ]
       },
-      "story_server_746": {
-        "$ref": "#/components/schemas/story_server_745"
+      "story_server_952": {
+        "$ref": "#/components/schemas/story_server_951"
       },
-      "story_server_745": {
+      "story_server_951": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_744"
+          "$ref": "#/components/schemas/story_server_950"
         }
       },
-      "story_server_744": {
+      "story_server_950": {
         "title": "StateRule",
         "type": "object",
         "properties": {
           "expressions": {
-            "$ref": "#/components/schemas/story_server_749"
+            "$ref": "#/components/schemas/story_server_955"
           },
           "fact_id": {
             "type": "string"
@@ -57174,7 +57627,7 @@
             "type": "string"
           },
           "value": {
-            "$ref": "#/components/schemas/story_server_765"
+            "$ref": "#/components/schemas/story_server_971"
           }
         },
         "required": [
@@ -57184,16 +57637,16 @@
         ],
         "additionalProperties": true
       },
-      "story_server_749": {
-        "$ref": "#/components/schemas/story_server_748"
+      "story_server_955": {
+        "$ref": "#/components/schemas/story_server_954"
       },
-      "story_server_748": {
+      "story_server_954": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_747"
+          "$ref": "#/components/schemas/story_server_953"
         }
       },
-      "story_server_747": {
+      "story_server_953": {
         "title": "FactExpression",
         "type": "object",
         "properties": {
@@ -57201,13 +57654,13 @@
             "type": "string"
           },
           "predicate": {
-            "$ref": "#/components/schemas/story_server_762"
+            "$ref": "#/components/schemas/story_server_968"
           },
           "upper": {
-            "$ref": "#/components/schemas/story_server_763"
+            "$ref": "#/components/schemas/story_server_969"
           },
           "value": {
-            "$ref": "#/components/schemas/story_server_764"
+            "$ref": "#/components/schemas/story_server_970"
           }
         },
         "required": [
@@ -57217,7 +57670,7 @@
         ],
         "additionalProperties": true
       },
-      "story_server_762": {
+      "story_server_968": {
         "anyOf": [
           {
             "type": "string",
@@ -57245,7 +57698,7 @@
           }
         ]
       },
-      "story_server_763": {
+      "story_server_969": {
         "anyOf": [
           {
             "type": "string"
@@ -57255,7 +57708,7 @@
           }
         ]
       },
-      "story_server_764": {
+      "story_server_970": {
         "anyOf": [
           {
             "type": "null"
@@ -57276,7 +57729,7 @@
           }
         ]
       },
-      "story_server_765": {
+      "story_server_971": {
         "anyOf": [
           {
             "type": "null"
@@ -57300,7 +57753,7 @@
           }
         ]
       },
-      "story_server_784": {
+      "story_server_990": {
         "anyOf": [
           {
             "type": "string",
@@ -57348,18 +57801,18 @@
           }
         ]
       },
-      "story_server_786": {
+      "story_server_992": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_785"
+          "$ref": "#/components/schemas/story_server_991"
         }
       },
-      "story_server_785": {
+      "story_server_991": {
         "title": "StudioOption",
         "type": "object",
         "properties": {
           "branch_condition": {
-            "$ref": "#/components/schemas/story_server_788"
+            "$ref": "#/components/schemas/story_server_994"
           },
           "inventory_quantity": {
             "$ref": "#/components/schemas/story_server_122"
@@ -57368,7 +57821,7 @@
             "$ref": "#/components/schemas/story_server_128"
           },
           "image": {
-            "$ref": "#/components/schemas/story_server_791"
+            "$ref": "#/components/schemas/story_server_997"
           },
           "fact_id": {
             "$ref": "#/components/schemas/story_server_91"
@@ -57380,10 +57833,10 @@
             "$ref": "#/components/schemas/story_server_91"
           },
           "statement": {
-            "$ref": "#/components/schemas/story_server_798"
+            "$ref": "#/components/schemas/story_server_1004"
           },
           "expressions": {
-            "$ref": "#/components/schemas/story_server_749"
+            "$ref": "#/components/schemas/story_server_955"
           },
           "description": {
             "type": "string"
@@ -57395,7 +57848,7 @@
             "type": "string"
           },
           "outcome": {
-            "$ref": "#/components/schemas/story_server_801"
+            "$ref": "#/components/schemas/story_server_1007"
           },
           "reference_id": {
             "$ref": "#/components/schemas/story_server_91"
@@ -57409,10 +57862,10 @@
         ],
         "additionalProperties": true
       },
-      "story_server_788": {
-        "$ref": "#/components/schemas/story_server_787"
+      "story_server_994": {
+        "$ref": "#/components/schemas/story_server_993"
       },
-      "story_server_787": {
+      "story_server_993": {
         "title": "BranchCondition",
         "type": "object",
         "properties": {
@@ -57428,17 +57881,17 @@
         },
         "additionalProperties": true
       },
-      "story_server_791": {
+      "story_server_997": {
         "anyOf": [
           {
             "type": "null"
           },
           {
-            "$ref": "#/components/schemas/story_server_789"
+            "$ref": "#/components/schemas/story_server_995"
           }
         ]
       },
-      "story_server_789": {
+      "story_server_995": {
         "title": "StudioPageImage",
         "type": "object",
         "properties": {
@@ -57455,7 +57908,7 @@
             "$ref": "#/components/schemas/story_server_175"
           },
           "crop": {
-            "$ref": "#/components/schemas/story_server_794"
+            "$ref": "#/components/schemas/story_server_1000"
           },
           "aspect_ratio": {
             "type": "number"
@@ -57480,10 +57933,10 @@
         ],
         "additionalProperties": true
       },
-      "story_server_794": {
-        "$ref": "#/components/schemas/story_server_792"
+      "story_server_1000": {
+        "$ref": "#/components/schemas/story_server_998"
       },
-      "story_server_792": {
+      "story_server_998": {
         "title": "PercentCrop",
         "type": "object",
         "properties": {
@@ -57513,10 +57966,10 @@
         ],
         "additionalProperties": true
       },
-      "story_server_798": {
-        "$ref": "#/components/schemas/story_server_797"
+      "story_server_1004": {
+        "$ref": "#/components/schemas/story_server_1003"
       },
-      "story_server_797": {
+      "story_server_1003": {
         "title": "Statement",
         "type": "object",
         "properties": {
@@ -57540,7 +57993,7 @@
         ],
         "additionalProperties": true
       },
-      "story_server_801": {
+      "story_server_1007": {
         "anyOf": [
           {
             "type": "string",
@@ -57643,13 +58096,13 @@
           "$ref": "#/components/schemas/story_server_410"
         }
       },
-      "story_server_803": {
+      "story_server_1009": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_802"
+          "$ref": "#/components/schemas/story_server_1008"
         }
       },
-      "story_server_802": {
+      "story_server_1008": {
         "title": "StudioReference",
         "type": "object",
         "properties": {
@@ -57660,7 +58113,7 @@
             "type": "string"
           },
           "target_type": {
-            "$ref": "#/components/schemas/story_server_808"
+            "$ref": "#/components/schemas/story_server_1014"
           }
         },
         "required": [
@@ -57670,7 +58123,7 @@
         ],
         "additionalProperties": true
       },
-      "story_server_808": {
+      "story_server_1014": {
         "anyOf": [
           {
             "type": "string",
@@ -57682,34 +58135,34 @@
           }
         ]
       },
-      "story_server_815": {
+      "story_server_1021": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_814"
+          "$ref": "#/components/schemas/story_server_1020"
         }
       },
-      "story_server_814": {
+      "story_server_1020": {
         "anyOf": [
           {
-            "$ref": "#/components/schemas/story_server_809"
+            "$ref": "#/components/schemas/story_server_1015"
           },
           {
-            "$ref": "#/components/schemas/story_server_811"
+            "$ref": "#/components/schemas/story_server_1017"
           },
           {
-            "$ref": "#/components/schemas/story_server_812"
+            "$ref": "#/components/schemas/story_server_1018"
           },
           {
-            "$ref": "#/components/schemas/story_server_813"
+            "$ref": "#/components/schemas/story_server_1019"
           }
         ]
       },
-      "story_server_809": {
+      "story_server_1015": {
         "title": "TruthFact",
         "type": "object",
         "properties": {
           "default_value": {
-            "$ref": "#/components/schemas/story_server_816"
+            "$ref": "#/components/schemas/story_server_1022"
           },
           "kind": {
             "type": "string",
@@ -57719,10 +58172,10 @@
             "$ref": "#/components/schemas/story_server_128"
           },
           "source": {
-            "$ref": "#/components/schemas/story_server_823"
+            "$ref": "#/components/schemas/story_server_1029"
           },
           "system_key": {
-            "$ref": "#/components/schemas/story_server_828"
+            "$ref": "#/components/schemas/story_server_1034"
           },
           "code": {
             "$ref": "#/components/schemas/story_server_91"
@@ -57754,7 +58207,7 @@
         ],
         "additionalProperties": true
       },
-      "story_server_816": {
+      "story_server_1022": {
         "anyOf": [
           {
             "type": "null"
@@ -57769,7 +58222,7 @@
           }
         ]
       },
-      "story_server_823": {
+      "story_server_1029": {
         "anyOf": [
           {
             "type": "string",
@@ -57781,7 +58234,7 @@
           }
         ]
       },
-      "story_server_828": {
+      "story_server_1034": {
         "anyOf": [
           {
             "type": "string",
@@ -57792,12 +58245,12 @@
           }
         ]
       },
-      "story_server_811": {
+      "story_server_1017": {
         "title": "NumericFact",
         "type": "object",
         "properties": {
           "benchmarks": {
-            "$ref": "#/components/schemas/story_server_832"
+            "$ref": "#/components/schemas/story_server_1038"
           },
           "default_value": {
             "$ref": "#/components/schemas/story_server_89"
@@ -57816,10 +58269,10 @@
             "$ref": "#/components/schemas/story_server_128"
           },
           "source": {
-            "$ref": "#/components/schemas/story_server_823"
+            "$ref": "#/components/schemas/story_server_1029"
           },
           "system_key": {
-            "$ref": "#/components/schemas/story_server_828"
+            "$ref": "#/components/schemas/story_server_1034"
           },
           "code": {
             "$ref": "#/components/schemas/story_server_91"
@@ -57853,16 +58306,16 @@
         ],
         "additionalProperties": true
       },
-      "story_server_832": {
-        "$ref": "#/components/schemas/story_server_831"
+      "story_server_1038": {
+        "$ref": "#/components/schemas/story_server_1037"
       },
-      "story_server_831": {
+      "story_server_1037": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_829"
+          "$ref": "#/components/schemas/story_server_1035"
         }
       },
-      "story_server_829": {
+      "story_server_1035": {
         "title": "NumericBenchmark",
         "type": "object",
         "properties": {
@@ -57883,12 +58336,12 @@
         ],
         "additionalProperties": true
       },
-      "story_server_812": {
+      "story_server_1018": {
         "title": "ListFact",
         "type": "object",
         "properties": {
           "default_value": {
-            "$ref": "#/components/schemas/story_server_833"
+            "$ref": "#/components/schemas/story_server_1039"
           },
           "kind": {
             "type": "string",
@@ -57898,16 +58351,16 @@
             "type": "boolean"
           },
           "options": {
-            "$ref": "#/components/schemas/story_server_834"
+            "$ref": "#/components/schemas/story_server_1040"
           },
           "show_in_summary": {
             "$ref": "#/components/schemas/story_server_128"
           },
           "source": {
-            "$ref": "#/components/schemas/story_server_823"
+            "$ref": "#/components/schemas/story_server_1029"
           },
           "system_key": {
-            "$ref": "#/components/schemas/story_server_828"
+            "$ref": "#/components/schemas/story_server_1034"
           },
           "code": {
             "$ref": "#/components/schemas/story_server_91"
@@ -57941,7 +58394,7 @@
         ],
         "additionalProperties": true
       },
-      "story_server_833": {
+      "story_server_1039": {
         "anyOf": [
           {
             "type": "null"
@@ -57954,13 +58407,13 @@
           }
         ]
       },
-      "story_server_834": {
+      "story_server_1040": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_830"
+          "$ref": "#/components/schemas/story_server_1036"
         }
       },
-      "story_server_830": {
+      "story_server_1036": {
         "title": "FactOption",
         "type": "object",
         "properties": {
@@ -57977,7 +58430,7 @@
         ],
         "additionalProperties": true
       },
-      "story_server_813": {
+      "story_server_1019": {
         "title": "TextFact",
         "type": "object",
         "properties": {
@@ -57992,10 +58445,10 @@
             "$ref": "#/components/schemas/story_server_128"
           },
           "source": {
-            "$ref": "#/components/schemas/story_server_823"
+            "$ref": "#/components/schemas/story_server_1029"
           },
           "system_key": {
-            "$ref": "#/components/schemas/story_server_828"
+            "$ref": "#/components/schemas/story_server_1034"
           },
           "code": {
             "$ref": "#/components/schemas/story_server_91"
@@ -58027,18 +58480,18 @@
         ],
         "additionalProperties": true
       },
-      "story_server_838": {
+      "story_server_1044": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_837"
+          "$ref": "#/components/schemas/story_server_1043"
         }
       },
-      "story_server_837": {
+      "story_server_1043": {
         "title": "ContainmentNode",
         "type": "object",
         "properties": {
           "content_type": {
-            "$ref": "#/components/schemas/story_server_852"
+            "$ref": "#/components/schemas/story_server_1058"
           },
           "description": {
             "type": "string"
@@ -58047,7 +58500,7 @@
             "type": "string"
           },
           "kind": {
-            "$ref": "#/components/schemas/story_server_863"
+            "$ref": "#/components/schemas/story_server_1069"
           },
           "name": {
             "type": "string"
@@ -58070,7 +58523,7 @@
         ],
         "additionalProperties": true
       },
-      "story_server_852": {
+      "story_server_1058": {
         "anyOf": [
           {
             "type": "string",
@@ -58106,7 +58559,7 @@
           }
         ]
       },
-      "story_server_863": {
+      "story_server_1069": {
         "anyOf": [
           {
             "type": "string",
@@ -58134,13 +58587,13 @@
           }
         ]
       },
-      "story_server_865": {
+      "story_server_1071": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_864"
+          "$ref": "#/components/schemas/story_server_1070"
         }
       },
-      "story_server_864": {
+      "story_server_1070": {
         "title": "ContainmentRecord",
         "type": "object",
         "properties": {
@@ -58157,10 +58610,10 @@
             "type": "string"
           },
           "record_type": {
-            "$ref": "#/components/schemas/story_server_874"
+            "$ref": "#/components/schemas/story_server_1080"
           },
           "role": {
-            "$ref": "#/components/schemas/story_server_879"
+            "$ref": "#/components/schemas/story_server_1085"
           },
           "story_id": {
             "type": "string"
@@ -58177,7 +58630,7 @@
         ],
         "additionalProperties": true
       },
-      "story_server_874": {
+      "story_server_1080": {
         "anyOf": [
           {
             "type": "string",
@@ -58221,7 +58674,7 @@
           }
         ]
       },
-      "story_server_879": {
+      "story_server_1085": {
         "anyOf": [
           {
             "type": "string",
@@ -58233,18 +58686,18 @@
           }
         ]
       },
-      "story_server_881": {
+      "story_server_1087": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_880"
+          "$ref": "#/components/schemas/story_server_1086"
         }
       },
-      "story_server_880": {
+      "story_server_1086": {
         "title": "StateItemPayload",
         "type": "object",
         "properties": {
           "branch_predicate": {
-            "$ref": "#/components/schemas/story_server_719"
+            "$ref": "#/components/schemas/story_server_925"
           },
           "fact_id": {
             "$ref": "#/components/schemas/story_server_91"
@@ -58253,10 +58706,10 @@
             "type": "string"
           },
           "kind": {
-            "$ref": "#/components/schemas/story_server_902"
+            "$ref": "#/components/schemas/story_server_1108"
           },
           "mode": {
-            "$ref": "#/components/schemas/story_server_743"
+            "$ref": "#/components/schemas/story_server_949"
           },
           "target_flow_id": {
             "$ref": "#/components/schemas/story_server_91"
@@ -58268,7 +58721,7 @@
         ],
         "additionalProperties": true
       },
-      "story_server_902": {
+      "story_server_1108": {
         "anyOf": [
           {
             "type": "string",
@@ -58300,24 +58753,24 @@
           }
         ]
       },
-      "story_server_904": {
+      "story_server_1110": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_903"
+          "$ref": "#/components/schemas/story_server_1109"
         }
       },
-      "story_server_903": {
+      "story_server_1109": {
         "title": "StateBranchOption",
         "type": "object",
         "properties": {
           "branch_condition": {
-            "$ref": "#/components/schemas/story_server_788"
+            "$ref": "#/components/schemas/story_server_994"
           },
           "fact_id": {
             "$ref": "#/components/schemas/story_server_91"
           },
           "expressions": {
-            "$ref": "#/components/schemas/story_server_749"
+            "$ref": "#/components/schemas/story_server_955"
           },
           "description": {
             "type": "string"
@@ -58340,25 +58793,25 @@
         ],
         "additionalProperties": true
       },
-      "story_server_905": {
+      "story_server_1111": {
         "type": "boolean",
         "const": true
       },
-      "story_server_907": {
+      "story_server_1113": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_906"
+          "$ref": "#/components/schemas/story_server_1112"
         }
       },
-      "story_server_906": {
+      "story_server_1112": {
         "title": "StoryPerson",
         "type": "object",
         "properties": {
           "avatar_relationship": {
-            "$ref": "#/components/schemas/story_server_909"
+            "$ref": "#/components/schemas/story_server_1115"
           },
           "relationships": {
-            "$ref": "#/components/schemas/story_server_912"
+            "$ref": "#/components/schemas/story_server_1118"
           },
           "code": {
             "$ref": "#/components/schemas/story_server_91"
@@ -58367,7 +58820,7 @@
             "$ref": "#/components/schemas/story_server_241"
           },
           "biography": {
-            "$ref": "#/components/schemas/story_server_914"
+            "$ref": "#/components/schemas/story_server_1120"
           },
           "description": {
             "type": "string"
@@ -58382,10 +58835,10 @@
             "type": "string"
           },
           "image_source": {
-            "$ref": "#/components/schemas/story_server_915"
+            "$ref": "#/components/schemas/story_server_1121"
           },
           "mode": {
-            "$ref": "#/components/schemas/story_server_922"
+            "$ref": "#/components/schemas/story_server_1128"
           },
           "name": {
             "type": "string"
@@ -58412,10 +58865,10 @@
         ],
         "additionalProperties": true
       },
-      "story_server_909": {
-        "$ref": "#/components/schemas/story_server_908"
+      "story_server_1115": {
+        "$ref": "#/components/schemas/story_server_1114"
       },
-      "story_server_908": {
+      "story_server_1114": {
         "title": "RelationshipSettings",
         "type": "object",
         "properties": {
@@ -58442,15 +58895,15 @@
         ],
         "additionalProperties": true
       },
-      "story_server_912": {
-        "$ref": "#/components/schemas/story_server_910"
+      "story_server_1118": {
+        "$ref": "#/components/schemas/story_server_1116"
       },
-      "story_server_910": {
+      "story_server_1116": {
         "title": "Record",
         "type": "object",
         "properties": {},
         "additionalProperties": {
-          "$ref": "#/components/schemas/story_server_908"
+          "$ref": "#/components/schemas/story_server_1114"
         }
       },
       "story_server_241": {
@@ -58606,13 +59059,13 @@
           }
         ]
       },
-      "story_server_914": {
+      "story_server_1120": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_913"
+          "$ref": "#/components/schemas/story_server_1119"
         }
       },
-      "story_server_913": {
+      "story_server_1119": {
         "title": "BiographyField",
         "type": "object",
         "properties": {
@@ -58637,7 +59090,7 @@
         ],
         "additionalProperties": true
       },
-      "story_server_915": {
+      "story_server_1121": {
         "anyOf": [
           {
             "type": "string",
@@ -58653,7 +59106,7 @@
           }
         ]
       },
-      "story_server_922": {
+      "story_server_1128": {
         "anyOf": [
           {
             "type": "string",
@@ -58669,13 +59122,13 @@
           }
         ]
       },
-      "story_server_924": {
+      "story_server_1130": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_923"
+          "$ref": "#/components/schemas/story_server_1129"
         }
       },
-      "story_server_923": {
+      "story_server_1129": {
         "title": "StoryPlace",
         "type": "object",
         "properties": {
@@ -58689,7 +59142,7 @@
             "$ref": "#/components/schemas/story_server_136"
           },
           "coordinates": {
-            "$ref": "#/components/schemas/story_server_926"
+            "$ref": "#/components/schemas/story_server_1132"
           },
           "description": {
             "type": "string"
@@ -58701,10 +59154,10 @@
             "$ref": "#/components/schemas/story_server_136"
           },
           "kind": {
-            "$ref": "#/components/schemas/story_server_927"
+            "$ref": "#/components/schemas/story_server_1133"
           },
           "map_coordinates": {
-            "$ref": "#/components/schemas/story_server_926"
+            "$ref": "#/components/schemas/story_server_1132"
           },
           "map_image": {
             "type": "string"
@@ -58739,19 +59192,19 @@
         ],
         "additionalProperties": true
       },
-      "story_server_926": {
+      "story_server_1132": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_925"
+          "$ref": "#/components/schemas/story_server_1131"
         }
       },
-      "story_server_925": {
+      "story_server_1131": {
         "type": "array",
         "items": {
           "type": "number"
         }
       },
-      "story_server_927": {
+      "story_server_1133": {
         "anyOf": [
           {
             "type": "string",
@@ -58767,13 +59220,13 @@
           }
         ]
       },
-      "story_server_929": {
+      "story_server_1135": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_928"
+          "$ref": "#/components/schemas/story_server_1134"
         }
       },
-      "story_server_928": {
+      "story_server_1134": {
         "title": "Conversation",
         "type": "object",
         "properties": {
@@ -58784,7 +59237,7 @@
             "$ref": "#/components/schemas/story_server_91"
           },
           "kind": {
-            "$ref": "#/components/schemas/story_server_937"
+            "$ref": "#/components/schemas/story_server_1143"
           },
           "target_id": {
             "$ref": "#/components/schemas/story_server_91"
@@ -58793,7 +59246,7 @@
             "type": "string"
           },
           "statements": {
-            "$ref": "#/components/schemas/story_server_938"
+            "$ref": "#/components/schemas/story_server_1144"
           },
           "title": {
             "type": "string"
@@ -58806,7 +59259,7 @@
         ],
         "additionalProperties": true
       },
-      "story_server_937": {
+      "story_server_1143": {
         "anyOf": [
           {
             "type": "string",
@@ -58826,26 +59279,26 @@
           }
         ]
       },
-      "story_server_938": {
+      "story_server_1144": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_797"
+          "$ref": "#/components/schemas/story_server_1003"
         }
       },
-      "story_server_941": {
+      "story_server_1146": {
         "type": "string",
         "const": "actions"
       },
-      "story_server_944": {
-        "$ref": "#/components/schemas/story_server_943"
+      "story_server_1149": {
+        "$ref": "#/components/schemas/story_server_1148"
       },
-      "story_server_943": {
+      "story_server_1148": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_942"
+          "$ref": "#/components/schemas/story_server_1147"
         }
       },
-      "story_server_942": {
+      "story_server_1147": {
         "title": "CarryingCapacity",
         "type": "object",
         "properties": {
@@ -58866,16 +59319,16 @@
         ],
         "additionalProperties": true
       },
-      "story_server_947": {
-        "$ref": "#/components/schemas/story_server_946"
+      "story_server_1152": {
+        "$ref": "#/components/schemas/story_server_1151"
       },
-      "story_server_946": {
+      "story_server_1151": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_945"
+          "$ref": "#/components/schemas/story_server_1150"
         }
       },
-      "story_server_945": {
+      "story_server_1150": {
         "title": "ItemInstance",
         "type": "object",
         "properties": {
@@ -58916,16 +59369,16 @@
         ],
         "additionalProperties": true
       },
-      "story_server_950": {
-        "$ref": "#/components/schemas/story_server_949"
+      "story_server_1155": {
+        "$ref": "#/components/schemas/story_server_1154"
       },
-      "story_server_949": {
+      "story_server_1154": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_948"
+          "$ref": "#/components/schemas/story_server_1153"
         }
       },
-      "story_server_948": {
+      "story_server_1153": {
         "title": "ItemType",
         "type": "object",
         "properties": {
@@ -58962,16 +59415,16 @@
         ],
         "additionalProperties": true
       },
-      "story_server_954": {
-        "$ref": "#/components/schemas/story_server_953"
+      "story_server_1159": {
+        "$ref": "#/components/schemas/story_server_1158"
       },
-      "story_server_953": {
+      "story_server_1158": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_951"
+          "$ref": "#/components/schemas/story_server_1156"
         }
       },
-      "story_server_951": {
+      "story_server_1156": {
         "title": "RoleSelling",
         "type": "object",
         "properties": {
@@ -58982,7 +59435,7 @@
             "$ref": "#/components/schemas/story_server_135"
           },
           "profiles": {
-            "$ref": "#/components/schemas/story_server_956"
+            "$ref": "#/components/schemas/story_server_1161"
           },
           "sell_enabled": {
             "type": "boolean"
@@ -59012,13 +59465,13 @@
         ],
         "additionalProperties": true
       },
-      "story_server_956": {
+      "story_server_1161": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_955"
+          "$ref": "#/components/schemas/story_server_1160"
         }
       },
-      "story_server_955": {
+      "story_server_1160": {
         "title": "SellingProfile",
         "type": "object",
         "properties": {
@@ -59043,16 +59496,16 @@
         ],
         "additionalProperties": true
       },
-      "story_server_959": {
-        "$ref": "#/components/schemas/story_server_958"
+      "story_server_1164": {
+        "$ref": "#/components/schemas/story_server_1163"
       },
-      "story_server_958": {
+      "story_server_1163": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_957"
+          "$ref": "#/components/schemas/story_server_1162"
         }
       },
-      "story_server_957": {
+      "story_server_1162": {
         "title": "StoryShop",
         "type": "object",
         "properties": {
@@ -59081,8 +59534,8 @@
         ],
         "additionalProperties": true
       },
-      "story_server_1056": {
-        "title": "story_server_1056",
+      "story_server_1258": {
+        "title": "story_server_1258",
         "type": "object",
         "properties": {
           "actor_id": {
@@ -59095,7 +59548,7 @@
             "$ref": "#/components/schemas/story_server_136"
           },
           "resources": {
-            "$ref": "#/components/schemas/story_server_1053"
+            "$ref": "#/components/schemas/story_server_1255"
           },
           "revision": {
             "type": "number"
@@ -59110,13 +59563,13 @@
         ],
         "additionalProperties": true
       },
-      "story_server_1053": {
+      "story_server_1255": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_1052"
+          "$ref": "#/components/schemas/story_server_1254"
         }
       },
-      "story_server_1052": {
+      "story_server_1254": {
         "title": "StudioResource",
         "type": "object",
         "properties": {
@@ -59130,7 +59583,7 @@
             "type": "number"
           },
           "data": {
-            "$ref": "#/components/schemas/story_server_644"
+            "$ref": "#/components/schemas/story_server_851"
           },
           "id": {
             "type": "string"
@@ -59139,7 +59592,7 @@
             "type": "string"
           },
           "resource_type": {
-            "$ref": "#/components/schemas/story_server_1120"
+            "$ref": "#/components/schemas/story_server_1322"
           },
           "revision": {
             "type": "number"
@@ -59156,7 +59609,7 @@
         ],
         "additionalProperties": true
       },
-      "story_server_644": {
+      "story_server_851": {
         "title": "Record",
         "type": "object",
         "properties": {},
@@ -59165,15 +59618,15 @@
           "x-typescript": "unknown"
         }
       },
-      "story_server_1120": {
+      "story_server_1322": {
         "anyOf": [
           {
             "type": "string",
-            "const": "story"
+            "const": "actions"
           },
           {
             "type": "string",
-            "const": "actions"
+            "const": "story"
           },
           {
             "type": "string",
@@ -59249,8 +59702,8 @@
           }
         ]
       },
-      "story_server_1799": {
-        "title": "story_server_1799",
+      "story_server_1991": {
+        "title": "story_server_1991",
         "type": "object",
         "properties": {
           "actor_id": {
@@ -59260,13 +59713,13 @@
             "type": "string"
           },
           "resources": {
-            "$ref": "#/components/schemas/story_server_1053"
+            "$ref": "#/components/schemas/story_server_1255"
           },
           "revision": {
             "type": "number"
           },
           "query": {
-            "$ref": "#/components/schemas/story_server_1796"
+            "$ref": "#/components/schemas/story_server_1988"
           },
           "complete_nodes": {
             "$ref": "#/components/schemas/story_server_136"
@@ -59282,12 +59735,12 @@
         ],
         "additionalProperties": true
       },
-      "story_server_1796": {
+      "story_server_1988": {
         "title": "StudioQuery",
         "type": "object",
         "properties": {
           "route": {
-            "$ref": "#/components/schemas/story_server_1827"
+            "$ref": "#/components/schemas/story_server_2019"
           },
           "node_id": {
             "$ref": "#/components/schemas/story_server_91"
@@ -59301,11 +59754,15 @@
         ],
         "additionalProperties": true
       },
-      "story_server_1827": {
+      "story_server_2019": {
         "anyOf": [
           {
             "type": "string",
             "const": "page"
+          },
+          {
+            "type": "string",
+            "const": "actions"
           },
           {
             "type": "string",
@@ -59314,10 +59771,6 @@
           {
             "type": "string",
             "const": "state"
-          },
-          {
-            "type": "string",
-            "const": "actions"
           },
           {
             "type": "string",
@@ -59353,15 +59806,15 @@
           }
         ]
       },
-      "story_server_1860": {
-        "title": "story_server_1860",
+      "story_server_2052": {
+        "title": "story_server_2052",
         "type": "object",
         "properties": {
           "actor_id": {
             "type": "string"
           },
           "document": {
-            "$ref": "#/components/schemas/story_server_653"
+            "$ref": "#/components/schemas/story_server_860"
           }
         },
         "required": [
@@ -59370,12 +59823,12 @@
         ],
         "additionalProperties": true
       },
-      "story_server_1894": {
-        "title": "story_server_1894",
+      "story_server_2086": {
+        "title": "story_server_2086",
         "type": "object",
         "properties": {
           "document": {
-            "$ref": "#/components/schemas/story_server_653"
+            "$ref": "#/components/schemas/story_server_860"
           },
           "revision": {
             "type": "number"
@@ -59387,22 +59840,22 @@
         ],
         "additionalProperties": true
       },
-      "story_server_1876": {
+      "story_server_2068": {
         "anyOf": [
           {
-            "$ref": "#/components/schemas/story_server_1874"
+            "$ref": "#/components/schemas/story_server_2066"
           },
           {
-            "$ref": "#/components/schemas/story_server_1875"
+            "$ref": "#/components/schemas/story_server_2067"
           }
         ]
       },
-      "story_server_1874": {
-        "title": "story_server_1874",
+      "story_server_2066": {
+        "title": "story_server_2066",
         "type": "object",
         "properties": {
           "document": {
-            "$ref": "#/components/schemas/story_server_653"
+            "$ref": "#/components/schemas/story_server_860"
           }
         },
         "required": [
@@ -59410,12 +59863,12 @@
         ],
         "additionalProperties": true
       },
-      "story_server_1875": {
-        "title": "story_server_1875",
+      "story_server_2067": {
+        "title": "story_server_2067",
         "type": "object",
         "properties": {
           "document": {
-            "$ref": "#/components/schemas/story_server_653"
+            "$ref": "#/components/schemas/story_server_860"
           },
           "revision": {
             "type": "number"
@@ -60201,12 +60654,12 @@
         ],
         "additionalProperties": true
       },
-      "story_server_2428": {
-        "title": "story_server_2428",
+      "story_server_2611": {
+        "title": "story_server_2611",
         "type": "object",
         "properties": {
           "user": {
-            "$ref": "#/components/schemas/story_server_2427"
+            "$ref": "#/components/schemas/story_server_2610"
           }
         },
         "required": [
@@ -60214,8 +60667,8 @@
         ],
         "additionalProperties": true
       },
-      "story_server_2427": {
-        "title": "story_server_2427",
+      "story_server_2610": {
+        "title": "story_server_2610",
         "type": "object",
         "properties": {
           "id": {
@@ -60227,15 +60680,15 @@
         ],
         "additionalProperties": true
       },
-      "story_server_2950": {
-        "title": "story_server_2950",
+      "story_server_3053": {
+        "title": "story_server_3053",
         "type": "object",
         "properties": {
           "intro_story_id": {
             "type": "string"
           },
           "stories": {
-            "$ref": "#/components/schemas/story_server_2934"
+            "$ref": "#/components/schemas/story_server_3040"
           }
         },
         "required": [
@@ -60244,24 +60697,24 @@
         ],
         "additionalProperties": true
       },
-      "story_server_2934": {
+      "story_server_3040": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/story_server_2893"
+          "$ref": "#/components/schemas/story_server_2999"
         }
       },
-      "story_server_2893": {
+      "story_server_2999": {
         "anyOf": [
           {
             "type": "null"
           },
           {
-            "$ref": "#/components/schemas/story_server_2768"
+            "$ref": "#/components/schemas/story_server_2947"
           }
         ]
       },
-      "story_server_2768": {
-        "title": "story_server_2768",
+      "story_server_2947": {
+        "title": "story_server_2947",
         "type": "object",
         "properties": {
           "id": {
@@ -60277,8 +60730,8 @@
         ],
         "additionalProperties": true
       },
-      "story_server_2966": {
-        "title": "story_server_2966",
+      "story_server_3069": {
+        "title": "story_server_3069",
         "type": "object",
         "properties": {
           "edition_id": {
@@ -60294,8 +60747,8 @@
         ],
         "additionalProperties": true
       },
-      "story_server_3020": {
-        "title": "story_server_3020",
+      "story_server_3123": {
+        "title": "story_server_3123",
         "type": "object",
         "properties": {
           "edition_id": {
@@ -60312,6 +60765,92 @@
           "edition_id",
           "story_id",
           "title"
+        ],
+        "additionalProperties": true
+      },
+      "story_server_3133": {
+        "title": "story_server_3133",
+        "type": "object",
+        "properties": {
+          "tokens": {
+            "$ref": "#/components/schemas/story_server_3130"
+          }
+        },
+        "required": [
+          "tokens"
+        ],
+        "additionalProperties": true
+      },
+      "story_server_3130": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/story_server_3129"
+        }
+      },
+      "story_server_3129": {
+        "title": "AuthorTokenSummary",
+        "type": "object",
+        "properties": {
+          "created_at": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "created_at",
+          "expires_at",
+          "id",
+          "label"
+        ],
+        "additionalProperties": true
+      },
+      "story_server_3141": {
+        "title": "story_server_3141",
+        "type": "object",
+        "properties": {
+          "created_at": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "created_at",
+          "expires_at",
+          "id",
+          "label",
+          "token"
+        ],
+        "additionalProperties": true
+      },
+      "story_server_3144": {
+        "title": "story_server_3144",
+        "type": "object",
+        "properties": {
+          "tokens": {
+            "$ref": "#/components/schemas/story_server_3130"
+          }
+        },
+        "required": [
+          "tokens"
         ],
         "additionalProperties": true
       }

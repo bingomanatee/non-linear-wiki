@@ -70,17 +70,18 @@ send HTML/Markdown or an incomplete projection as a complete native record.
 Read [concurrency](./concurrency) before retrying; this route's key validation
 is not a durable generic idempotency-receipt guarantee.
 
-The MCP's proposed limits are deliberately smaller. Its soft-delete contract,
-version selector, branch snapshots, and exactly defined block dependency scope
-must be implemented and tested, not inferred from these lower-level routes.
+The implemented MCP has smaller limits and its own bounded persistence path.
+Its soft-delete contract, version selector, named snapshots and block dependency
+scope are separate from these lower-level HTTP routes.
 
 ## Current server work versus wire size
 
 Current source sends resource patches over the wire, but its resource-edit
 implementation still loads and validates a complete server-side document
 before saving. Small HTTP payloads therefore do not prove bounded database or
-CPU work. The proposed MCP requires that cost to be addressed and measured;
-do not advertise the existing handler as a fully bounded editing backend.
+CPU work. The MCP v5 uses its own sparse persistence operations instead. Do not
+advertise the older HTTP handler as a bounded editing backend merely because
+its response is small.
 
 Page prose is separate: `pages` contains `id`, `page_text`, and
 `page_document`, while `contents` excludes those body fields. A `pages` patch

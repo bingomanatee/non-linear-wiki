@@ -40,8 +40,8 @@ or user ID in JSON does not change the signed-in identity.
 
 ## Story author tokens
 
-The [author-token contract](./author-tokens) documents the implemented feature
-branch, issuance/revocation endpoints, exact request/response types, and its
+The [author-token contract](./author-tokens) documents the implemented
+v5 source, issuance/revocation endpoints, exact request/response types, and its
 unverified deployment status. Supported native requests use
 `Authorization: Bearer <author-token>` after that implementation is deployed.
 
@@ -64,10 +64,12 @@ configured HTTPS origin. This is a reading credential, never an author token.
 Store it server-side. The browser receives responses from the player backend,
 not its reusable upstream secret. See [player access](./player-access).
 
-## Proposed MCP connection
+## MCP v5 connection
 
-The [MCP proposal](./mcp) specifies author-account authorization, story scopes,
-and intended OAuth consent for hosted ChatGPT integration. It is not an
-implemented OAuth endpoint. No token is accepted inside ordinary tool input.
+The [MCP v5 contract](./mcp) documents the implemented OAuth connection with
+explicit story consent, authorization-code flow and S256 PKCE. Public dynamic
+client registration does not grant story access. Deployment and each external
+client connection must still be verified. No token is accepted inside ordinary
+tool input.
 Keep credentials in a client's secret/authentication configuration, not wiki
 examples, shared chat, browser URLs, or Git.

@@ -64,7 +64,7 @@ const cursor = string({ maxLength: 2048 });
 const common = {
   story_id: uuid,
   resolved_version: selected,
-  schema_profile: { const: 'studio-containment-v3' },
+  schema_profile: { const: 'studio-containment-v5' },
 };
 const issue = strict(
   { code: string(), message: string(), block_id: uuid, field: string() },
@@ -448,10 +448,10 @@ for (const tool of tools) {
   }
 }
 const resultObject = {
-  contract_version: '0.1.0',
-  status: 'implemented-v3-not-deployed',
+  contract_version: '5.0.0',
+  status: 'implemented-v5-not-deployed',
   description:
-    'Eight core authoring tools implemented for universal containment v3. ' +
+    'Eight core authoring tools implemented for universal containment v5. ' +
     'Native JSON mutations only; production deployment pending.',
   tools,
   components: { schemas: used },

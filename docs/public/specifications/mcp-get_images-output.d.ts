@@ -5,7 +5,7 @@ export interface GetImagesOutput {
     edition_id: string | null;
     editing_revision: number | null;
   };
-  schema_profile: "studio-containment-v3";
+  schema_profile: "studio-containment-v5";
   /**
    * @maxItems 50
    */

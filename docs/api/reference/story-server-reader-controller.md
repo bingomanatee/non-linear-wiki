@@ -624,7 +624,7 @@ Source: `apps/story-server/src/reader/ReaderController.ts:112`.
 
 ## main source profile
 
-Pinned source: `cf9250e2cc63ed4ca5acb858eaea0891ae34a182`.
+Pinned source: `ba4b9b0a848b721283f48c514d67d3c7182f7d26`.
 
 ### GET `/studio-api/public/stories/{story_id}/session`
 
@@ -642,7 +642,7 @@ export interface StoryServerReaderControllerSessionRequest {
 }
 
 export interface StoryServerReaderControllerSessionResponse {
-  user: StoryServer_2427;
+  user: StoryServer_2610;
   [k: string]: unknown;
 }
 ```

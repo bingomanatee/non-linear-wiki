@@ -1,5 +1,5 @@
 {
-  "commit": "cf9250e2cc63ed4ca5acb858eaea0891ae34a182",
+  "commit": "ba4b9b0a848b721283f48c514d67d3c7182f7d26",
   "operations": [
     {
       "id": "server_SessionController_command",
@@ -888,14 +888,14 @@
       "method": "GET",
       "path": "/studio-api/stories/{story_id}/access",
       "source": "apps/story-server/src/reader/AccessController.ts",
-      "line": 25
+      "line": 27
     },
     {
       "id": "story-server_AccessController_edit",
       "method": "PUT",
       "path": "/studio-api/stories/{story_id}/access",
       "source": "apps/story-server/src/reader/AccessController.ts",
-      "line": 30
+      "line": 32
     },
     {
       "id": "story-server_DeliveryController_read",
@@ -903,6 +903,27 @@
       "path": "/studio-api/public/stories/{story_id}/delivery",
       "source": "apps/story-server/src/reader/DeliveryController.ts",
       "line": 16
+    },
+    {
+      "id": "story-server_AuthorTokensController_list",
+      "method": "GET",
+      "path": "/studio-api/stories/{story_id}/author-tokens",
+      "source": "apps/story-server/src/author-tokens/AuthorTokensController.ts",
+      "line": 26
+    },
+    {
+      "id": "story-server_AuthorTokensController_create",
+      "method": "POST",
+      "path": "/studio-api/stories/{story_id}/author-tokens",
+      "source": "apps/story-server/src/author-tokens/AuthorTokensController.ts",
+      "line": 31
+    },
+    {
+      "id": "story-server_AuthorTokensController_revoke",
+      "method": "DELETE",
+      "path": "/studio-api/stories/{story_id}/author-tokens/{token_id}",
+      "source": "apps/story-server/src/author-tokens/AuthorTokensController.ts",
+      "line": 39
     }
   ]
 }

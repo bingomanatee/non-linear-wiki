@@ -1,6 +1,6 @@
 # Authoring MCP
 
-**Status: eight core tools implemented for universal containment v3;
+**Version 5.0.0: eight core tools implemented for universal containment v5;
 production deployment pending.** This page specifies the external editing
 contract. The implementation includes story-scoped author tokens and a ChatGPT
 OAuth connection flow. Do not assume a public MCP URL is running yet.
@@ -115,15 +115,14 @@ unrelated to anonymous readers using a player.
 
 The MCP server must verify its own token's issuer, audience, expiry, scope, and
 revocation before every call. Current story ownership and account permissions
-still apply. The proposed scopes are `story:read`, `story:edit`, and
+still apply. The supported scopes are `story:read`, `story:edit`, and
 `edition:capture`, each restricted to explicitly authorized stories. A reader
-or player credential cannot authorize editing. An author token cannot mint
-another credential or authorize publication.
+or player credential cannot authorize editing. An author token cannot create
+another story token or authorize publication.
 
-MCP authentication is separate implementation work. Existing story-form token
-code and native application sessions must not be advertised as a completed
-OAuth integration. Do not forward an arbitrary client token to a service that
-has not validated the correct audience.
+The OAuth connection flow is implemented and tested with the MCP. Deployment
+and a completed connection in an external client remain separate checks.
+Do not forward a token to a service that has not validated its audience.
 
 ## Shared fields
 
@@ -153,10 +152,14 @@ live once per call; subsequent requests should use its returned edition UUID
 when they must read the same publication. No eligible live edition means
 `live_edition_missing`, not an automatic fallback to unpublished edits.
 
-The draft schemas target `studio-containment-v3`. The older hosted protocol is
-not silently translated into that model. A server must either explicitly
-support its native profile or return `unsupported_schema` before any mutation.
-The native record models are included in the schema download.
+Version 5 uses `studio-containment-v5`, with native document
+`schema_version: 5` and `containment_version: 5`. Its isolated content database
+is `nonlinear_v5_story`. Existing schema 3 imports preserve all identities and
+content while changing only those markers. Historical schema 1/2 imports keep
+their explicit legacy conversion. Production v4 and the existing local v3
+database remain separate; neither is silently rewritten by this API.
+Unsupported or mixed profiles fail before mutation. Native record models are
+included in the schema download. See [versioning](./versioning).
 
 ## 1. `get_story_structure`
 
@@ -174,7 +177,7 @@ export interface GetStoryStructureOutput {
     edition_id: string | null;
     editing_revision: number | null;
   };
-  schema_profile: "studio-containment-v3";
+  schema_profile: "studio-containment-v5";
   root: StoryStructureItem;
   editing_revision: number;
   node_count: number;
@@ -195,7 +198,7 @@ export interface GetStoryStructureOutput {
       "edition_id": "00000000-0000-4000-8000-000000000010",
       "editing_revision": null
     },
-    "schema_profile": "studio-containment-v3",
+    "schema_profile": "studio-containment-v5",
     "editing_revision": 42,
     "node_count": 2,
     "root": {
@@ -229,6 +232,18 @@ export interface GetStoryStructureOutput {
 
 Full [input types](/specifications/mcp-get_story_structure-input.d.ts) · [output types](/specifications/mcp-get_story_structure-output.d.ts).
 <!-- /generated-mcp:get_story_structure -->
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -330,7 +345,7 @@ export interface GetImagesOutput {
     edition_id: string | null;
     editing_revision: number | null;
   };
-  schema_profile: "studio-containment-v3";
+  schema_profile: "studio-containment-v5";
   /**
    * @maxItems 50
    */
@@ -354,7 +369,7 @@ export interface GetImagesOutput {
       "edition_id": "00000000-0000-4000-8000-000000000010",
       "editing_revision": null
     },
-    "schema_profile": "studio-containment-v3",
+    "schema_profile": "studio-containment-v5",
     "images": [
       {
         "id": "00000000-0000-4000-8000-000000000030",
@@ -374,6 +389,18 @@ export interface GetImagesOutput {
 
 Full [input types](/specifications/mcp-get_images-input.d.ts) · [output types](/specifications/mcp-get_images-output.d.ts).
 <!-- /generated-mcp:get_images -->
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -464,7 +491,7 @@ export interface GetBlocksOutput {
     edition_id: string | null;
     editing_revision: number | null;
   };
-  schema_profile: "studio-containment-v3";
+  schema_profile: "studio-containment-v5";
   /**
    * @maxItems 50
    */
@@ -490,7 +517,7 @@ export interface GetBlocksOutput {
       "edition_id": null,
       "editing_revision": 42
     },
-    "schema_profile": "studio-containment-v3",
+    "schema_profile": "studio-containment-v5",
     "blocks": [
       {
         "block_id": "00000000-0000-4000-8000-000000000020",
@@ -525,6 +552,18 @@ export interface GetBlocksOutput {
 
 Full [input types](/specifications/mcp-get_blocks-input.d.ts) · [output types](/specifications/mcp-get_blocks-output.d.ts).
 <!-- /generated-mcp:get_blocks -->
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -725,6 +764,18 @@ Full [input types](/specifications/mcp-update_blocks-input.d.ts) · [output type
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
 **Input:** `story_id`, `base_revision`, `request_id`, and `updates` (1–50).
 Each update contains `block_id`, `resource_type`, `resource_id`,
 `expected_revision`, and a nonempty `set` object and/or `unset` list.
@@ -733,7 +784,7 @@ Each update contains `block_id`, `resource_type`, `resource_id`,
 `deleted_ids` (empty for this tool), `affected_block_ids`, and `warnings`.
 
 The target is always editing. There is no edition or version parameter; reject
-one rather than ignore it. Resource types in the initial proposal are
+one rather than ignore it. Supported resource types are
 `contents`, `pages`, `conversations`, `references`, `containment_nodes`, and
 `containment_records`. Fields and nested values follow their native JSON
 schemas. `unset` names optional top-level native fields; required fields cannot
@@ -817,6 +868,18 @@ export interface DeleteBlocksOutput {
 
 Full [input types](/specifications/mcp-delete_blocks-input.d.ts) · [output types](/specifications/mcp-delete_blocks-output.d.ts).
 <!-- /generated-mcp:delete_blocks -->
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -984,13 +1047,25 @@ Full [input types](/specifications/mcp-create_branch_edition-input.d.ts) · [out
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
 **Input:** `story_id`, `base_revision`, `request_id`, and `name`.
 
 **Output:** `story_id`, `request_id`, and the new `edition` summary, including its
 `id`, normalized name, creation timestamp, source editing revision, `state`,
 and `publication_status`.
 
-In this proposal, “branch edition” means a **named immutable snapshot of the
+“Branch edition” means a **named immutable snapshot of the
 current editing revision**, not another independently editable workspace.
 That definition preserves the requirement that all edits target editing.
 Capture happens server-side; the client does not download and re-upload the
@@ -1117,6 +1192,18 @@ Full [input types](/specifications/mcp-list_editions-input.d.ts) · [output type
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
 **Input:** `story_id`; optional opaque `cursor` and `limit` (1–100, default 25).
 
 **Output:** `story_id`, `live_edition_id` (nullable), `editing_revision`, ordered
@@ -1160,7 +1247,7 @@ export interface PreviewFlowOutput {
     edition_id: string | null;
     editing_revision: number | null;
   };
-  schema_profile: "studio-containment-v3";
+  schema_profile: "studio-containment-v5";
   flow_id: string;
   format: "markdown" | "html";
   content: string;
@@ -1193,7 +1280,7 @@ export interface PreviewFlowOutput {
       "edition_id": null,
       "editing_revision": 42
     },
-    "schema_profile": "studio-containment-v3",
+    "schema_profile": "studio-containment-v5",
     "flow_id": "00000000-0000-4000-8000-000000000003",
     "format": "markdown",
     "content": "```text\nid: 00000000-0000-4000-8000-000000000020\n```\n\nWelcome to the valley.",
@@ -1206,6 +1293,18 @@ export interface PreviewFlowOutput {
 
 Full [input types](/specifications/mcp-preview_flow-input.d.ts) · [output types](/specifications/mcp-preview_flow-output.d.ts).
 <!-- /generated-mcp:preview_flow -->
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1303,32 +1402,50 @@ remains native JSON; no HTML or Markdown conversion occurs.
 ## Mutation retries, conflicts, and errors
 
 A mutation request ID is scoped to author, story, and tool. Store a canonical
-request hash and the receipt for a proposed 24 hours. An identical retry returns
+request hash and the receipt for 24 hours. An identical retry returns
 the receipt; a different body using that ID returns `request_id_conflict`.
 Validate authorization again on retries. A network timeout is not proof that a
 write failed, so do not retry with a new ID blindly.
 
-`revision_conflict` returns the current editing revision and the conflicting
-resource IDs/versions, without dumping the whole story. Re-read the affected
-records, reconcile the author's intent, and submit a new deliberate change.
-Never replace an expected revision merely to force an old edit through.
+`revision_conflict` can include bounded editing/resource revision details when
+known. It never dumps the whole story. Re-read affected records, reconcile the
+author's intent, and submit a deliberate new change. Never replace an expected
+revision merely to force an old edit through.
 
-Malformed MCP envelopes use standard JSON-RPC errors. Tool argument and
-native content validation failures use the application error codes below. Application failures
-return a tool result with `isError: true` and structured error content:
+Malformed MCP envelopes use standard JSON-RPC errors. Application failures
+return `isError: true` and a JSON error payload serialized in a text content
+item. They omit `structuredContent`: that field is reserved for successful
+results matching the tool's output schema. HTTP error envelopes are separate.
+
+```ts
+interface ToolFailure {
+  isError: true;
+  content: { type: 'text'; text: string }[];
+}
+interface ToolErrorPayload {
+  error: {
+    code: string;
+    details?: {
+      block_id?: string;
+      resource_id?: string;
+      editing_revision?: number;
+      revision?: number;
+      node_count?: number;
+      byte_size?: number;
+    };
+  };
+}
+```
 
 ```json
 {
-  "error": {
-    "code": "revision_conflict",
-    "message": "Editing changed. Read the affected blocks again.",
-    "retryable": false,
-    "current_editing_revision": 43,
-    "conflicts": [
-      { "resource_id": "00000000-0000-4000-8000-000000000020",
-        "current_revision": 8 }
-    ]
-  }
+  "isError": true,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"error\":{\"code\":\"revision_conflict\"}}"
+    }
+  ]
 }
 ```
 
@@ -1349,12 +1466,12 @@ return a tool result with `isError: true` and structured error content:
 | `duplicate_name` | Named edition already exists |
 | `structure_too_large` | Complete map exceeds its advertised budget |
 | `response_too_large` | Cannot produce a bounded response; narrow the request |
-| `rate_limited` | Wait the supplied retry interval; do not parallelize retries |
+| `rate_limited` | Wait before retrying; do not parallelize retries |
 | `temporarily_unavailable` | Service failed; preserve the pending edit |
 | `unsupported_schema` | This MCP cannot safely handle the story's native profile |
 
 Error messages must not contain credentials, database details, or another
-story's content. Optional `retry_after_seconds` is a positive integer.
+story's content. Only explicitly allowlisted identifiers and numeric details are returned.
 
 ## Recommended extensions, outside the eight-tool core
 
@@ -1384,7 +1501,7 @@ silently assumed approved or available.
 | Flow preview | At most 20,000 characters per response |
 | Edition page | Default 25, maximum 100 summaries |
 | Image URL | Five-minute lifetime; bytes fetched separately |
-| Requests per author/story | Initial proposal: 60 reads and 20 writes per minute |
+| Requests per author/story | 60 reads and 20 writes per minute |
 | In-flight mutations | One per story from this client |
 | Request-ID receipt retention | 24 hours |
 
@@ -1490,6 +1607,18 @@ export interface CreateBlocksOutput {
 
 Full [input types](/specifications/mcp-create_blocks-input.d.ts) · [output types](/specifications/mcp-create_blocks-output.d.ts).
 <!-- /generated-mcp:create_blocks -->
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

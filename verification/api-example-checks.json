@@ -904,6 +904,27 @@
       "binary": false
     },
     {
+      "profile": "main",
+      "operation_id": "story-server_AuthorTokensController_list",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_AuthorTokensController_create",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
+      "profile": "main",
+      "operation_id": "story-server_AuthorTokensController_revoke",
+      "request": true,
+      "response": true,
+      "binary": false
+    },
+    {
       "profile": "compatible",
       "operation_id": "server_SessionController_command",
       "request": true,

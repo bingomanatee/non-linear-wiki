@@ -5,7 +5,7 @@ published reading. Internal account administration, billing, system bridges,
 and Socket.IO contracts are excluded. External clients need HTTP only.
 
 The `compatible` profile records the older source baseline used by the
-hosted story protocol. `main` records current development source. They are
+hosted protocol 2 model. `main` records the schema 5 source. They are
 **not interchangeable schemas**; see [versioning](./versioning).
 
 | Resource | Main operations | Compatible operations |
@@ -34,6 +34,7 @@ hosted story protocol. `main` records current development source. They are
 | [Story States](./reference/server-story-states-controller) | 10 | 10 |
 | [Trash](./reference/server-trash-controller) | 3 | 3 |
 | [Access (story service)](./reference/story-server-access-controller) | 2 | 0 |
+| [Author Tokens (story service)](./reference/story-server-author-tokens-controller) | 3 | 0 |
 | [Collection (story service)](./reference/story-server-collection-controller) | 1 | 1 |
 | [Delivery (story service)](./reference/story-server-delivery-controller) | 1 | 0 |
 | [Player (story service)](./reference/story-server-player-controller) | 4 | 4 |
@@ -47,7 +48,7 @@ hosted story protocol. `main` records current development source. They are
 - [Current source OpenAPI 3.1](/specifications/http-main.openapi.json)
 - [Compatible source OpenAPI 3.1](/specifications/http-compatible.openapi.json)
 - [Access, media, and token extensions](/specifications/http-extensions.openapi.json)
-- [Proposed MCP tool schemas](/specifications/mcp-tools.json)
+- [MCP v5 tool schemas](/specifications/mcp-tools.json)
 
 JSON Schema `$ref` values resolve within each OpenAPI file. Runtime validators
 take precedence over permissive TypeScript shapes; cross-field and permission

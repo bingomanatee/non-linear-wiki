@@ -256,7 +256,13 @@ export type MainHttpContracts =
   | StoryServerAccessControllerEditRequest
   | StoryServerAccessControllerEditResponse
   | StoryServerDeliveryControllerReadRequest
-  | StoryServerDeliveryControllerReadResponse;
+  | StoryServerDeliveryControllerReadResponse
+  | StoryServerAuthorTokensControllerListRequest
+  | StoryServerAuthorTokensControllerListResponse
+  | StoryServerAuthorTokensControllerCreateRequest
+  | StoryServerAuthorTokensControllerCreateResponse
+  | StoryServerAuthorTokensControllerRevokeRequest
+  | StoryServerAuthorTokensControllerRevokeResponse;
 export type Server_95 = string;
 export type Server_10767 = null | StoryImageRecord;
 export type Server_622 = number;
@@ -655,32 +661,32 @@ export type ServerImageRecordsControllerCatalogResponse = ImageInputRecord1[];
 export type ServerImageRecordsControllerPublicFileResponse = ArrayBuffer;
 export type ServerImageRecordsControllerFileResponse = ArrayBuffer;
 export type ServerImageRecordsControllerSourceResponse = ArrayBuffer;
-export type StoryServer_634 = StoryServer_633[];
+export type StoryServer_831 = StoryServer_830[];
 export type StoryServerStoriesControllerCreateResponse =
-  StoryServer_685 | StoryServer_686;
-export type StoryServer_699 = "string" | "number" | "bool" | "void";
-export type StoryServer_706 = "string" | "number" | "bool";
-export type StoryServer_701 = Parameter[];
-export type StoryServer_691 = Action[];
+  StoryServer_891 | StoryServer_892;
+export type StoryServer_905 = "string" | "number" | "bool" | "void";
+export type StoryServer_912 = "string" | "number" | "bool";
+export type StoryServer_907 = Parameter[];
+export type StoryServer_897 = Action[];
 export type StoryServer_344 = "normal" | "italic";
 export type StoryServer_348 = "left" | "center" | "right" | "justify";
 export type StoryServer_352 = "none" | "underline";
-export type StoryServer_708 = StudioCatalogImage[];
-export type StoryServer_719 =
-  StoryServer_714 | StoryServer_715 | StoryServer_716 | StoryServer_717;
-export type StoryServer_726 = "string" | "number" | "bool";
-export type StoryServer_735 = "single" | "bundle";
-export type StoryServer_737 = InventoryRequirement[];
-export type StoryServer_743 = "all" | "any";
-export type StoryServer_762 =
+export type StoryServer_914 = StudioCatalogImage[];
+export type StoryServer_925 =
+  StoryServer_920 | StoryServer_921 | StoryServer_922 | StoryServer_923;
+export type StoryServer_932 = "string" | "number" | "bool";
+export type StoryServer_941 = "single" | "bundle";
+export type StoryServer_943 = InventoryRequirement[];
+export type StoryServer_949 = "all" | "any";
+export type StoryServer_968 =
   "eq" | "gte" | "lt" | "lte" | "range" | "benchmark";
-export type StoryServer_763 = string | number;
-export type StoryServer_764 = null | string | number | false | true;
-export type StoryServer_748 = FactExpression[];
-export type StoryServer_765 =
+export type StoryServer_969 = string | number;
+export type StoryServer_970 = null | string | number | false | true;
+export type StoryServer_954 = FactExpression[];
+export type StoryServer_971 =
   null | string | number | false | true | StoryServer_136;
-export type StoryServer_745 = StateRule[];
-export type StoryServer_784 =
+export type StoryServer_951 = StateRule[];
+export type StoryServer_990 =
   | "conversation"
   | "choice"
   | "inventory_branch"
@@ -692,25 +698,26 @@ export type StoryServer_784 =
   | "group"
   | "requirement"
   | "update";
-export type StoryServer_791 = null | StudioPageImage;
-export type StoryServer_801 = "completion" | "jump" | "terminator" | "continue";
-export type StoryServer_786 = StudioOption[];
+export type StoryServer_997 = null | StudioPageImage;
+export type StoryServer_1007 =
+  "completion" | "jump" | "terminator" | "continue";
+export type StoryServer_992 = StudioOption[];
 export type StoryServer_410 =
   null | string | number | false | true | StoryServer_408 | StoryServer_409;
 export type StoryServer_408 = StoryServer_410[];
 export type StoryServer_406 = PlayerLayout[];
-export type StoryServer_713 = StudioContent[];
-export type StoryServer_808 = "node" | "record";
-export type StoryServer_803 = StudioReference[];
-export type StoryServer_814 = TruthFact | NumericFact | ListFact | TextFact;
-export type StoryServer_816 = null | false | true;
-export type StoryServer_823 = "user" | "system";
-export type StoryServer_828 = "avatar-name" | string;
-export type StoryServer_831 = NumericBenchmark[];
-export type StoryServer_833 = null | string | StoryServer_136;
-export type StoryServer_834 = FactOption[];
-export type StoryServer_815 = StoryServer_814[];
-export type StoryServer_852 =
+export type StoryServer_919 = StudioContent[];
+export type StoryServer_1014 = "node" | "record";
+export type StoryServer_1009 = StudioReference[];
+export type StoryServer_1020 = TruthFact | NumericFact | ListFact | TextFact;
+export type StoryServer_1022 = null | false | true;
+export type StoryServer_1029 = "user" | "system";
+export type StoryServer_1034 = "avatar-name" | string;
+export type StoryServer_1037 = NumericBenchmark[];
+export type StoryServer_1039 = null | string | StoryServer_136;
+export type StoryServer_1040 = FactOption[];
+export type StoryServer_1021 = StoryServer_1020[];
+export type StoryServer_1058 =
   | "conversation"
   | "story"
   | "fact"
@@ -719,10 +726,10 @@ export type StoryServer_852 =
   | "image"
   | "place"
   | "state";
-export type StoryServer_863 =
+export type StoryServer_1069 =
   "branch" | "group" | "collection" | "root" | "sequence" | "stage";
-export type StoryServer_838 = ContainmentNode[];
-export type StoryServer_874 =
+export type StoryServer_1044 = ContainmentNode[];
+export type StoryServer_1080 =
   | "conversation"
   | "fact"
   | "node"
@@ -733,13 +740,13 @@ export type StoryServer_874 =
   | "state_item"
   | "state_option"
   | "state_rule";
-export type StoryServer_879 = "member" | "payload";
-export type StoryServer_865 = ContainmentRecord[];
-export type StoryServer_902 =
+export type StoryServer_1085 = "member" | "payload";
+export type StoryServer_1071 = ContainmentRecord[];
+export type StoryServer_1108 =
   "jump" | "branch" | "group" | "requirement" | "update" | "stage" | "stop";
-export type StoryServer_881 = StateItemPayload[];
-export type StoryServer_904 = StateBranchOption[];
-export type StoryServer_905 = true;
+export type StoryServer_1087 = StateItemPayload[];
+export type StoryServer_1110 = StateBranchOption[];
+export type StoryServer_1111 = true;
 export type StoryServer_249 = "circle" | "oval" | "smile";
 export type StoryServer_254 = "none" | "round" | "square";
 export type StoryServer_265 =
@@ -747,27 +754,27 @@ export type StoryServer_265 =
 export type StoryServer_270 = "smile" | "laugh" | "peace";
 export type StoryServer_275 = "round" | "short" | "long";
 export type StoryServer_280 = "short" | "hoody" | "polo";
-export type StoryServer_914 = BiographyField[];
-export type StoryServer_915 = "upload" | "avatar" | "none";
-export type StoryServer_922 = "avatar" | "generic" | "standard";
-export type StoryServer_907 = StoryPerson[];
-export type StoryServer_925 = number[];
-export type StoryServer_926 = StoryServer_925[];
-export type StoryServer_927 = "indefinite" | "point" | "area";
-export type StoryServer_924 = StoryPlace[];
-export type StoryServer_937 = "jump" | "statements" | "decision" | "terminal";
-export type StoryServer_938 = Statement[];
-export type StoryServer_929 = Conversation[];
-export type StoryServer_941 = "actions";
-export type StoryServer_943 = CarryingCapacity[];
-export type StoryServer_946 = ItemInstance[];
-export type StoryServer_949 = ItemType[];
-export type StoryServer_956 = SellingProfile[];
-export type StoryServer_953 = RoleSelling[];
-export type StoryServer_958 = StoryShop[];
-export type StoryServer_1120 =
-  | "story"
+export type StoryServer_1120 = BiographyField[];
+export type StoryServer_1121 = "upload" | "avatar" | "none";
+export type StoryServer_1128 = "avatar" | "generic" | "standard";
+export type StoryServer_1113 = StoryPerson[];
+export type StoryServer_1131 = number[];
+export type StoryServer_1132 = StoryServer_1131[];
+export type StoryServer_1133 = "indefinite" | "point" | "area";
+export type StoryServer_1130 = StoryPlace[];
+export type StoryServer_1143 = "jump" | "statements" | "decision" | "terminal";
+export type StoryServer_1144 = Statement[];
+export type StoryServer_1135 = Conversation[];
+export type StoryServer_1146 = "actions";
+export type StoryServer_1148 = CarryingCapacity[];
+export type StoryServer_1151 = ItemInstance[];
+export type StoryServer_1154 = ItemType[];
+export type StoryServer_1161 = SellingProfile[];
+export type StoryServer_1158 = RoleSelling[];
+export type StoryServer_1163 = StoryShop[];
+export type StoryServer_1322 =
   | "actions"
+  | "story"
   | "containment_nodes"
   | "containment_records"
   | "contents"
@@ -786,13 +793,13 @@ export type StoryServer_1120 =
   | "shops"
   | "carrying_capacities"
   | "role_selling";
-export type StoryServer_1053 = StudioResource[];
+export type StoryServer_1255 = StudioResource[];
 export type StoryServerStoriesControllerImageResponse = ArrayBuffer;
-export type StoryServer_1827 =
+export type StoryServer_2019 =
   | "page"
+  | "actions"
   | "place"
   | "state"
-  | "actions"
   | "facts"
   | "people"
   | "places"
@@ -802,7 +809,7 @@ export type StoryServer_1827 =
   | "catalog"
   | "images";
 export type StoryServerStoriesControllerInitializeResponse =
-  StoryServer_1874 | StoryServer_1875;
+  StoryServer_2066 | StoryServer_2067;
 export type StoryServer_201 = PlayerInventoryItem[];
 export type StoryServer_204 = StoryServer_203[];
 export type StoryServer_227 =
@@ -831,8 +838,9 @@ export type StoryServer_383 =
 export type StoryServer_392 = ContentUnit[];
 export type StoryServer_416 = HistoryEntry[];
 export type StoryServerReaderControllerImageResponse = ArrayBuffer;
-export type StoryServer_2893 = null | StoryServer_2768;
-export type StoryServer_2934 = StoryServer_2893[];
+export type StoryServer_2999 = null | StoryServer_2947;
+export type StoryServer_3040 = StoryServer_2999[];
+export type StoryServer_3130 = AuthorTokenSummary[];
 
 export interface ServerSessionControllerCommandRequest {
   path: {
@@ -5599,21 +5607,23 @@ export interface ServerImageRecordsControllerReleaseResponse {
 }
 export interface StoryServerStoriesControllerSessionRequest {}
 export interface StoryServerStoriesControllerSessionResponse {
-  user: StoryUser;
+  user: StoryServer_782;
   [k: string]: unknown;
 }
-export interface StoryUser {
+export interface StoryServer_782 {
   actions: StoryServer_136;
+  token_id?: StoryServer_91;
+  token_story_id?: StoryServer_91;
   id: string;
   name: string;
   [k: string]: unknown;
 }
 export interface StoryServerStoriesControllerListRequest {}
 export interface StoryServerStoriesControllerListResponse {
-  stories: StoryServer_634;
+  stories: StoryServer_831;
   [k: string]: unknown;
 }
-export interface StoryServer_633 {
+export interface StoryServer_830 {
   id: string;
   title: string;
   [k: string]: unknown;
@@ -5631,8 +5641,8 @@ export interface StoryServerStoriesControllerCreateRequest {
     [k: string]: unknown;
   };
 }
-export interface StoryServer_685 {
-  story: StoryServer_689;
+export interface StoryServer_891 {
+  story: StoryServer_895;
   /**
    * Unconstrained at the TypeScript boundary; see runtime validation in this operation’s contract trace.
    */
@@ -5641,7 +5651,7 @@ export interface StoryServer_685 {
   };
   [k: string]: unknown;
 }
-export interface StoryServer_689 {
+export interface StoryServer_895 {
   /**
    * Unconstrained at the TypeScript boundary; see runtime validation in this operation’s contract trace.
    */
@@ -5651,7 +5661,7 @@ export interface StoryServer_689 {
   title: string;
   [k: string]: unknown;
 }
-export interface StoryServer_686 {
+export interface StoryServer_892 {
   document: StoryDocument;
   /**
    * Unconstrained at the TypeScript boundary; see runtime validation in this operation’s contract trace.
@@ -5662,49 +5672,49 @@ export interface StoryServer_686 {
   [k: string]: unknown;
 }
 export interface StoryDocument {
-  actions?: StoryServer_691;
+  actions?: StoryServer_897;
   default_styles?: Partial6;
-  image_catalog?: StoryServer_708;
-  containment_version: 3;
-  contents: StoryServer_713;
-  references: StoryServer_803;
+  image_catalog?: StoryServer_914;
+  containment_version: 5;
+  contents: StoryServer_919;
+  references: StoryServer_1009;
   revision: number;
   root_node_id: string;
-  schema_version: 3;
+  schema_version: 5;
   story_id: string;
   story_name: string;
   story_title: string;
-  facts: StoryServer_815;
-  containment_nodes: StoryServer_838;
-  containment_records: StoryServer_865;
-  state_items: StoryServer_881;
-  state_options: StoryServer_904;
-  state_rules: StoryServer_745;
-  state_initialized?: StoryServer_905;
-  people: StoryServer_907;
-  places: StoryServer_924;
+  facts: StoryServer_1021;
+  containment_nodes: StoryServer_1044;
+  containment_records: StoryServer_1071;
+  state_items: StoryServer_1087;
+  state_options: StoryServer_1110;
+  state_rules: StoryServer_951;
+  state_initialized?: StoryServer_1111;
+  people: StoryServer_1113;
+  places: StoryServer_1130;
   conversation_root_id?: StoryServer_91;
-  conversations: StoryServer_929;
-  inventory_control?: StoryServer_941;
-  carrying_capacities?: StoryServer_943;
-  item_instances?: StoryServer_946;
-  item_types?: StoryServer_949;
-  role_selling?: StoryServer_953;
-  shops?: StoryServer_958;
+  conversations: StoryServer_1135;
+  inventory_control?: StoryServer_1146;
+  carrying_capacities?: StoryServer_1148;
+  item_instances?: StoryServer_1151;
+  item_types?: StoryServer_1154;
+  role_selling?: StoryServer_1158;
+  shops?: StoryServer_1163;
   [k: string]: unknown;
 }
 export interface Action {
   id: string;
   name: string;
-  output_type: StoryServer_699;
-  parameters?: StoryServer_701;
+  output_type: StoryServer_905;
+  parameters?: StoryServer_907;
   script: string;
   title: string;
   [k: string]: unknown;
 }
 export interface Parameter {
   name: string;
-  type: StoryServer_706;
+  type: StoryServer_912;
   [k: string]: unknown;
 }
 export interface Partial6 {
@@ -5743,22 +5753,22 @@ export interface StudioCatalogImage {
   [k: string]: unknown;
 }
 export interface StudioContent {
-  branch_predicate?: StoryServer_719;
+  branch_predicate?: StoryServer_925;
   inventory_test?: InventoryTest;
   action_id?: StoryServer_91;
   conversation_id?: StoryServer_91;
   fact_id?: StoryServer_91;
-  mode?: StoryServer_743;
-  rules?: StoryServer_745;
+  mode?: StoryServer_949;
+  rules?: StoryServer_951;
   continue?: StoryServer_128;
   description: string;
   id: string;
-  kind: StoryServer_784;
+  kind: StoryServer_990;
   name: string;
   title: string;
-  options: StoryServer_786;
+  options: StoryServer_992;
   character_ids?: StoryServer_136;
-  page_image?: StoryServer_791;
+  page_image?: StoryServer_997;
   page_text?: StoryServer_91;
   page_document?: StoryServer_91;
   fonts?: PlayerFonts;
@@ -5766,32 +5776,32 @@ export interface StudioContent {
   reference_id?: StoryServer_91;
   [k: string]: unknown;
 }
-export interface StoryServer_714 {
+export interface StoryServer_920 {
   fact_id: string;
   kind: "fact";
   [k: string]: unknown;
 }
-export interface StoryServer_715 {
+export interface StoryServer_921 {
   action_id: string;
   arguments: StoryServer_136;
   kind: "action";
   [k: string]: unknown;
 }
-export interface StoryServer_716 {
+export interface StoryServer_922 {
   kind: "equation";
-  output_type: StoryServer_726;
+  output_type: StoryServer_932;
   source: string;
   [k: string]: unknown;
 }
-export interface StoryServer_717 {
+export interface StoryServer_923 {
   kind: "options";
   [k: string]: unknown;
 }
 export interface InventoryTest {
   item_type_id: string;
-  mode: StoryServer_735;
+  mode: StoryServer_941;
   owner_id: string;
-  requirements: StoryServer_737;
+  requirements: StoryServer_943;
   [k: string]: unknown;
 }
 export interface InventoryRequirement {
@@ -5801,33 +5811,33 @@ export interface InventoryRequirement {
   [k: string]: unknown;
 }
 export interface StateRule {
-  expressions?: StoryServer_748;
+  expressions?: StoryServer_954;
   fact_id: string;
   id: string;
-  value: StoryServer_765;
+  value: StoryServer_971;
   [k: string]: unknown;
 }
 export interface FactExpression {
   id: string;
-  predicate: StoryServer_762;
-  upper?: StoryServer_763;
-  value: StoryServer_764;
+  predicate: StoryServer_968;
+  upper?: StoryServer_969;
+  value: StoryServer_970;
   [k: string]: unknown;
 }
 export interface StudioOption {
   branch_condition?: BranchCondition;
   inventory_quantity?: StoryServer_122;
   inventory_result?: StoryServer_128;
-  image?: StoryServer_791;
+  image?: StoryServer_997;
   fact_id?: StoryServer_91;
   conversation_id?: StoryServer_91;
   conversation_target_id?: StoryServer_91;
   statement?: Statement;
-  expressions?: StoryServer_748;
+  expressions?: StoryServer_954;
   description: string;
   id: string;
   label: string;
-  outcome: StoryServer_801;
+  outcome: StoryServer_1007;
   reference_id?: StoryServer_91;
   [k: string]: unknown;
 }
@@ -5880,15 +5890,15 @@ export interface StoryServer_409 {
 export interface StudioReference {
   id: string;
   target_id: string;
-  target_type: StoryServer_808;
+  target_type: StoryServer_1014;
   [k: string]: unknown;
 }
 export interface TruthFact {
-  default_value: StoryServer_816;
+  default_value: StoryServer_1022;
   kind: "boolean";
   show_in_summary?: StoryServer_128;
-  source?: StoryServer_823;
-  system_key?: StoryServer_828;
+  source?: StoryServer_1029;
+  system_key?: StoryServer_1034;
   code?: StoryServer_91;
   can_be_unset: boolean;
   description: string;
@@ -5898,14 +5908,14 @@ export interface TruthFact {
   [k: string]: unknown;
 }
 export interface NumericFact {
-  benchmarks?: StoryServer_831;
+  benchmarks?: StoryServer_1037;
   default_value: StoryServer_89;
   kind: "numeric";
   maximum: StoryServer_89;
   minimum: StoryServer_89;
   show_in_summary?: StoryServer_128;
-  source?: StoryServer_823;
-  system_key?: StoryServer_828;
+  source?: StoryServer_1029;
+  system_key?: StoryServer_1034;
   code?: StoryServer_91;
   can_be_unset: boolean;
   description: string;
@@ -5921,13 +5931,13 @@ export interface NumericBenchmark {
   [k: string]: unknown;
 }
 export interface ListFact {
-  default_value: StoryServer_833;
+  default_value: StoryServer_1039;
   kind: "list";
   multiple_values_allowed: boolean;
-  options: StoryServer_834;
+  options: StoryServer_1040;
   show_in_summary?: StoryServer_128;
-  source?: StoryServer_823;
-  system_key?: StoryServer_828;
+  source?: StoryServer_1029;
+  system_key?: StoryServer_1034;
   code?: StoryServer_91;
   can_be_unset: boolean;
   description: string;
@@ -5945,8 +5955,8 @@ export interface TextFact {
   default_value: StoryServer_135;
   kind: "text";
   show_in_summary?: StoryServer_128;
-  source?: StoryServer_823;
-  system_key?: StoryServer_828;
+  source?: StoryServer_1029;
+  system_key?: StoryServer_1034;
   code?: StoryServer_91;
   can_be_unset: boolean;
   description: string;
@@ -5956,10 +5966,10 @@ export interface TextFact {
   [k: string]: unknown;
 }
 export interface ContainmentNode {
-  content_type: StoryServer_852;
+  content_type: StoryServer_1058;
   description: string;
   id: string;
-  kind: StoryServer_863;
+  kind: StoryServer_1069;
   name: string;
   story_id: string;
   title: string;
@@ -5970,24 +5980,24 @@ export interface ContainmentRecord {
   node_id: string;
   position: number;
   record_id: string;
-  record_type: StoryServer_874;
-  role: StoryServer_879;
+  record_type: StoryServer_1080;
+  role: StoryServer_1085;
   story_id: string;
   [k: string]: unknown;
 }
 export interface StateItemPayload {
-  branch_predicate?: StoryServer_719;
+  branch_predicate?: StoryServer_925;
   fact_id?: StoryServer_91;
   id: string;
-  kind: StoryServer_902;
-  mode?: StoryServer_743;
+  kind: StoryServer_1108;
+  mode?: StoryServer_949;
   target_flow_id?: StoryServer_91;
   [k: string]: unknown;
 }
 export interface StateBranchOption {
   branch_condition?: BranchCondition;
   fact_id?: StoryServer_91;
-  expressions?: StoryServer_748;
+  expressions?: StoryServer_954;
   description: string;
   id: string;
   target_flow_id: string;
@@ -5996,16 +6006,16 @@ export interface StateBranchOption {
 }
 export interface StoryPerson {
   avatar_relationship?: RelationshipSettings;
-  relationships?: StoryServer_912ByKey;
+  relationships?: StoryServer_1118ByKey;
   code?: StoryServer_91;
   avatar: PersonAvatar;
-  biography: StoryServer_914;
+  biography: StoryServer_1120;
   description: string;
   display_name: string;
   id: string;
   image_data: string;
-  image_source: StoryServer_915;
-  mode: StoryServer_922;
+  image_source: StoryServer_1121;
+  mode: StoryServer_1128;
   name: string;
   regard: number;
   title: string;
@@ -6019,7 +6029,7 @@ export interface RelationshipSettings {
   minimum: number;
   [k: string]: unknown;
 }
-export interface StoryServer_912ByKey {
+export interface StoryServer_1118ByKey {
   [k: string]: RelationshipSettings;
 }
 export interface PersonAvatar {
@@ -6046,12 +6056,12 @@ export interface StoryPlace {
   address: string;
   board_ids: StoryServer_136;
   content_ids: StoryServer_136;
-  coordinates: StoryServer_926;
+  coordinates: StoryServer_1132;
   description: string;
   id: string;
   images: StoryServer_136;
-  kind: StoryServer_927;
-  map_coordinates: StoryServer_926;
+  kind: StoryServer_1133;
+  map_coordinates: StoryServer_1132;
   map_image: string;
   name: string;
   parent_id: string;
@@ -6062,10 +6072,10 @@ export interface StoryPlace {
 export interface Conversation {
   fonts?: PlayerFonts;
   content_id?: StoryServer_91;
-  kind?: StoryServer_937;
+  kind?: StoryServer_1143;
   target_id?: StoryServer_91;
   id: string;
-  statements: StoryServer_938;
+  statements: StoryServer_1144;
   title: string;
   [k: string]: unknown;
 }
@@ -6099,7 +6109,7 @@ export interface ItemType {
 export interface RoleSelling {
   buy_enabled: boolean;
   person_id: StoryServer_135;
-  profiles: StoryServer_956;
+  profiles: StoryServer_1161;
   sell_enabled: boolean;
   shop_id: StoryServer_135;
   trade_cutoff: StoryServer_89;
@@ -6171,7 +6181,7 @@ export interface StoryServerStoriesControllerEditResponse {
   actor_id: string;
   story_id: string;
   deleted_ids: StoryServer_136;
-  resources: StoryServer_1053;
+  resources: StoryServer_1255;
   revision: number;
   [k: string]: unknown;
 }
@@ -6182,7 +6192,7 @@ export interface StudioResource {
   data: Record<string, unknown>;
   id: string;
   resource_id: string;
-  resource_type: StoryServer_1120;
+  resource_type: StoryServer_1322;
   revision: number;
   [k: string]: unknown;
 }
@@ -6226,14 +6236,14 @@ export interface StoryServerStoriesControllerQueryRequest {
 export interface StoryServerStoriesControllerQueryResponse {
   actor_id: string;
   story_id: string;
-  resources: StoryServer_1053;
+  resources: StoryServer_1255;
   revision: number;
   query: StudioQuery;
   complete_nodes: StoryServer_136;
   [k: string]: unknown;
 }
 export interface StudioQuery {
-  route: StoryServer_1827;
+  route: StoryServer_2019;
   node_id?: StoryServer_91;
   record_id?: StoryServer_91;
   [k: string]: unknown;
@@ -6270,11 +6280,11 @@ export interface StoryServerStoriesControllerInitializeRequest {
     id: string;
   };
 }
-export interface StoryServer_1874 {
+export interface StoryServer_2066 {
   document: StoryDocument;
   [k: string]: unknown;
 }
-export interface StoryServer_1875 {
+export interface StoryServer_2067 {
   document: StoryDocument;
   revision: number;
   [k: string]: unknown;
@@ -6550,10 +6560,10 @@ export interface StoryServerReaderControllerSessionRequest {
   };
 }
 export interface StoryServerReaderControllerSessionResponse {
-  user: StoryServer_2427;
+  user: StoryServer_2610;
   [k: string]: unknown;
 }
-export interface StoryServer_2427 {
+export interface StoryServer_2610 {
   id: string;
   [k: string]: unknown;
 }
@@ -6693,10 +6703,10 @@ export interface StoryServerReaderControllerImageRequest {
 export interface StoryServerCollectionControllerOpalfernRequest {}
 export interface StoryServerCollectionControllerOpalfernResponse {
   intro_story_id: string;
-  stories: StoryServer_2934;
+  stories: StoryServer_3040;
   [k: string]: unknown;
 }
-export interface StoryServer_2768 {
+export interface StoryServer_2947 {
   id: string;
   title: string;
   [k: string]: unknown;
@@ -6778,5 +6788,52 @@ export interface StoryServerDeliveryControllerReadResponse {
   edition_id: string;
   story_id: string;
   title: string;
+  [k: string]: unknown;
+}
+export interface StoryServerAuthorTokensControllerListRequest {
+  path: {
+    story_id: string;
+  };
+}
+export interface StoryServerAuthorTokensControllerListResponse {
+  tokens: StoryServer_3130;
+  [k: string]: unknown;
+}
+export interface AuthorTokenSummary {
+  created_at: string;
+  expires_at: string;
+  id: string;
+  label: string;
+  [k: string]: unknown;
+}
+export interface StoryServerAuthorTokensControllerCreateRequest {
+  path: {
+    story_id: string;
+  };
+  body: {
+    hours: 1 | 8 | 24;
+    /**
+     * Trimmed label must contain 1–100 characters.
+     */
+    label: string;
+    [k: string]: unknown;
+  };
+}
+export interface StoryServerAuthorTokensControllerCreateResponse {
+  created_at: string;
+  expires_at: string;
+  id: string;
+  label: string;
+  token: string;
+  [k: string]: unknown;
+}
+export interface StoryServerAuthorTokensControllerRevokeRequest {
+  path: {
+    story_id: string;
+    token_id: string;
+  };
+}
+export interface StoryServerAuthorTokensControllerRevokeResponse {
+  tokens: StoryServer_3130;
   [k: string]: unknown;
 }

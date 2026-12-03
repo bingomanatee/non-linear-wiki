@@ -166,6 +166,11 @@ export function contracts(data) {
       { additionalProperties: false },
     ),
     server_TypographyController_update: named('StoryTypography'),
+    'story-server_AuthorTokensController_create': object({
+      hours: { type: 'integer', enum: [1, 8, 24] },
+      label: string({ pattern: '\\S', description:
+        'Trimmed label must contain 1–100 characters.' }),
+    }),
     'story-server_StoriesController_create': object(
       {
         actor_id: uuid,

@@ -2381,7 +2381,7 @@ Source: `apps/story-server/src/stories/StoriesController.ts:50`.
 
 ## main source profile
 
-Pinned source: `cf9250e2cc63ed4ca5acb858eaea0891ae34a182`.
+Pinned source: `ba4b9b0a848b721283f48c514d67d3c7182f7d26`.
 
 ### GET `/studio-api/session`
 
@@ -2395,7 +2395,7 @@ Signed-in story-service session and story authorization.
 export interface StoryServerStoriesControllerSessionRequest {}
 
 export interface StoryServerStoriesControllerSessionResponse {
-  user: StoryUser;
+  user: StoryServer_782;
   [k: string]: unknown;
 }
 ```
@@ -2441,6 +2441,9 @@ Default success status: `200`. See the shared HTTP rules for response headers an
 <details>
 <summary>Validation, access, and error rules</summary>
 
+- When `context.authorization !== undefined`: `fail("401", "errors.invalid")`; `fail("401", "errors.invalid")`
+- When `!match`: `fail("401", "errors.invalid")`
+- When `!user`: `fail("401", "errors.invalid")`
 - When `context.origin && !this.config.origins.includes(context.origin)`: `fail("403", "forbidden")`
 
 </details>
@@ -2462,7 +2465,7 @@ Signed-in story-service session and story authorization.
 export interface StoryServerStoriesControllerListRequest {}
 
 export interface StoryServerStoriesControllerListResponse {
-  stories: StoryServer_634;
+  stories: StoryServer_831;
   [k: string]: unknown;
 }
 ```
@@ -2504,6 +2507,9 @@ Default success status: `200`. See the shared HTTP rules for response headers an
 <details>
 <summary>Validation, access, and error rules</summary>
 
+- When `context.authorization !== undefined`: `fail("401", "errors.invalid")`; `fail("401", "errors.invalid")`
+- When `!match`: `fail("401", "errors.invalid")`
+- When `!user`: `fail("401", "errors.invalid")`
 - When `context.origin && !this.config.origins.includes(context.origin)`: `fail("403", "forbidden")`
 
 </details>
@@ -2537,7 +2543,7 @@ export interface StoryServerStoriesControllerCreateRequest {
 }
 
 export type StoryServerStoriesControllerCreateResponse =
-  StoryServer_685 | StoryServer_686;
+  StoryServer_891 | StoryServer_892;
 ```
 
 Shared native models are defined in the [downloadable TypeScript declarations](/specifications/http-main.d.ts).
@@ -2641,12 +2647,12 @@ Shared native models are defined in the [downloadable TypeScript declarations](/
         "places": [],
         "references": [],
         "revision": 1,
-        "schema_version": 3,
+        "schema_version": 5,
         "story_id": "00000000-0000-4000-8000-000000000001",
         "story_name": "a_taste_for_danger",
         "story_title": "A Taste for Danger",
         "containment_records": [],
-        "containment_version": 3,
+        "containment_version": 5,
         "root_node_id": "99af1a80-653c-5b35-b158-183e150304da",
         "state_items": [],
         "state_options": [],
@@ -2675,12 +2681,16 @@ Default success status: `201`. See the shared HTTP rules for response headers an
 <details>
 <summary>Validation, access, and error rules</summary>
 
+- When `user.token_story_id`: `fail("403", "forbidden")`
 - When `!user.actions.includes('story_edit_own') && !user.actions.includes('story_edit_any')`: `fail("403", "forbidden")`
 - When `input.actor_id && input.actor_id !== user.id`: `fail("403", "actor_changed")`
 - When `await this.repositories.admin.get_edition(id)`: `fail("403", "forbidden")`
 - When `typeof input.title !== 'string' || !input.title.trim()`: `fail("422", "title_required")`
 - When `existing && existing.creator_id !== user.id`: `fail("403", "forbidden")`
 - When `existing && input.create_only === true`: `fail("409", "content_conflict")`
+- When `context.authorization !== undefined`: `fail("401", "errors.invalid")`; `fail("401", "errors.invalid")`
+- When `!match`: `fail("401", "errors.invalid")`
+- When `!user`: `fail("401", "errors.invalid")`
 - When `context.origin && !this.config.origins.includes(context.origin)`: `fail("403", "forbidden")`
 - When `!value || typeof value !== 'object' || Array.isArray(value)`: `fail("422", "invalid_document")`
 
@@ -2750,7 +2760,7 @@ export interface StoryServerStoriesControllerEditResponse {
   actor_id: string;
   story_id: string;
   deleted_ids: StoryServer_136;
-  resources: StoryServer_1053;
+  resources: StoryServer_1255;
   revision: number;
   [k: string]: unknown;
 }
@@ -2817,6 +2827,9 @@ Default success status: `201`. See the shared HTTP rules for response headers an
 - When `input.actor_id && input.actor_id !== user.id`: `fail("403", "actor_changed")`
 - When `!Number.isSafeInteger(input.base_revision) || Number(input.base_revision) < 1 || !Array.isArray(input.changes) || input.changes.length > 10000 || typeof input.idempotency_key !== 'string' || !input.idempotency_key || input.idempotency_key.length > 128`: `fail("422", "invalid_resource_edit")`
 - When `!resource_types.includes(change.resource_type as never) || !['put', 'delete'].includes(String(change.operation)) || !Number.isSafeInteger(change.expected_revision) || Number(change.expected_revision) < 0 || change.set !== undefined && (!change.set || typeof change.set !== 'object' || Array.isArray(change.set)) || change.unset !== undefined && (!Array.isArray(change.unset) || !change.unset.every(key => typeof key === 'string'))`: `fail("422", "invalid_resource_edit")`
+- When `context.authorization !== undefined`: `fail("401", "errors.invalid")`; `fail("401", "errors.invalid")`
+- When `!match`: `fail("401", "errors.invalid")`
+- When `!user`: `fail("401", "errors.invalid")`
 - When `context.origin && !this.config.origins.includes(context.origin)`: `fail("403", "forbidden")`
 - When `!value || typeof value !== 'object' || Array.isArray(value)`: `fail("422", "invalid_document")`
 
@@ -2905,6 +2918,9 @@ Default success status: `200`. See the shared HTTP rules for response headers an
 - When `input.type === 'inline' && (typeof input.path !== 'string' || !/^\d+(?:\.\d+){0,63}$/.test(input.path))`: `fail("422", "invalid_image_query")`
 - When `!row`: `fail("404", "resource_missing")`
 - When `!match`: `fail("422", "invalid_image")`
+- When `context.authorization !== undefined`: `fail("401", "errors.invalid")`; `fail("401", "errors.invalid")`
+- When `!match`: `fail("401", "errors.invalid")`
+- When `!user`: `fail("401", "errors.invalid")`
 - When `context.origin && !this.config.origins.includes(context.origin)`: `fail("403", "forbidden")`
 - When `!value || typeof value !== 'object' || Array.isArray(value)`: `fail("422", "invalid_document")`
 
@@ -2950,7 +2966,7 @@ export interface StoryServerStoriesControllerQueryRequest {
 export interface StoryServerStoriesControllerQueryResponse {
   actor_id: string;
   story_id: string;
-  resources: StoryServer_1053;
+  resources: StoryServer_1255;
   revision: number;
   query: StudioQuery;
   complete_nodes: StoryServer_136;
@@ -3026,6 +3042,9 @@ Default success status: `200`. See the shared HTTP rules for response headers an
 - When `!studio_routes.includes(input.route as StudioRoute)`: `fail("422", "invalid_resource_query")`
 - When `['page', 'place'].includes(route) && !record_id`: `fail("422", "resource_id_required")`
 - When `!result`: `fail("404", "content_missing")`
+- When `context.authorization !== undefined`: `fail("401", "errors.invalid")`; `fail("401", "errors.invalid")`
+- When `!match`: `fail("401", "errors.invalid")`
+- When `!user`: `fail("401", "errors.invalid")`
 - When `context.origin && !this.config.origins.includes(context.origin)`: `fail("403", "forbidden")`
 - When `!value || typeof value !== 'object' || Array.isArray(value)`: `fail("422", "invalid_document")`
 
@@ -3156,12 +3175,12 @@ Shared native models are defined in the [downloadable TypeScript declarations](/
         "places": [],
         "references": [],
         "revision": 1,
-        "schema_version": 3,
+        "schema_version": 5,
         "story_id": "00000000-0000-4000-8000-000000000001",
         "story_name": "a_taste_for_danger",
         "story_title": "A Taste for Danger",
         "containment_records": [],
-        "containment_version": 3,
+        "containment_version": 5,
         "root_node_id": "99af1a80-653c-5b35-b158-183e150304da",
         "state_items": [],
         "state_options": [],
@@ -3193,6 +3212,9 @@ Default success status: `200`. See the shared HTTP rules for response headers an
 <summary>Validation, access, and error rules</summary>
 
 - When `!document`: `fail("404", "content_missing")`
+- When `context.authorization !== undefined`: `fail("401", "errors.invalid")`; `fail("401", "errors.invalid")`
+- When `!match`: `fail("401", "errors.invalid")`
+- When `!user`: `fail("401", "errors.invalid")`
 - When `context.origin && !this.config.origins.includes(context.origin)`: `fail("403", "forbidden")`
 
 </details>
@@ -3218,7 +3240,7 @@ export interface StoryServerStoriesControllerInitializeRequest {
 }
 
 export type StoryServerStoriesControllerInitializeResponse =
-  StoryServer_1874 | StoryServer_1875;
+  StoryServer_2066 | StoryServer_2067;
 ```
 
 Shared native models are defined in the [downloadable TypeScript declarations](/specifications/http-main.d.ts).
@@ -3318,12 +3340,12 @@ Shared native models are defined in the [downloadable TypeScript declarations](/
         "places": [],
         "references": [],
         "revision": 1,
-        "schema_version": 3,
+        "schema_version": 5,
         "story_id": "00000000-0000-4000-8000-000000000001",
         "story_name": "a_taste_for_danger",
         "story_title": "A Taste for Danger",
         "containment_records": [],
-        "containment_version": 3,
+        "containment_version": 5,
         "root_node_id": "99af1a80-653c-5b35-b158-183e150304da",
         "state_items": [],
         "state_options": [],
@@ -3354,6 +3376,9 @@ Default success status: `200`. See the shared HTTP rules for response headers an
 <details>
 <summary>Validation, access, and error rules</summary>
 
+- When `context.authorization !== undefined`: `fail("401", "errors.invalid")`; `fail("401", "errors.invalid")`
+- When `!match`: `fail("401", "errors.invalid")`
+- When `!user`: `fail("401", "errors.invalid")`
 - When `context.origin && !this.config.origins.includes(context.origin)`: `fail("403", "forbidden")`
 
 </details>
@@ -3487,12 +3512,12 @@ Shared native models are defined in the [downloadable TypeScript declarations](/
         "places": [],
         "references": [],
         "revision": 1,
-        "schema_version": 3,
+        "schema_version": 5,
         "story_id": "00000000-0000-4000-8000-000000000001",
         "story_name": "a_taste_for_danger",
         "story_title": "A Taste for Danger",
         "containment_records": [],
-        "containment_version": 3,
+        "containment_version": 5,
         "root_node_id": "99af1a80-653c-5b35-b158-183e150304da",
         "state_items": [],
         "state_options": [],
@@ -3588,12 +3613,12 @@ Shared native models are defined in the [downloadable TypeScript declarations](/
         "places": [],
         "references": [],
         "revision": 2,
-        "schema_version": 3,
+        "schema_version": 5,
         "story_id": "00000000-0000-4000-8000-000000000001",
         "story_name": "a_taste_for_danger",
         "story_title": "A Taste for Danger",
         "containment_records": [],
-        "containment_version": 3,
+        "containment_version": 5,
         "root_node_id": "99af1a80-653c-5b35-b158-183e150304da",
         "state_items": [],
         "state_options": [],
@@ -3626,6 +3651,9 @@ Default success status: `200`. See the shared HTTP rules for response headers an
 
 - When `input.actor_id && input.actor_id !== user.id`: `fail("403", "actor_changed")`
 - When `!Number.isSafeInteger(input.base_revision) || Number(input.base_revision) < 1`: `fail("422", "revision_required")`
+- When `context.authorization !== undefined`: `fail("401", "errors.invalid")`; `fail("401", "errors.invalid")`
+- When `!match`: `fail("401", "errors.invalid")`
+- When `!user`: `fail("401", "errors.invalid")`
 - When `context.origin && !this.config.origins.includes(context.origin)`: `fail("403", "forbidden")`
 - When `!value || typeof value !== 'object' || Array.isArray(value)`: `fail("422", "invalid_document")`
 

@@ -10,7 +10,7 @@ const resolved = {
 const common = {
   story_id,
   resolved_version: resolved,
-  schema_profile: 'studio-containment-v3',
+  schema_profile: 'studio-containment-v5',
 };
 const edition = {
   id: id(10),

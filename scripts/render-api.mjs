@@ -228,6 +228,7 @@ for (const [profile, data] of Object.entries(datasets)) {
         },
         'x-source': {
           commit: data.commit,
+          ...(data.working_tree ? { working_tree: true } : {}),
           file: operation.source,
           line: operation.line,
         },
@@ -284,12 +285,13 @@ for (const [profile, data] of Object.entries(datasets)) {
     openapi: '3.1.0',
     info: {
       title: 'Non Linear external HTTP API — ' + profile,
-      version: data.commit.slice(0, 12),
+      version: profile === 'main' ? '5.0.0' : data.commit.slice(0, 12),
       description:
         'Source-derived contracts, not an assertion that every ' +
         'source operation is deployed. See the versioning guide. No internal ' +
         'system endpoints or socket events are included.',
     },
+    'x-native-schema-version': profile === 'main' ? 5 : 2,
     servers: [{ url: 'https://api.nonlinearstory.com' }],
     paths,
     components: {
@@ -457,8 +459,7 @@ const intro =
   'system bridges,\n' +
   'and Socket.IO contracts are excluded. External clients need HTTP only.\n\n' +
   'The `compatible` profile records the older source baseline used by the\n' +
-  'hosted story protocol. `main` records current development ' +
-  'source. They are\n' +
+  'hosted protocol 2 model. `main` records the schema 5 source. They are\n' +
   '**not interchangeable schemas**; see [versioning](./versioning).\n\n' +
   '| Resource | Main operations | Compatible operations |\n' +
   '| --- | ---: | ---: |\n' +
@@ -470,7 +471,7 @@ const intro =
   '3.1](/specifications/http-compatible.openapi.json)\n' +
   '- [Access, media, and token ' +
   'extensions](/specifications/http-extensions.openapi.json)\n' +
-  '- [Proposed MCP tool schemas](/specifications/mcp-tools.json)\n\n' +
+  '- [MCP v5 tool schemas](/specifications/mcp-tools.json)\n\n' +
   'JSON Schema `$ref` values resolve within each OpenAPI file. ' +
   'Runtime validators\n' +
   'take precedence over permissive TypeScript shapes; cross-field ' +

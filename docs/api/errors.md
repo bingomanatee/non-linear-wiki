@@ -75,5 +75,6 @@ Correct validation errors without changing the author's unrelated content.
 Never use another person's cookie, a database writer, or a signing secret to
 work around a denied request.
 
-The proposed MCP has a separately specified [tool-error contract](./mcp).
-Those draft error codes are not advertised as current HTTP codes.
+The MCP has a separate [tool-error contract](./mcp): failed tool calls return
+`isError: true` with a JSON error payload in text content, without success
+`structuredContent`. Its application codes do not replace HTTP error codes.

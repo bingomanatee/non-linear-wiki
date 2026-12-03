@@ -75,7 +75,7 @@ Source: `apps/story-server/src/reader/CollectionController.ts:14`.
 
 ## main source profile
 
-Pinned source: `cf9250e2cc63ed4ca5acb858eaea0891ae34a182`.
+Pinned source: `ba4b9b0a848b721283f48c514d67d3c7182f7d26`.
 
 ### GET `/studio-api/public/collections/opalfern`
 
@@ -90,7 +90,7 @@ export interface StoryServerCollectionControllerOpalfernRequest {}
 
 export interface StoryServerCollectionControllerOpalfernResponse {
   intro_story_id: string;
-  stories: StoryServer_2934;
+  stories: StoryServer_3040;
   [k: string]: unknown;
 }
 ```

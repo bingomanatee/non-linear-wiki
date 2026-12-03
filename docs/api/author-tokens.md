@@ -1,12 +1,12 @@
 # Story author-token contract
 
-**Source status:** implemented and tested on feature commit
-`a769de45` (`codex/story-author-tokens`). Production deployment has not been
-verified in this documentation pass. These contracts must not be treated as
+**Source status:** implemented in the v5 source. The original feature
+checkpoint was `a769de45` (`codex/story-author-tokens`). Production deployment
+has not been verified in this documentation pass. These contracts must not be treated as
 available on a deployment until that rollout is confirmed. This is distinct
-from the unimplemented MCP/OAuth proposal.
+from confirming a particular external OAuth/MCP client connection.
 
-The story's Access form is the intended issuance surface. It offers a named,
+The story's Access form issues tokens. It offers a named,
 expiring token for that story, with a default lifetime of one hour. The owner
 can also choose eight or twenty-four hours and revoke a token. The secret is
 shown once. It is not a player credential or a schema-administration key.
@@ -139,4 +139,4 @@ form and revoking the old one; there is no refresh or lifetime-extension API.
 Source tests cover read/edit/readback, revision conflicts, wrong-story denial,
 expiry, revocation, ownership changes, suspended issuers, and blocked privileged
 operations. Those tests do not substitute for confirming deployment or a
-finished OAuth connection in ChatGPT.
+completed OAuth connection in a particular ChatGPT client.

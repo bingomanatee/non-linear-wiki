@@ -19,9 +19,9 @@ No story records, schemas, application code, or editions were changed.
   StoryAuth and the shared auth/session implementation in the compatible
   story-server source. Preview routes were reviewed against PlayerController
   and ReaderController. New development-only resource APIs were not advertised.
-- Author-token source is implemented on its separate feature branch; the wiki
-  distinguishes that contract from unverified production rollout. OAuth/MCP
-  integration is separately proposed.
+- Author tokens and the eight MCP core tools, including OAuth connection, are
+  implemented in schema 5 source. The wiki distinguishes that implementation
+  from unverified deployment and a particular external client connection.
   The docs do not invent token endpoints or instruct authors to use database
   writers, administrator cookies, or server signing secrets.
 - Principles articles are newly written practical advice. External references
@@ -56,6 +56,21 @@ proxy and relative browser examples. No credentials were used for this check.
 
 External-only HTTP source inventory is now covered by OpenAPI, TypeScript,
 and JSON examples. Current source and compatible source remain separate.
-The eight-tool MCP draft includes native-only writes and read-only previews;
+The eight-tool MCP v5 includes native-only writes and read-only previews;
 creation and movement remain separately marked recommendations. Internal
 system and Socket.IO APIs are excluded. See `api-contract-review.md`.
+
+## Version 5 alignment
+
+The new source snapshot, native document examples, TypeScript declarations and
+MCP profile use schema 5. Canonical schema 3 import changes version markers
+without replacing records or identities. Production v4 remains on its separate
+protocol 2 deployment and database; the compatible source and example models
+remain historical schema 2. No production or author content is edited by this
+documentation pass. The isolated new database is `nonlinear_v5_story`.
+
+Regenerated checks cover 132 current and 124 compatible HTTP operations, ten
+MCP input/output examples, and 22 declaration modules. Native Zod request
+checks pass for the 29 selected current-source operations. Tool failures use
+JSON text content with `isError: true`; only successful results use the tool's
+`structuredContent` schema.

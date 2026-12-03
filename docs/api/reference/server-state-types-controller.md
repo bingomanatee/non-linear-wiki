@@ -197,7 +197,7 @@ Source: `apps/server/src/stories/state/StateTypesController.ts:37`.
 
 ## main source profile
 
-Pinned source: `cf9250e2cc63ed4ca5acb858eaea0891ae34a182`.
+Pinned source: `ba4b9b0a848b721283f48c514d67d3c7182f7d26`.
 
 ### GET `/state-types`
 

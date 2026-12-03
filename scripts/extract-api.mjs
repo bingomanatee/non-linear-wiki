@@ -11,6 +11,13 @@ const commit = execFileSync('git', ['rev-parse', 'HEAD'], {
   cwd: root,
   encoding: 'utf8',
 }).trim();
+const source_branch = execFileSync('git', ['branch', '--show-current'], {
+  cwd: root, encoding: 'utf8',
+}).trim();
+const working_tree = Boolean(execFileSync('git', [
+  'status', '--porcelain', '--untracked-files=no', '--', '.',
+  ':(exclude,glob)**/deprecated/**', ':(exclude,glob)reference/**',
+], { cwd: root, encoding: 'utf8' }).trim());
 const operations = [];
 const schemas = {};
 const traces = {};
@@ -427,7 +434,8 @@ mkdirSync(dirname(output), { recursive: true });
 writeFileSync(
   output,
   JSON.stringify(
-    { commit, operations, schemas, traces, validators, models },
+    { commit, source_branch, working_tree, operations, schemas, traces,
+      validators, models },
     null,
     2,
   ) + '\n',

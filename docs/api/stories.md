@@ -67,6 +67,7 @@ silently overwrite another editor's work.
 
 ## Scope of this reference
 
-Resource-level edit/query routes present in newer development code are not
-listed as deployed APIs here. Story document schemas need a versioned contract
-before broad third-party authoring can be advertised. See [AI editors](./ai-editors).
+The schema 5 source has [resource-level queries and native patches](./resources)
+and the [bounded MCP v5](./mcp). The complete-document routes above remain
+separate interfaces. Source documentation does not establish deployment
+availability. See [AI editors](./ai-editors).
