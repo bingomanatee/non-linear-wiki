@@ -20,7 +20,22 @@ protocols; do not assume those are available on the hosted service.
 | Self-service author access tokens | Planned; not available yet |
 | Turnkey connection for arbitrary AI editors | Depends on author-token work |
 
-Use `https://nonlinearstory.com` as the origin for the paths in this reference.
+## API address
+
+The direct API base URL is **`https://api.nonlinearstory.com`**. Append the
+paths in this reference, for example:
+
+```text
+https://api.nonlinearstory.com/studio-api/session
+https://api.nonlinearstory.com/studio-api/stories/{story_id}
+```
+
+Studio uses the same paths through `https://nonlinearstory.com` so its browser
+requests remain on the signed-in site's origin. Relative `fetch` examples in
+this guide use that Studio context. External tools should use the direct API
+hostname with a supported credential; the hostname grants no access itself.
+An unauthenticated session request returns HTTP 401 on either hostname.
+
 Send JSON bodies as `Content-Type: application/json`. HTTP is documented here
 first; Studio also has a Socket.IO transport sharing authorization checks.
 

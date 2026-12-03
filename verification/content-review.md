@@ -42,3 +42,10 @@ an error screen as a successful preview illustration.
 VitePress is pinned to its stable 1.6.4 release and Vue to 3.5.46. Remaining
 npm advisories are in the build/development tool chain; no Node server or
 node_modules is deployed. The development server binds to loopback only.
+
+## Direct API hostname
+
+Verified HTTPS GET `/studio-api/session` on both `api.nonlinearstory.com`
+and `nonlinearstory.com`: both reject unauthenticated requests with HTTP 401.
+The API overview now distinguishes the direct host from Studio's same-origin
+proxy and relative browser examples. No credentials were used for this check.
