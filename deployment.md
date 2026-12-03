@@ -30,9 +30,10 @@ DNS records must remain unchanged.
 
 ## Rollback
 
-Retain the previous successful static archive. Redeploy it as a new manual
-release if needed; do not restore or migrate any database. Fix or revert source
-in Git separately so the next release remains reproducible.
+Rebuild the selected prior verified Git commit and redeploy its static output
+as a new manual release. Do not restore or migrate a database. Generated local
+deployment archives may be removed after live verification; source and release
+checks remain in Git.
 
 ## GitHub backup
 

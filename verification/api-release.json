@@ -1,0 +1,28 @@
+{
+  "source_commit": "0a7bf2f9bd726f242f7dad592ad17d5987f05aba",
+  "site": "https://wiki.nonlinearstory.com",
+  "hosting_status": "SUCCEED",
+  "archive_sha256": "683edebb0f5b4242aeddb168b365d1d9a126aecc73ec628fa7555333b636d1c4",
+  "files_verified": 293,
+  "github_checks": "success",
+  "external_http_operations": {
+    "main": 129,
+    "compatible": 124
+  },
+  "extension_operations": 7,
+  "proposed_mcp_tools": {
+    "core": 8,
+    "optional": 2
+  },
+  "typescript_declaration_modules": 22,
+  "native_request_examples_checked": 58,
+  "visual_checks": [
+    "desktop typed HTTP reference",
+    "corrected empty dictionary type",
+    "MCP TypeScript and JSON examples",
+    "390px navigation",
+    "search first result for update_blocks",
+    "published MCP code blocks"
+  ],
+  "runtime_changes": false
+}
