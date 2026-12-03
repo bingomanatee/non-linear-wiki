@@ -1,0 +1,84 @@
+@import url('/fonts/fonts.css');
+
+:root {
+  --vp-font-family-base: 'Source Sans 3', sans-serif;
+  --vp-c-brand-1: #2534d9;
+  --vp-c-brand-2: #1626be;
+  --vp-c-brand-3: #2534d9;
+  --vp-c-brand-soft: #e9edff;
+  --vp-c-bg: #fcfcfd;
+  --vp-c-bg-alt: #f0f1f5;
+  --vp-c-text-1: #17222b;
+  --vp-nav-height: 72px;
+  --vp-nav-bg-color: transparent;
+  --vp-sidebar-width: 260px;
+}
+
+.VPNavBar,
+.VPNavBar.has-sidebar,
+.VPNavBar:not(.has-sidebar):not(.home.top) {
+  background: #79dff4 url('/brand/site-header.png') center / cover;
+  border-bottom: 1px solid #56bbd1;
+}
+
+.VPNavBar .content-body,
+.VPNavBar.has-sidebar .content-body,
+.VPNavBarTitle.has-sidebar .title {
+  background: transparent;
+  border: 0;
+}
+
+.VPNavBar .divider { display: none; }
+.VPNavBarTitle .title {
+  color: #071c24;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -.6px;
+}
+.VPNavBarTitle .logo { height: 29px; width: 29px; }
+.VPNavBarMenuLink .text,
+.VPNavBarMenuGroup .text {
+  color: #142b4d;
+  font-family: 'Roboto Condensed', sans-serif;
+  font-size: 18px;
+}
+.VPNavBarSearch .DocSearch-Button,
+.VPNavBarSearch .VPNavBarSearchButton {
+  background: #ffffffb3;
+}
+.VPNavBarTitle { flex-shrink: 0; }
+.VPNavBarTitle .title:hover { opacity: .8; }
+.VPNavBarHamburger .container .top,
+.VPNavBarHamburger .container .middle,
+.VPNavBarHamburger .container .bottom { background: #142b4d; }
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.VPHero .name,
+.VPHero .text {
+  font-family: 'Roboto Condensed', sans-serif;
+  letter-spacing: -.02em;
+}
+.vp-doc h1 { font-size: 36px; line-height: 1.15; }
+.vp-doc { font-size: 17px; }
+.vp-doc img {
+  border: 1px solid #c9d1df;
+  border-radius: 4px;
+  margin: 20px 0 6px;
+}
+.vp-doc .screenshot-caption {
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+  margin: 0 0 24px;
+}
+.VPHomeHero .name { font-size: 48px; }
+.VPFeature { border-radius: 6px; }
+
+@media (max-width: 767px) {
+  :root { --vp-nav-height: 60px; }
+  .VPNavBarTitle .title { font-size: 19px; }
+  .VPNavBarTitle .logo { height: 24px; width: 24px; }
+  .vp-doc h1 { font-size: 30px; }
+}

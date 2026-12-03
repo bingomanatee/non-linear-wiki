@@ -1,0 +1,44 @@
+# Content review — December 2, 2026
+
+This is a fresh documentation edition. No legacy wiki content was bulk imported.
+No story records, schemas, application code, or editions were changed.
+
+## Evidence
+
+- Nine screenshots were captured from the live Studio for Story Flow,
+  Conversations, Story State, People, Places, Facts, Inventory, Actions, Access.
+  The Access screenshot displays no credential. Empty states were retained
+  rather than populating a real story for documentation.
+- Editor guides were checked against those pages and the compatible Studio's
+  colocated help. Context exposure, jump labels, typography, and conversation
+  previews were reviewed against the latest deployed editor changes.
+- Story State's help explicitly states that it is a planning tool, whose rules
+  the preview player does not execute. This is stated in both its guide and the
+  review-status page, with user confirmation of the intended limitation.
+- The authoring API was reviewed against StoriesController, StoriesService,
+  StoryAuth and the shared auth/session implementation in the compatible
+  story-server source. Preview routes were reviewed against PlayerController
+  and ReaderController. New development-only resource APIs were not advertised.
+- Author access tokens and the dedicated API-only authoring agent are planned.
+  The docs do not invent token endpoints or instruct authors to use database
+  writers, administrator cookies, or server signing secrets.
+- Principles articles are newly written practical advice. External references
+  link to inkle's first-party tutorial and tool documentation; no old wiki
+  passages, screenshots, or speculative research claims were copied.
+
+## Verification scope
+
+Local link and image checks and a complete static build are required. Desktop
+and narrow viewport checks cover branding, sidebar/menu, local search, guide
+screenshots, and API code blocks. Recorded release checks belong in release.json.
+
+During read-only navigation, the separate legacy story definition and direct
+private draft-preview entry did not load successfully. No content changes or
+repair were attempted as part of the wiki conversion. The guide does not use
+an error screen as a successful preview illustration.
+
+## Dependencies
+
+VitePress is pinned to its stable 1.6.4 release and Vue to 3.5.46. Remaining
+npm advisories are in the build/development tool chain; no Node server or
+node_modules is deployed. The development server binds to loopback only.
