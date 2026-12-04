@@ -11,3 +11,7 @@
   does not check conversation graph terminals, meta-state inputs, or ownership.
 - Resource patch payloads reduce wire size; current source still reconstructs
   a server-side document. Do not claim bounded server work from payload size.
+- Player command descriptors may contain only IDs and kinds. Match choice IDs
+  to the content window's rich-text choice text for visible button labels.
+- A remote player needs a Node server runtime for reader cookies. Verify actual
+  browser choices and resume; an IDE launch page alone does not prove playback.

@@ -78,8 +78,17 @@ JSON text content with `isError: true`; only successful results use the tool's
 ## Custom player example
 
 The public Silver story was read through the deployed public-reader API.
-The standalone Node.js example passed ten tests and a live isolated-reader
+The standalone Node.js example passed twelve tests and a live isolated-reader
 check covering pagination, an offered choice, offered Restart, illustration
 and narration delivery. It uses no author credential or database connection.
-The wiki guide passed desktop and 390px layout review. Hosted IDE verification
-is performed separately from these local and upstream API checks.
+The wiki guide passed desktop and 390px layout review. A GitHub Codespaces
+workspace ran the actual sample on port 3000 with public forwarding. Browser
+review verified illustrations, dialogue, pagination, distinct rich-text choice
+labels, an offered choice into the next segment, reload/resume, narration
+playback, and Restart. At 390px, content had no horizontal overflow. The
+preview remains available only while that workspace is active.
+
+Browser review caught and fixed the native-fetch receiver binding and missing
+choice labels. Regression tests cover both. Private Codespaces forwarding
+returned a forbidden reader response; the guide requires public forwarding
+for this public-story sample.
