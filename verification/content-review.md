@@ -77,18 +77,26 @@ JSON text content with `isError: true`; only successful results use the tool's
 
 ## Custom player example
 
-The public Silver story was read through the deployed public-reader API.
-The standalone Node.js example passed twelve tests and a live isolated-reader
-check covering pagination, an offered choice, offered Restart, illustration
-and narration delivery. It uses no author credential or database connection.
-The wiki guide passed desktop and 390px layout review. A GitHub Codespaces
-workspace ran the actual sample on port 3000 with public forwarding. Browser
-review verified illustrations, dialogue, pagination, distinct rich-text choice
-labels, an offered choice into the next segment, reload/resume, narration
-playback, and Restart. At 390px, content had no horizontal overflow. The
-preview remains available only while that workspace is active.
+The workspace-based attempt was replaced by a standard Vite vanilla project
+that runs in each visitor's browser through StackBlitz. Nine controller tests,
+the sample's production build, the wiki contract/link checks, and the wiki
+build passed. The source ZIP matches the download served by the live wiki.
 
-Browser review caught and fixed the native-fetch receiver binding and missing
-choice labels. Regression tests cover both. Private Codespaces forwarding
-returned a forbidden reader response; the guide requires public forwarding
-for this public-story sample.
+The published tutorial's actual launch link created a fresh editable browser
+project and started Vite without terminal or environment setup. Browser checks
+against the permanently hosted tutorial gateway verified illustration,
+dialogue, pagination, distinct rich-text choice labels, an offered choice into
+the next segment, reload/resume, narration time advancing, and Restart.
+A temporary CSS edit changed the preview header immediately through Vite hot
+reload; the original theme was restored. No author credential was supplied.
+The wiki and player passed desktop and 390px visual review without horizontal
+overflow. These checks are separate from the former Codespaces checks.
+
+The gateway remains on Non Linear's existing web host. Only the public tutorial
+story's reader and media routes are exposed. Anonymous progress uses an
+explicit reader token; cookies and author credentials are not forwarded from
+the browser. This removes the third-party-cookie requirement of an IDE embed.
+
+Published wiki source: `986b8f34726c6d0bff9e31bd6cab405d2ddc0185`.
+Deployment archive SHA-256:
+`117fb34d00bbb991b747894d9cbd65297c447f760a9af9845783f2ef6cdd561e`.
