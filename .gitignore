@@ -3,3 +3,4 @@ docs/.vitepress/cache/
 docs/.vitepress/dist/
 .data/
 .DS_Store
+examples/custom-player/dist/

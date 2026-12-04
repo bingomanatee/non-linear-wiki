@@ -29,15 +29,13 @@ curated replacement, not a wholesale export.
 
 ## Custom player example
 
-`examples/custom-player` is a dependency-free Node.js sample for an openly
-published story. It runs in a Node server workspace such as a CodeSandbox VM.
-The wiki itself remains static; the sample server runs in the reader's IDE.
-The included Codespaces configuration forwards the player on port 3000.
-Start it with `cd examples/custom-player` and `npm start`.
+`examples/custom-player` is a standard Vite vanilla JavaScript tutorial.
+Its StackBlitz example runs in each visitor's browser, using the hosted
+public-story tutorial gateway. No owner workspace needs to stay active.
 
-After changing the example, run `npm run example:build` to regenerate its
-download and workspace launcher. `npm run check` detects stale copies.
-`npm run build` also regenerates these assets before building the wiki.
+`npm run example:build` regenerates the downloadable source and IDE launcher.
+`npm run check` detects stale copies. Run the sample's `npm test` and
+`npm run build` when changing its controller or source.
 
 ## Releases
 

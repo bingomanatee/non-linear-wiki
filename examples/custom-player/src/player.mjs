@@ -1,10 +1,13 @@
 export class Player {
-  constructor({ story_id, fetch_impl = fetch, storage = localStorage,
+  constructor({ story_id, gateway = '', fetch_impl = fetch,
+    storage = localStorage,
     on_change = () => {} }) {
-    this.base = '/api/studio-api/public/stories/' + story_id;
+    this.base = gateway + '/studio-api/public/stories/' + story_id;
     this.fetch = (...args) => fetch_impl(...args);
     this.storage = storage; this.on_change = on_change;
     this.key = 'custom-player:' + story_id;
+    this.token_key = this.key + ':reader';
+    try { this.reader_token = storage.getItem(this.token_key); } catch {}
     this.state = { busy: false, error: '', units: [], page: null, title: '' };
     this.etag = null; this.user_id = null;
   }
@@ -13,13 +16,15 @@ export class Player {
   }
   async json(path, body, protected_write = false) {
     const headers = { Accept: 'application/json' };
+    if (this.reader_token) headers['X-Reader-Token'] = this.reader_token;
     if (body) headers['Content-Type'] = 'application/json';
     if (protected_write) {
       if (!this.etag) throw Error('Refresh the story before choosing.');
       headers['If-Match'] = this.etag;
     }
     const response = await this.fetch(this.base + path, {
-      method: body ? 'POST' : 'GET', credentials: 'same-origin', headers,
+      method: body ? 'POST' : 'GET', credentials: 'omit', headers,
+      signal: AbortSignal.timeout(20000),
       ...(body ? { body: JSON.stringify(body) } : {}),
     });
     const data = await response.json();
@@ -58,7 +63,13 @@ export class Player {
   async start() {
     return this.run(async () => {
       const identity = await this.json('/session');
+      if (typeof identity.data.reader_token !== 'string' ||
+        !identity.data.reader_token)
+        throw Error('The reader session could not be started.');
       this.user_id = identity.data.user.id;
+      this.reader_token = identity.data.reader_token;
+      try { this.storage.setItem(this.token_key, this.reader_token); }
+      catch { /* Storage is optional. */ }
       let saved;
       try { saved = JSON.parse(this.storage.getItem(this.key)); } catch {}
       const from = saved?.user_id === this.user_id &&

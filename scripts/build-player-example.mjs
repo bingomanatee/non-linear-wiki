@@ -8,7 +8,7 @@ const target = resolve('docs/public/examples');
 async function entries(directory) {
   const files = [];
   for (const entry of await readdir(directory, { withFileTypes: true })) {
-    if (['node_modules', '.data'].includes(entry.name)) continue;
+    if (['node_modules', '.data', 'dist'].includes(entry.name)) continue;
     const path = resolve(directory, entry.name);
     if (entry.isDirectory()) files.push(...await entries(path));
     else files.push(path);
@@ -28,31 +28,16 @@ const manifest = JSON.stringify({
   archive_sha256: createHash('sha256').update(zip).digest('hex'),
   files: Object.keys(files),
 }, null, 2) + '\n';
-const workspace = 'https://codespaces.new/bingomanatee/non-linear-wiki?' +
-  'devcontainer_path=.devcontainer%2Fcustom-player%2Fdevcontainer.json';
+const workspace = 'https://stackblitz.com/fork/github/bingomanatee/' +
+  'non-linear-wiki/tree/main/examples/custom-player?file=src/main.js';
 const launch = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Choose your own player — browser workspace</title>
-<style>
-body{font:18px/1.6 system-ui,sans-serif;max-width:42rem;margin:8vh auto;
-padding:1.5rem;color:#18252a;background:#fafafa}
-.launch{display:inline-block;padding:.65rem 1rem;background:#18252a;
-color:white;border-radius:.3rem;text-decoration:none}
-a{color:#075a71}
-</style></head><body>
-<h1>Choose your own player</h1>
-<p>Open the editable Node.js example in GitHub Codespaces. No author login
-or Non Linear API key is needed. Sign in with your GitHub account.</p>
-<p><a class="launch" href="${workspace}">Open in GitHub Codespaces</a></p>
-<p>Choose the <strong>Choose your own player</strong> configuration
-and the smallest machine.
-In its terminal, run <code>cd examples/custom-player</code> and then
-<code>npm start</code>. Open the port 3000 preview in a new tab.</p>
-<p>The preview runs while the workspace is active. Stop the workspace when
-finished; your host's included usage and limits apply.</p>
-<p><a href="custom-player.zip">Download the same example</a> ·
-<a href="/api/choose-your-own-player">Read the guide</a></p>
+<meta http-equiv="refresh" content="0;url=${workspace}">
+<title>Choose your own player — Vite example</title>
+</head><body>
+<p><a href="${workspace}">Open the Vite example in StackBlitz</a></p>
+<p><a href="/api/choose-your-own-player">Read the tutorial</a></p>
 </body></html>
 `;
 const outputs = {

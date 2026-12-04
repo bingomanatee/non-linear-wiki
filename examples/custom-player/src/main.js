@@ -1,5 +1,7 @@
 import { Player } from './player.mjs';
 import { element, lexical, render_unit } from './render.mjs';
+import { story_id, gateway } from './config.mjs';
+import './style.css';
 
 const title = document.querySelector('#title');
 const content = document.querySelector('#content');
@@ -7,9 +9,9 @@ const controls = document.querySelector('#controls');
 const error = document.querySelector('#error');
 const restart = document.querySelector('#restart');
 const retry = document.querySelector('#retry');
-const config = await fetch('/config.json').then(response => response.json());
+const config = { story_id };
 let rendered = [];
-const player = new Player({ story_id: config.story_id, on_change: render });
+const player = new Player({ story_id, gateway, on_change: render });
 function button(label, action, disabled) {
   const node = element('button'); node.type = 'button';
   node.append(lexical(label, config.story_id));

@@ -1,92 +1,58 @@
 # Choose your own player
 
-A small, editable player for an already published public Non Linear story.
-The default is **The Price of Silver**. It uses the anonymous public reader
-API, with no author account, API key, bearer token, or database.
+A standard Vite vanilla JavaScript tutorial. Open it in StackBlitz, edit the
+source, and see the player update in the preview. The build runs in your
+browser; nobody needs to keep a cloud workspace running.
 
-## Run
+[Open in StackBlitz](https://stackblitz.com/fork/github/bingomanatee/non-linear-wiki/tree/main/examples/custom-player?file=src/main.js)
 
-Use Node.js 22 or newer:
+The example reads the published **The Price of Silver** story through Non
+Linear's tutorial gateway. It needs no author account, API key, environment
+variables, terminal setup, or database. Forking/saving uses the IDE's account
+features; simply opening and running the public example does not.
 
-```sh
-cd examples/custom-player
-npm start
-```
+## Try an edit
 
-Open `http://localhost:3000`. No dependency installation is required.
-In Codespaces, set port 3000 visibility to Public in the Ports panel and
-open it in a new tab so the gateway preserves anonymous reader cookies.
-Your browser retains its anonymous reader cookie and last reading window;
-reload resumes that browser's run. Restart begins a new run.
+1. Open `src/style.css` and change the header background color.
+2. Change the heading in `index.html`.
+3. Read to a choice and select a path. Reload to resume; use Restart to begin
+   again. Story content comes from the live service, not a bundled story copy.
 
-To use another eligible published public story:
+## Files
 
-```sh
-STORY_ID=your-public-story-uuid npm start
-```
+- `index.html`: the page structure.
+- `src/style.css`: colors, typography, and responsive layout.
+- `src/main.js`: controls and server-offered actions.
+- `src/render.mjs`: safe rich-text, illustrations, dialogue, and audio.
+- `src/player.mjs`: reader identity, pagination, commands, and resume.
+- `src/config.mjs`: the public story and tutorial gateway addresses.
 
-The service still enforces publication and reader access. A private draft
-or a story restricted to approved player backends will not become public.
+The gateway returns an anonymous reader token, which the sample retains in
+local storage and sends as `X-Reader-Token`. It represents only this reader's
+progress. Browser requests omit cookies; no third-party cookie permission is
+needed. The hosted gateway constrains requests to this published public story
+and its reader/media routes. It has no author credential or edit access.
 
-## CodeSandbox or Replit
+The player reads every `next_from` window before showing the returned
+choices. Commands use the service's action IDs, session revision, unique
+request ID, and ETag. Conflicts refresh progress without repeating a command.
+Choice text comes from the matching content choice, not the command kind.
 
-Import this folder as the project root of a **Node server / VM** sandbox,
-then run `npm start` and open its port 3000 preview. The included
-`.codesandbox/tasks.json` starts the preview automatically. This needs a
-server runtime; a browser-only static sandbox cannot run the cookie proxy.
+This is a small presentation example, with no inventory or shop interface.
+Unknown rich-text containers preserve child text. It never uses `innerHTML`
+for story content. A different story needs an appropriately scoped gateway;
+changing a UUID cannot grant access to private content.
 
-Replit can run the same folder with the included `.replit` configuration.
-For reliable reader cookies, open the preview in its own browser tab.
-Sandbox and hosting services may require their own account or running plan.
+## Run locally
 
-## Make it yours
-
-- `public/index.html`: the page structure.
-- `public/style.css`: colors, typography, spacing, and responsive layout.
-- `public/render.mjs`: content presentation, Lexical text, images, and audio.
-- `public/app.js`: controls and server-offered actions.
-- `public/player.mjs`: session, pagination, choices, commands, and resume.
-- `server.mjs` and `proxy.mjs`: the local server and public reader proxy.
-
-The player shows each automatic segment in windows of up to five units.
-**Continue reading** follows the returned `next_from`; story choices appear
-when the segment's final window is reached. Choice and command IDs always
-come from the current server response. Commands include a unique request ID
-and session revision; protected writes include the response ETag as
-`If-Match`. A stale response refreshes progress without replaying the action.
-
-The sample renders page and conversation text, illustrations, narration
-controls, choices, avatar selection, completion, and restart. It is a small
-starting point, not a full implementation of inventory/shop interfaces or
-every possible rich-text node. Unknown rich-text containers preserve their
-child text. Story text is inserted through DOM text nodes, never `innerHTML`.
-
-## Proxy boundaries
-
-The server only contacts `https://nonlinearstory.com` and only exposes
-allowlisted public reader/session/image/audio routes for the configured
-story. It forwards only the anonymous `non_linear_reader` cookie; author
-cookies and authorization headers never leave this server. Reader cookies
-remain HttpOnly and are scoped to `/api` locally. Requests use the fixed
-Non Linear origin; responses are bounded and are not shared-cacheable.
-
-Do not add an author token, arbitrary target URL, or private authoring route
-to this sample. Published content remains subject to its owner's rights.
-
-## Verify
+Use Node.js 22.12 or newer:
 
 ```sh
-npm test
-npm run smoke
+npm install
+npm run dev
 ```
 
-Tests run against mocked public responses. `smoke` starts the sample server,
-creates an anonymous reader, reads a live published content window and its
-following windows (at most 20), submits the exact first offered action, and
-uses that isolated reader's offered Restart command. It also checks an
-illustration and audio route when offered. It never edits a story or changes
-another browser's reader session.
-
-Manual review: check a wide and narrow viewport, illustrations, dialogue,
-audio playback, Continue reading, choices, reload/resume, and Restart.
-Browser review is separate from the automated tests and live API smoke check.
+`npm run build` produces a static site. `npm test` checks the controller.
+Manual acceptance: open a fresh browser demo with no running owner workspace;
+check illustration, dialogue, pagination, distinct choices, narration,
+reload/resume, Restart, and phone layout.

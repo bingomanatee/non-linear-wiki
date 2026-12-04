@@ -1,3 +1,5 @@
+import { gateway } from './config.mjs';
+
 export function element(tag, text, class_name) {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = String(text);
@@ -13,7 +15,7 @@ export function media_url(value, story_id) {
   if (url.origin !== 'https://nonlinearstory.com' ||
     !url.pathname.startsWith(prefix) ||
     !/^images\/|^audio\//.test(url.pathname.slice(prefix.length))) return null;
-  return '/api' + url.pathname + url.search;
+  return gateway + url.pathname + url.search;
 }
 function image(source, alt, story_id) {
   const url = media_url(source, story_id);

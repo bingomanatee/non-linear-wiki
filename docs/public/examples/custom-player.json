@@ -1,21 +1,16 @@
 {
-  "archive_sha256": "bcb2510db5243098847f75f7d72a637468a5b9c112c885b59754a910139e540a",
+  "archive_sha256": "c1e8d2eec617d402b6b4721bdd4d867fb7d81e3e5b69537e1c5cc654cb4e3db0",
   "files": [
-    ".codesandbox/tasks.json",
-    ".devcontainer/devcontainer.json",
-    ".replit",
     "README.md",
+    "index.html",
+    "package-lock.json",
     "package.json",
-    "proxy.mjs",
-    "public/app.js",
-    "public/index.html",
-    "public/player.mjs",
-    "public/render.mjs",
-    "public/style.css",
     "sandbox.config.json",
-    "server.mjs",
-    "smoke.mjs",
-    "test/player.test.mjs",
-    "test/proxy.test.mjs"
+    "src/config.mjs",
+    "src/main.js",
+    "src/player.mjs",
+    "src/render.mjs",
+    "src/style.css",
+    "test/player.test.mjs"
   ]
 }

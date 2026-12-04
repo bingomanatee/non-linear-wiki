@@ -1,76 +1,71 @@
 # Choose your own player
 
-Use Non Linear for story playback and build your own reading interface. This
-small example runs in a Node.js workspace and lets you edit ordinary HTML,
-CSS, and JavaScript. It starts with the published, public Silver story.
+Build a custom reader with the standard **Vite vanilla JavaScript** demo.
+Open the project, edit the code, and see the result in its browser preview.
+It reads the published public **The Price of Silver** story from Non Linear.
 
-[Open the editable player](/examples/custom-player.html),
-[download the example](/examples/custom-player.zip), or
-[browse its source](https://github.com/bingomanatee/non-linear-wiki/tree/main/examples/custom-player).
+[Open in StackBlitz](https://stackblitz.com/fork/github/bingomanatee/non-linear-wiki/tree/main/examples/custom-player?file=src/main.js)
 
-## Run it
+[Download the example](/examples/custom-player.zip) or
+[browse the source](https://github.com/bingomanatee/non-linear-wiki/tree/main/examples/custom-player).
 
-Open the example in **GitHub Codespaces**, choose the **Choose your own
-player** configuration and the smallest machine, then create the workspace.
-GitHub sign-in and available Codespaces usage are required. In the workspace
-terminal, start the sample:
+## Try it
 
-```sh
-cd examples/custom-player
-npm start
-```
+1. Open the example. StackBlitz starts Vite in your browser and opens the
+   player preview. No author login, API key, or environment setup is needed.
+2. Read a few passages with **Continue reading**, then choose a story path.
+3. Change the header color in `src/style.css`. The preview updates as you edit.
+4. Reload the player preview to resume. **Restart** begins a new reading run.
 
-In the **Ports** panel, right-click port `3000`, select **Port Visibility →
-Public**, then open its preview in a new tab. The sample exposes only this
-public story's reader routes. Public forwarding also preserves its anonymous
-reader cookie through the Codespaces gateway.
+Every visitor runs their own browser demo. It does not depend on an author
+keeping a Codespaces workspace or CodeSandbox Devbox awake. The IDE's account
+features apply when saving a personal fork.
 
-The player creates an anonymous reader session, loads the public story,
-and presents the actions returned by Non Linear. No author login or
-Non Linear API key is needed. Edit the files, then refresh the preview.
-
-The preview runs while your workspace is active. Stop the workspace when
-finished. The host's included usage and spending limits apply; this is a
-development example, not permanent production hosting.
-
-## Other hosts and local use
-
-The same files run in a **CodeSandbox VM** with available credits, or a
-**Replit** Node.js workspace. A browser-only static sandbox cannot run the
-small server that handles reader cookies.
-
-After importing the extracted example as the project root, run:
-
-```sh
-npm start
-```
-
-Open the port `3000` preview. Keep any `PORT` supplied by the host; the server
-uses `3000` when none is set. Locally, use Node.js 22 or newer and open
-`http://localhost:3000`.
+[Vite uses StackBlitz for its online examples](https://vite.dev/guide/#trying-vite-online),
+and this project follows its ordinary `dev`, `build`, and `preview` scripts.
 
 ## Make it yours
 
-In Codespaces, the sample files are under `examples/custom-player/`.
+- `index.html`: change the page structure.
+- `src/style.css`: change colors, typography, spacing, and layout.
+- `src/main.js`: connect controls to playback.
+- `src/render.mjs`: change how text, dialogue, pictures, and audio appear.
+- `src/player.mjs`: reuse the playback controller in another interface.
 
-- `public/index.html`: change the page structure.
-- `public/style.css`: change colors, type, spacing, and layout.
-- `public/app.js`: connect interface controls to playback.
-- `public/render.mjs`: change how story content appears.
-- `public/player.mjs`: reuse the playback controller in another interface.
+For example, the **Continue reading** button calls `player.more()`. That
+follows the returned `next_from` window. Once the segment is complete,
+`player.actions()` supplies the available actions. The button label comes
+from the content choice with the same ID; clicking sends that offered ID.
 
-To read another published public story, set `STORY_ID` in your workspace's
-environment settings, then restart the server. The default is
-`97d78199-c3b2-4e96-8124-773406edb04f`.
+The controller includes the current revision, a unique request ID, and ETag
+with commands. A stale command refreshes progress and asks the reader to
+choose again rather than replaying the write automatically.
 
 ## How it connects
 
-The browser calls the example's `/api` path. `server.mjs` forwards only the
-supported public-reader routes to `https://nonlinearstory.com`, retaining the
-anonymous reader cookie. It is a fixed reading proxy, not an authoring API.
-Use the actions returned by the service rather than inventing destinations.
+`src/config.mjs` identifies the public story and the hosted tutorial gateway.
+The sample calls `/session` to obtain an anonymous reader ID and token, then
+sends that token as `X-Reader-Token` on progress requests. It retains the token
+and current reading window in local storage. Requests omit browser cookies,
+so the demo also works when third-party cookies are blocked.
 
-See [published reading](./preview#published-reading) for the session and
-playback routes, and [media delivery](./media) for image and audio behavior.
-Protected stories need a separately configured
-[player backend](./player-access); this example is for public stories.
+The gateway forwards only this public story's supported reader and media
+routes. It has no author credential or story-editing access. This demo uses
+live story responses, not a mock API or exported story copy.
+
+The gateway is scoped to the tutorial story. For another story, configure a
+suitable reader backend; changing a UUID does not bypass story access.
+See [published reading](./preview#published-reading),
+[media delivery](./media), and [player access](./player-access).
+
+## Run locally or publish your interface
+
+With Node.js 22.12 or newer, extract the download and run:
+
+```sh
+npm install
+npm run dev
+```
+
+`npm run build` creates ordinary static files in `dist/`. Those files can be
+served by a static host; the hosted tutorial gateway handles live reading.
