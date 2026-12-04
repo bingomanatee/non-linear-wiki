@@ -81,6 +81,12 @@ export class Player {
     if (this.state.page?.next_from !== null) return [];
     return this.state.page?.session?.available_actions ?? [];
   }
+  action_text(action) {
+    const choice = this.state.units.at(-1)?.content?.choices
+      ?.find(row => row.id === action.id);
+    return choice?.text ?? action.label ??
+      (action.kind === 'complete' ? 'Finish story' : 'Continue');
+  }
   async action(action_id, input) {
     const session = this.state.page?.session;
     if (![...this.actions(), ...session?.run_actions ?? []]

@@ -1,5 +1,5 @@
 {
-  "archive_sha256": "fbdfb9d7af740b4bbb3ad54d29db763d5b1b651bac319096e09eb6479ed75514",
+  "archive_sha256": "bcb2510db5243098847f75f7d72a637468a5b9c112c885b59754a910139e540a",
   "files": [
     ".codesandbox/tasks.json",
     ".devcontainer/devcontainer.json",

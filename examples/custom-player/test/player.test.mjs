@@ -24,6 +24,16 @@ function transport(handler) {
       { headers: { ETag: '"1:' + (data.session?.revision ?? 1) + '"' } });
   } };
 }
+test('offered commands use the matching rich-text choice label', () => {
+  const player = new Player({ story_id: default_story, storage: storage() });
+  const text = { root: { children: [{ text: 'Follow the silver' }] } };
+  player.state.units = [{ type: 'choice', content: {
+    choices: [{ id: 'offered-choice', text }] } }];
+  assert.equal(player.action_text({ id: 'offered-choice', kind: 'choose' }),
+    text);
+  assert.equal(player.action_text({ id: 'end', kind: 'complete' }),
+    'Finish story');
+});
 test('the transport is invoked without an accidental player receiver',
   async () => {
     const player = new Player({ story_id: default_story, storage: storage(),

@@ -20,7 +20,10 @@ cd examples/custom-player
 npm start
 ```
 
-Open its port `3000` preview in a new tab.
+In the **Ports** panel, right-click port `3000`, select **Port Visibility →
+Public**, then open its preview in a new tab. The sample exposes only this
+public story's reader routes. Public forwarding also preserves its anonymous
+reader cookie through the Codespaces gateway.
 
 The player creates an anonymous reader session, loads the public story,
 and presents the actions returned by Non Linear. No author login or

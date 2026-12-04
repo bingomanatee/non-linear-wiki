@@ -14,6 +14,8 @@ npm start
 ```
 
 Open `http://localhost:3000`. No dependency installation is required.
+In Codespaces, set port 3000 visibility to Public in the Ports panel and
+open it in a new tab so the gateway preserves anonymous reader cookies.
 Your browser retains its anonymous reader cookie and last reading window;
 reload resumes that browser's run. Restart begins a new run.
 

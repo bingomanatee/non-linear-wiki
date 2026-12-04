@@ -1,5 +1,5 @@
 import { Player } from './player.mjs';
-import { element, render_unit } from './render.mjs';
+import { element, lexical, render_unit } from './render.mjs';
 
 const title = document.querySelector('#title');
 const content = document.querySelector('#content');
@@ -11,7 +11,8 @@ const config = await fetch('/config.json').then(response => response.json());
 let rendered = [];
 const player = new Player({ story_id: config.story_id, on_change: render });
 function button(label, action, disabled) {
-  const node = element('button', label); node.type = 'button';
+  const node = element('button'); node.type = 'button';
+  node.append(lexical(label, config.story_id));
   node.disabled = disabled; node.addEventListener('click', action);
   return node;
 }
@@ -41,8 +42,7 @@ function render(state) {
         controls.append(button(option.title ?? option.label ?? 'Choose',
           () => player.action(action.id, { avatar_id: option.id }),
         state.busy));
-    } else controls.append(button(action.label ??
-      (action.kind === 'complete' ? 'Finish story' : 'Continue'),
+    } else controls.append(button(player.action_text(action),
     () => player.action(action.id), state.busy));
   }
   if (!actions.length && !state.page?.session)
