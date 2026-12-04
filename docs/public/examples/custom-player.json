@@ -1,0 +1,21 @@
+{
+  "archive_sha256": "d1e1512332c93443df248ea4895e0f241b978600257b7cf38a7187e1618afcaa",
+  "files": [
+    ".codesandbox/tasks.json",
+    ".devcontainer/devcontainer.json",
+    ".replit",
+    "README.md",
+    "package.json",
+    "proxy.mjs",
+    "public/app.js",
+    "public/index.html",
+    "public/player.mjs",
+    "public/render.mjs",
+    "public/style.css",
+    "sandbox.config.json",
+    "server.mjs",
+    "smoke.mjs",
+    "test/player.test.mjs",
+    "test/proxy.test.mjs"
+  ]
+}

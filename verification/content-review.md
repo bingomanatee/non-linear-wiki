@@ -74,3 +74,12 @@ MCP input/output examples, and 22 declaration modules. Native Zod request
 checks pass for the 29 selected current-source operations. Tool failures use
 JSON text content with `isError: true`; only successful results use the tool's
 `structuredContent` schema.
+
+## Custom player example
+
+The public Silver story was read through the deployed public-reader API.
+The standalone Node.js example passed ten tests and a live isolated-reader
+check covering pagination, an offered choice, offered Restart, illustration
+and narration delivery. It uses no author credential or database connection.
+The wiki guide passed desktop and 390px layout review. Hosted IDE verification
+is performed separately from these local and upstream API checks.

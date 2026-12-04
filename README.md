@@ -27,6 +27,17 @@ update fresh screenshots when the interface changes. See `docs/contributing.md`.
 The existing Wiki.js instance and database have not been deleted. This is a
 curated replacement, not a wholesale export.
 
+## Custom player example
+
+`examples/custom-player` is a dependency-free Node.js sample for an openly
+published story. It runs in a Node server workspace such as a CodeSandbox VM.
+The wiki itself remains static; the sample server runs in the reader's IDE.
+The included Codespaces configuration starts it automatically on port 3000.
+
+After changing the example, run `npm run example:build` to regenerate its
+download and workspace launcher. `npm run check` detects stale copies.
+`npm run build` also regenerates these assets before building the wiki.
+
 ## Releases
 
 See `deployment.md` for hosting and release steps. Publishing the website does

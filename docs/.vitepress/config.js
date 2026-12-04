@@ -70,6 +70,10 @@ export default defineConfig({
           },
           { text: 'Read and save stories', link: '/api/stories' },
           { text: 'Preview and reading', link: '/api/preview' },
+          {
+            text: 'Choose your own player',
+            link: '/api/choose-your-own-player',
+          },
           { text: 'Player access', link: '/api/player-access' },
           { text: 'Working with AI editors', link: '/api/ai-editors' },
           { text: 'Errors and conflicts', link: '/api/errors' },

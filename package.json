@@ -7,13 +7,17 @@
     "dev": "vitepress dev docs --host 127.0.0.1",
     "build": "vitepress build docs",
     "preview": "vitepress preview docs --host 127.0.0.1",
-    "check": "node scripts/check-content.mjs && node scripts/check-api.mjs",
-    "reference:build": "node scripts/build-reference.mjs"
+    "check": "npm run example:check && node scripts/check-content.mjs && node scripts/check-api.mjs",
+    "reference:build": "node scripts/build-reference.mjs",
+    "example:build": "node scripts/build-player-example.mjs",
+    "example:check": "node scripts/build-player-example.mjs --check",
+    "prebuild": "npm run example:build"
   },
   "devDependencies": {
     "@apidevtools/swagger-parser": "^13.1.0",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
+    "fflate": "^0.8.3",
     "json-schema-faker": "^0.6.4",
     "json-schema-to-typescript": "^16.0.0",
     "typescript": "^6.0.3",

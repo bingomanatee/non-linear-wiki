@@ -1,0 +1,13 @@
+{
+  "name": "Choose your own player",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Custom story player",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postStartCommand":
+    "nohup node examples/custom-player/server.mjs >/tmp/player.log 2>&1 &"
+}

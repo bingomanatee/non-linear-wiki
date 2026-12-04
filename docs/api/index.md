@@ -28,6 +28,8 @@ contracts are excluded. External clients do not need Socket.IO.
 - [Read and save stories](./stories)
 - [Resource queries and native patches](./resources)
 - [Preview and published reading](./preview)
+- [Choose your own player](./choose-your-own-player): run and customize a
+  small HTML, CSS, and JavaScript reader.
 - [Player access policy](./player-access)
 - [Published image and audio delivery](./media)
 - [Author-token contract](./author-tokens)
