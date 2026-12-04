@@ -90,7 +90,10 @@ the next segment, reload/resume, narration time advancing, and Restart.
 A temporary CSS edit changed the preview header immediately through Vite hot
 reload; the original theme was restored. No author credential was supplied.
 The wiki and player passed desktop and 390px visual review without horizontal
-overflow. These checks are separate from the former Codespaces checks.
+overflow. The old Codespace was stopped, then the StackBlitz preview was
+reloaded and successfully read the live story again. Wiki search returned
+the new tutorial and its sections. These checks are separate from the former
+Codespaces checks.
 
 The gateway remains on Non Linear's existing web host. Only the public tutorial
 story's reader and media routes are exposed. Anonymous progress uses an
