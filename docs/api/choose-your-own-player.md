@@ -12,8 +12,15 @@ CSS, and JavaScript. It starts with the published, public Silver story.
 
 Open the example in **GitHub Codespaces**, choose the **Choose your own
 player** configuration and the smallest machine, then create the workspace.
-The server starts automatically. Open its port `3000` preview in a new tab.
-GitHub sign-in and available Codespaces usage are required.
+GitHub sign-in and available Codespaces usage are required. In the workspace
+terminal, start the sample:
+
+```sh
+cd examples/custom-player
+npm start
+```
+
+Open its port `3000` preview in a new tab.
 
 The player creates an anonymous reader session, loads the public story,
 and presents the actions returned by Non Linear. No author login or

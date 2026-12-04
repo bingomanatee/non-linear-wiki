@@ -47,7 +47,8 @@ or Non Linear API key is needed. Sign in with your GitHub account.</p>
 <p><a class="launch" href="${workspace}">Open in GitHub Codespaces</a></p>
 <p>Choose the <strong>Choose your own player</strong> configuration
 and the smallest machine.
-The player starts automatically on port 3000.</p>
+In its terminal, run <code>cd examples/custom-player</code> and then
+<code>npm start</code>. Open the port 3000 preview in a new tab.</p>
 <p>The preview runs while the workspace is active. Stop the workspace when
 finished; your host's included usage and limits apply.</p>
 <p><a href="custom-player.zip">Download the same example</a> ·

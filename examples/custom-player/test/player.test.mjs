@@ -24,6 +24,19 @@ function transport(handler) {
       { headers: { ETag: '"1:' + (data.session?.revision ?? 1) + '"' } });
   } };
 }
+test('the transport is invoked without an accidental player receiver',
+  async () => {
+    const player = new Player({ story_id: default_story, storage: storage(),
+      fetch_impl: async function (url) {
+        assert.equal(this, undefined);
+        const data = url.endsWith('/session') ?
+          { user: { id: 'reader' } } : window(0, null);
+        return new Response(JSON.stringify(data));
+      } });
+    await player.start();
+    assert.equal(player.state.error, '');
+    assert.equal(player.state.title, 'Test');
+  });
 test('next_from is read before actions; commands use offered IDs and ETag',
   async () => {
     const mock = transport((url, options) => {

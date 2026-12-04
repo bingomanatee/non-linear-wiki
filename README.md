@@ -32,7 +32,8 @@ curated replacement, not a wholesale export.
 `examples/custom-player` is a dependency-free Node.js sample for an openly
 published story. It runs in a Node server workspace such as a CodeSandbox VM.
 The wiki itself remains static; the sample server runs in the reader's IDE.
-The included Codespaces configuration starts it automatically on port 3000.
+The included Codespaces configuration forwards the player on port 3000.
+Start it with `cd examples/custom-player` and `npm start`.
 
 After changing the example, run `npm run example:build` to regenerate its
 download and workspace launcher. `npm run check` detects stale copies.

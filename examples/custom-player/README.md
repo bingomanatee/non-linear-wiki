@@ -87,4 +87,4 @@ another browser's reader session.
 
 Manual review: check a wide and narrow viewport, illustrations, dialogue,
 audio playback, Continue reading, choices, reload/resume, and Restart.
-No automated browser or screenshot verification is performed.
+Browser review is separate from the automated tests and live API smoke check.

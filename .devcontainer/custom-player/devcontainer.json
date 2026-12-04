@@ -7,7 +7,5 @@
       "label": "Custom story player",
       "onAutoForward": "openBrowser"
     }
-  },
-  "postStartCommand":
-    "nohup node examples/custom-player/server.mjs >/tmp/player.log 2>&1 &"
+  }
 }

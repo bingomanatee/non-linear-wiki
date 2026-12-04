@@ -2,7 +2,8 @@ export class Player {
   constructor({ story_id, fetch_impl = fetch, storage = localStorage,
     on_change = () => {} }) {
     this.base = '/api/studio-api/public/stories/' + story_id;
-    this.fetch = fetch_impl; this.storage = storage; this.on_change = on_change;
+    this.fetch = (...args) => fetch_impl(...args);
+    this.storage = storage; this.on_change = on_change;
     this.key = 'custom-player:' + story_id;
     this.state = { busy: false, error: '', units: [], page: null, title: '' };
     this.etag = null; this.user_id = null;
