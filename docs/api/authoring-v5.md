@@ -120,4 +120,5 @@ its update, the later automatic branch, and the intended join or ending.
 Check unset values, numeric boundaries and Else. Read back saved resources;
 a successful mutation receipt alone does not prove the story plays correctly.
 An MCP flow preview describes saved content; use player execution to validate
-runtime behavior. [Preview and reading](./preview) explains those endpoints.
+runtime behavior. The source-implemented [MCP test player](./test-player) can
+exercise the real engine in a simulated run when deployed. [Preview and reading](./preview) explains those endpoints.

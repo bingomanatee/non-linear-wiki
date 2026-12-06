@@ -107,7 +107,7 @@ assert.deepEqual(mcp, read('verification/api-sources/mcp.json'),
   'Published MCP contract drifted from reviewed owning source');
 assert.equal(mcp.contract_version, '5.0.0');
 for (const name of ['get_authoring_context', 'mutate_resources',
-  'get_resources', 'describe_resources', 'read_wiki'])
+  'get_resources', 'describe_resources', 'read_wiki', 'test_player'])
   assert(mcp.tools.some(tool => tool.name === name &&
     tool['x-status'] === 'implemented-core'), name + ' is missing');
 const ajv = new Ajv({ strict: false, allErrors: true });

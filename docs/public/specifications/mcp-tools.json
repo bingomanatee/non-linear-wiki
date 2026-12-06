@@ -1,7 +1,7 @@
 {
   "contract_version": "5.0.0",
-  "status": "implemented-v5-not-deployed",
-  "description": "Eighteen core authoring tools for universal containment v5, including story, character and place art management. Native JSON mutations only; production deployment pending.",
+  "status": "implemented-v5",
+  "description": "Nineteen authoring tools for native v5 resources, collections, choice and state branching, opaque script decorators, self-contained wiki guidance, and real-runtime author test reading. Native JSON mutations only. Deployment evidence is recorded separately.",
   "tools": [
     {
       "name": "get_story_structure",
@@ -7599,6 +7599,256 @@
           "editing_revision",
           "root_node_id",
           "wiki_topic"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "x-status": "implemented-core"
+    },
+    {
+      "name": "test_player",
+      "title": "Test-read the current draft",
+      "description": "Run the actual native v5 player for this authorized editing story. Start to read scenes and dialogue; show returned event text and speakers. Follow has_more with read, retaining the latest opaque session_token. Present returned choices and choose only an exact returned choice_id after has_more is false. Facts, inventory and checkpoints remain in an encrypted, actor/story/revision-bound client-carried token for 15 minutes. Restart resets that state. Editing changes invalidate prior tokens; start a new run. Returns up to five events per call and image_ref IDs for get_images with version editing. Uses read scope; never writes authoring content or public reader progress and never publishes. Source decorators remain opaque.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "action": {
+            "enum": [
+              "start",
+              "read",
+              "choose",
+              "restart"
+            ],
+            "default": "start"
+          },
+          "session_token": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65536
+          },
+          "choice_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "default": 5
+          }
+        },
+        "required": [
+          "story_id"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "enum": [
+                    "read",
+                    "choose"
+                  ]
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "required": [
+                "session_token"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "choose"
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "required": [
+                "choice_id"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "choice_id"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "start"
+                }
+              }
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "session_token"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "editing_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "session_token": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65536
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "enum": [
+              "reading",
+              "choice",
+              "end",
+              "error"
+            ]
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "events": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "enum": [
+                    "page",
+                    "conversation",
+                    "choice",
+                    "end",
+                    "error"
+                  ]
+                },
+                "step": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "title": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "speaker": {
+                  "type": "string"
+                },
+                "statement_id": {
+                  "type": "string"
+                },
+                "image_ref": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "step",
+                "id",
+                "title",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "image_ref": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "story_id",
+          "editing_revision",
+          "session_token",
+          "expires_at",
+          "status",
+          "has_more",
+          "events",
+          "choices"
         ],
         "additionalProperties": false
       },

@@ -1,0 +1,18 @@
+{
+  "reviewed_date": "2026-12-06",
+  "scope": "Live MCP availability claims and source-implemented test_player documentation.",
+  "source_snapshot": "native-v5-source.json",
+  "public_verification": "mcp-availability-2026-12-06.json",
+  "source_core_tools": 19,
+  "optional_proposals": 2,
+  "pages_checked": 74,
+  "schema_examples_checked": 21,
+  "typescript_modules_checked": 45,
+  "static_build": "passed",
+  "new_guide": "docs/api/test-player.md",
+  "guide_sha256": "3e426c4e4528a791e731b783c7ea6217c0b6619483e6bb0fa46385a731a55b45",
+  "existing_navigation_and_styles_preserved": true,
+  "production_test_player_rollout": "pending",
+  "production_authenticated_write_readback": "unverified",
+  "wiki_deployed_in_this_followup": false
+}

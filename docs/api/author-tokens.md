@@ -2,8 +2,9 @@
 
 The native v5 owner-management routes below are implemented in the v5
 authoring service. Use the story's v5 Access form or these supported owner
-routes. MCP endpoint activation and a particular client connection remain
-separate checks; see [MCP](./mcp).
+routes. The MCP endpoint and OAuth discovery are live. A particular client
+connection and authenticated production writes remain separate checks;
+see [MCP](./mcp).
 
 The story's Access form issues tokens. It offers a named,
 expiring token for that story, with a default lifetime of one hour. The owner

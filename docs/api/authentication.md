@@ -79,8 +79,10 @@ not its reusable upstream secret. See [player access](./player-access).
 
 The [MCP v5 contract](./mcp) documents the implemented OAuth connection with
 explicit story consent, authorization-code flow and S256 PKCE. Public dynamic
-client registration does not grant story access. Deployment and each external
-client connection must still be verified. No token is accepted inside ordinary
+client registration does not grant story access. The public endpoint and
+discovery are verified. Each external client
+connection and authenticated production write still needs its own check. No
+token is accepted inside ordinary
 tool input.
 Keep credentials in a client's secret/authentication configuration, not wiki
 examples, shared chat, browser URLs, or Git.

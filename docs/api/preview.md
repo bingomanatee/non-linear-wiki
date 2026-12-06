@@ -37,6 +37,13 @@ MCP `preview_flow` returns saved prose as Markdown or inert HTML. It does not
 execute a full reader session. Test every choice, fact update and automatic
 branch in the actual player, including fallback, joins and saved state.
 
+## Simulated MCP test runs
+
+The source-implemented `test_player` tool executes the native draft engine
+without writing public reader progress. Its production rollout is separate
+from the verified authoring endpoint. See [test the draft through MCP](./test-player)
+for bounded events, returned choice IDs and revision-bound session tokens.
+
 ## Compatibility reading routes
 
 

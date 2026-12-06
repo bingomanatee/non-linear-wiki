@@ -40,7 +40,9 @@ adapter's plural whole-document collections (`contents`, `pages`). Use the
 [compatibility endpoint reference](./endpoints) only for an existing client
 that intentionally targets that adapter.
 
-The authoring MCP registers 18 implemented tools. Its downloadable contract
+The current source implements 19 MCP tools, including the new `test_player`.
+The verified public endpoint is the preceding 18-tool authoring release;
+`test_player` production rollout remains pending. Its downloadable contract
 also retains two explicitly labelled optional proposals, `create_blocks` and
 `move_blocks`; native resource CRUD already supplies working creation and
 movement. Only tool discovery on the connected server establishes which

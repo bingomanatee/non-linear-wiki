@@ -8,6 +8,8 @@ authentication and story permissions still determine access.
 - [Native resource catalog](./native-resources): every declared table, key,
   column, nullability and default.
 - [Authoring MCP](./mcp): discovered tools, schemas, source readback and wiki.
+- [Test the draft through MCP](./test-player): source-implemented simulated
+  reading, choices and state checks; production rollout pending.
 - [Authoring recipes](./authoring-v5): reader choices, remembered facts,
   automatic branches, reusable scenes and validation.
 - [Collections](./collections): shared artwork, contextual tags, audio clip
@@ -20,7 +22,9 @@ authentication and story permissions still determine access.
 
 The main website serves native routes at `https://nonlinearstory.com/v5/`.
 The API hostname serves the corresponding `/v5/` routes where deployed.
-MCP uses a Streamable HTTP endpoint; see its [connection guide](./mcp).
+The live MCP endpoint is `https://nonlinearstory.com/mcp`; see its
+[connection guide](./mcp). OAuth discovery is verified; an authenticated
+production authoring session remains a separate check.
 
 ## Start with the authoring model
 

@@ -5,11 +5,15 @@ choices, state-driven Story Flow branches, normalized resources, shared artwork,
 audio collections and playlists, and TypeScript/GDScript decorator source.
 The consuming engine owns script execution; the MCP stores and returns source.
 
-The connection uses Streamable HTTP and OAuth authorization-code flow with
-S256 PKCE. Use the deployed endpoint supplied by your Non Linear operator;
-connection availability and this source contract are separate checks. The
-endpoint being activated for this release is `https://nonlinearstory.com/mcp`.
-An HTML website loading successfully does not prove an MCP connection works.
+Connect at **`https://nonlinearstory.com/mcp`** using Streamable HTTP and
+OAuth authorization-code flow with S256 PKCE. The endpoint is live. Public
+checks on December 6, 2026 confirmed OAuth discovery and the expected 401
+response to an unauthenticated MCP initialization.
+
+That verifies routing, discovery and the authentication boundary. It does not
+establish an authenticated production edit or a completed connection in a
+particular ChatGPT client. Those require an authorized story token and their
+own read/edit/readback check.
 
 [Download exact tool schemas](/specifications/mcp-tools.json) and
 [schema-checked examples](/specifications/mcp.examples.json). The schemas are
@@ -97,10 +101,20 @@ apply even to fields described as JSON.
 | Capture a named unpublished snapshot | `create_branch_edition` |
 | List live, past and unpublished editions | `list_editions` |
 | Read saved flow prose as Markdown or inert HTML | `preview_flow` |
+| Simulate draft choices and state in the real engine (source; rollout pending) | `test_player` |
 
 `create_blocks` and `move_blocks` may remain labelled optional proposals in
 the downloadable contract. They are not registered tools. Working native
 creation and movement use `mutate_resources` and the actual placement records.
+
+## Test the draft in an AI workflow
+
+The source contract adds `test_player` to execute the native draft engine and
+return bounded reader events and exact offered choices. It tests a simulated
+run without publishing or writing public reader progress. Its production
+rollout is separate from the currently verified live authoring endpoint.
+See [the test-player workflow](./test-player) for start/read/choose/restart,
+revision-bound sessions and state-consequence checks.
 
 ## Limits, revisions and retries
 
@@ -113,7 +127,8 @@ revision only to force an old complete replacement through.
 
 Generic record lists can omit prose/source and media. Read selected identities
 for source, and preserve every `omitted_fields` indication. Use `json_set` and
-`json_unset` paths to change a panel body while keeping its image/audio siblings.
+`json_unset` paths to change a panel body while keeping its image/audio
+siblings.
 Never write a projected `panel.document` as a complete replacement.
 Use `json_copy` for supported same-story copies with the source identity and
 expected revision; this preserves source and target media without round trips.
@@ -154,7 +169,8 @@ Exclude prose, image bytes, image URLs, and descriptions. Default to live.
 
 
 <!-- generated-mcp:get_story_structure -->
-**JSON use case:** Inspect the live story map without downloading prose or images.
+**JSON use case:** Inspect the live story map without downloading prose or
+images.
 
 ```json
 {
@@ -201,7 +217,8 @@ Exclude prose, image bytes, image URLs, and descriptions. Default to live.
 }
 ```
 
-Full [input types](/specifications/mcp-get_story_structure-input.d.ts) · [output types](/specifications/mcp-get_story_structure-output.d.ts).
+Full [input types](/specifications/mcp-get_story_structure-input.d.ts) · [output
+types](/specifications/mcp-get_story_structure-output.d.ts).
 <!-- /generated-mcp:get_story_structure -->
 
 ## `get_images`
@@ -247,7 +264,8 @@ UUID or up to 50 UUIDs. No base64 or full-size image bytes in JSON.
 }
 ```
 
-Full [input types](/specifications/mcp-get_images-input.d.ts) · [output types](/specifications/mcp-get_images-output.d.ts).
+Full [input types](/specifications/mcp-get_images-input.d.ts) · [output
+types](/specifications/mcp-get_images-output.d.ts).
 <!-- /generated-mcp:get_images -->
 
 ## `get_blocks`
@@ -311,7 +329,8 @@ are explicit; projections must never replace whole records.
 }
 ```
 
-Full [input types](/specifications/mcp-get_blocks-input.d.ts) · [output types](/specifications/mcp-get_blocks-output.d.ts).
+Full [input types](/specifications/mcp-get_blocks-input.d.ts) · [output
+types](/specifications/mcp-get_blocks-output.d.ts).
 <!-- /generated-mcp:get_blocks -->
 
 ## `update_blocks`
@@ -363,7 +382,8 @@ order.
 }
 ```
 
-Full [input types](/specifications/mcp-update_blocks-input.d.ts) · [output types](/specifications/mcp-update_blocks-output.d.ts).
+Full [input types](/specifications/mcp-update_blocks-input.d.ts) · [output
+types](/specifications/mcp-update_blocks-output.d.ts).
 <!-- /generated-mcp:update_blocks -->
 
 ## `delete_blocks`
@@ -407,7 +427,8 @@ shared conversations or payloads.
 }
 ```
 
-Full [input types](/specifications/mcp-delete_blocks-input.d.ts) · [output types](/specifications/mcp-delete_blocks-output.d.ts).
+Full [input types](/specifications/mcp-delete_blocks-input.d.ts) · [output
+types](/specifications/mcp-delete_blocks-output.d.ts).
 <!-- /generated-mcp:delete_blocks -->
 
 ## `create_branch_edition`
@@ -445,7 +466,8 @@ workspace. Do not publish it or change live.
 }
 ```
 
-Full [input types](/specifications/mcp-create_branch_edition-input.d.ts) · [output types](/specifications/mcp-create_branch_edition-output.d.ts).
+Full [input types](/specifications/mcp-create_branch_edition-input.d.ts) ·
+[output types](/specifications/mcp-create_branch_edition-output.d.ts).
 <!-- /generated-mcp:create_branch_edition -->
 
 ## `list_editions`
@@ -492,7 +514,8 @@ past editions. Report editing separately because it is mutable.
 }
 ```
 
-Full [input types](/specifications/mcp-list_editions-input.d.ts) · [output types](/specifications/mcp-list_editions-output.d.ts).
+Full [input types](/specifications/mcp-list_editions-input.d.ts) · [output
+types](/specifications/mcp-list_editions-output.d.ts).
 <!-- /generated-mcp:list_editions -->
 
 ## `preview_flow`
@@ -534,7 +557,8 @@ same edition/revision.
 }
 ```
 
-Full [input types](/specifications/mcp-preview_flow-input.d.ts) · [output types](/specifications/mcp-preview_flow-output.d.ts).
+Full [input types](/specifications/mcp-preview_flow-input.d.ts) · [output
+types](/specifications/mcp-preview_flow-output.d.ts).
 <!-- /generated-mcp:preview_flow -->
 
 ## `create_blocks`
@@ -585,7 +609,8 @@ client references for IDs assigned within the atomic batch.
 }
 ```
 
-Full [input types](/specifications/mcp-create_blocks-input.d.ts) · [output types](/specifications/mcp-create_blocks-output.d.ts).
+Full [input types](/specifications/mcp-create_blocks-input.d.ts) · [output
+types](/specifications/mcp-create_blocks-output.d.ts).
 <!-- /generated-mcp:create_blocks -->
 
 ## `move_blocks`
@@ -630,7 +655,8 @@ cycles, incompatible parents, stale order, and invalid positions.
 }
 ```
 
-Full [input types](/specifications/mcp-move_blocks-input.d.ts) · [output types](/specifications/mcp-move_blocks-output.d.ts).
+Full [input types](/specifications/mcp-move_blocks-input.d.ts) · [output
+types](/specifications/mcp-move_blocks-output.d.ts).
 <!-- /generated-mcp:move_blocks -->
 
 ## `get_art`
@@ -668,7 +694,8 @@ collection_id for collection-scoped tags and ordered membership metadata.
 }
 ```
 
-Full [input types](/specifications/mcp-get_art-input.d.ts) · [output types](/specifications/mcp-get_art-output.d.ts).
+Full [input types](/specifications/mcp-get_art-input.d.ts) · [output
+types](/specifications/mcp-get_art-output.d.ts).
 <!-- /generated-mcp:get_art -->
 
 ## `update_art`
@@ -724,7 +751,8 @@ their 5 MiB budget.
 }
 ```
 
-Full [input types](/specifications/mcp-update_art-input.d.ts) · [output types](/specifications/mcp-update_art-output.d.ts).
+Full [input types](/specifications/mcp-update_art-input.d.ts) · [output
+types](/specifications/mcp-update_art-output.d.ts).
 <!-- /generated-mcp:update_art -->
 
 ## `get_story_cover`
@@ -757,7 +785,8 @@ capability URL for private administrative covers.
 }
 ```
 
-Full [input types](/specifications/mcp-get_story_cover-input.d.ts) · [output types](/specifications/mcp-get_story_cover-output.d.ts).
+Full [input types](/specifications/mcp-get_story_cover-input.d.ts) · [output
+types](/specifications/mcp-get_story_cover-output.d.ts).
 <!-- /generated-mcp:get_story_cover -->
 
 ## `set_story_cover`
@@ -794,7 +823,8 @@ Preserves prior image assets and does not publish.
 }
 ```
 
-Full [input types](/specifications/mcp-set_story_cover-input.d.ts) · [output types](/specifications/mcp-set_story_cover-output.d.ts).
+Full [input types](/specifications/mcp-set_story_cover-input.d.ts) · [output
+types](/specifications/mcp-set_story_cover-output.d.ts).
 <!-- /generated-mcp:set_story_cover -->
 
 ## `get_art_subjects`
@@ -832,7 +862,8 @@ artwork discovery.
 }
 ```
 
-Full [input types](/specifications/mcp-get_art_subjects-input.d.ts) · [output types](/specifications/mcp-get_art_subjects-output.d.ts).
+Full [input types](/specifications/mcp-get_art_subjects-input.d.ts) · [output
+types](/specifications/mcp-get_art_subjects-output.d.ts).
 <!-- /generated-mcp:get_art_subjects -->
 
 ## `mutate_resources`
@@ -894,7 +925,8 @@ executed by this MCP. Use update_art for large artwork/Rive uploads.
 }
 ```
 
-Full [input types](/specifications/mcp-mutate_resources-input.d.ts) · [output types](/specifications/mcp-mutate_resources-output.d.ts).
+Full [input types](/specifications/mcp-mutate_resources-input.d.ts) · [output
+types](/specifications/mcp-mutate_resources-output.d.ts).
 <!-- /generated-mcp:mutate_resources -->
 
 ## `describe_resources`
@@ -1014,7 +1046,8 @@ their purpose and relationships.
 }
 ```
 
-Full [input types](/specifications/mcp-describe_resources-input.d.ts) · [output types](/specifications/mcp-describe_resources-output.d.ts).
+Full [input types](/specifications/mcp-describe_resources-input.d.ts) · [output
+types](/specifications/mcp-describe_resources-output.d.ts).
 <!-- /generated-mcp:describe_resources -->
 
 ## `get_resources`
@@ -1071,7 +1104,8 @@ existing MCP block/art tools.
 }
 ```
 
-Full [input types](/specifications/mcp-get_resources-input.d.ts) · [output types](/specifications/mcp-get_resources-output.d.ts).
+Full [input types](/specifications/mcp-get_resources-input.d.ts) · [output
+types](/specifications/mcp-get_resources-output.d.ts).
 <!-- /generated-mcp:get_resources -->
 
 ## `read_wiki`
@@ -1103,7 +1137,8 @@ change scope.
 }
 ```
 
-Full [input types](/specifications/mcp-read_wiki-input.d.ts) · [output types](/specifications/mcp-read_wiki-output.d.ts).
+Full [input types](/specifications/mcp-read_wiki-input.d.ts) · [output
+types](/specifications/mcp-read_wiki-output.d.ts).
 <!-- /generated-mcp:read_wiki -->
 
 ## `get_authoring_context`
@@ -1131,5 +1166,58 @@ Requires no story ID or prior project knowledge.
 }
 ```
 
-Full [input types](/specifications/mcp-get_authoring_context-input.d.ts) · [output types](/specifications/mcp-get_authoring_context-output.d.ts).
+Full [input types](/specifications/mcp-get_authoring_context-input.d.ts) ·
+[output types](/specifications/mcp-get_authoring_context-output.d.ts).
 <!-- /generated-mcp:get_authoring_context -->
+
+## `test_player`
+
+Implemented in source; production rollout pending.
+
+Run the actual native v5 player for this authorized editing story. Start to
+read scenes and dialogue; show returned event text and speakers. Follow
+has_more with read, retaining the latest opaque session_token. Present
+returned choices and choose only an exact returned choice_id after has_more is
+false. Facts, inventory and checkpoints remain in an encrypted,
+actor/story/revision-bound client-carried token for 15 minutes. Restart resets
+that state. Editing changes invalidate prior tokens; start a new run. Returns
+up to five events per call and image_ref IDs for get_images with version
+editing. Uses read scope; never writes authoring content or public reader
+progress and never publishes. Source decorators remain opaque.
+
+
+<!-- generated-mcp:test_player -->
+**JSON use case:** Start a simulated read of the current draft without
+publishing.
+
+```json
+{
+  "input": {
+    "story_id": "00000000-0000-4000-8000-000000000001",
+    "action": "start",
+    "count": 5
+  },
+  "output": {
+    "story_id": "00000000-0000-4000-8000-000000000001",
+    "editing_revision": 42,
+    "session_token": "opaque-simulation-session-token",
+    "expires_at": "2026-12-06T23:15:00.000Z",
+    "status": "reading",
+    "has_more": true,
+    "choices": [],
+    "events": [
+      {
+        "type": "page",
+        "step": 1,
+        "id": "00000000-0000-4000-8000-000000000020",
+        "title": "The line",
+        "text": "A line is a fundamental idea with endless possibilities."
+      }
+    ]
+  }
+}
+```
+
+Full [input types](/specifications/mcp-test_player-input.d.ts) · [output
+types](/specifications/mcp-test_player-output.d.ts).
+<!-- /generated-mcp:test_player -->

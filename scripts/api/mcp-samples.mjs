@@ -308,3 +308,17 @@ Object.assign(cases, {
       root_node_id: id(2), wiki_topic: 'index' },
   },
 });
+
+Object.assign(cases, {
+  test_player: {
+    use_case: 'Start a simulated read of the current draft without publishing.',
+    input: { story_id, action: 'start', count: 5 },
+    output: { story_id, editing_revision: 42,
+      session_token: 'opaque-simulation-session-token',
+      expires_at: '2026-12-06T23:15:00.000Z',
+      status: 'reading', has_more: true, choices: [],
+      events: [{ type: 'page', step: 1, id: id(20), title: 'The line',
+        text: 'A line is a fundamental idea with endless possibilities.' }],
+    },
+  },
+});

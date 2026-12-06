@@ -1,0 +1,34 @@
+{
+  "checked_date": "2026-12-06",
+  "endpoint": "https://nonlinearstory.com/mcp",
+  "unauthenticated_initialize_status": 401,
+  "oauth_authorization_metadata": {
+    "url": "https://nonlinearstory.com/.well-known/oauth-authorization-server",
+    "status": 200,
+    "issuer": "https://nonlinearstory.com/",
+    "authorization_endpoint": "https://nonlinearstory.com/authorize",
+    "token_endpoint": "https://nonlinearstory.com/token",
+    "registration_endpoint": "https://nonlinearstory.com/register",
+    "scopes": [
+      "edition:capture",
+      "story:edit",
+      "story:read"
+    ]
+  },
+  "oauth_protected_resource_metadata": {
+    "url": "https://nonlinearstory.com/.well-known/oauth-protected-resource/mcp",
+    "status": 200,
+    "resource": "https://nonlinearstory.com/mcp",
+    "authorization_servers": [
+      "https://nonlinearstory.com/"
+    ]
+  },
+  "verified_boundary": "Public routing, OAuth discovery and rejection of unauthenticated initialization.",
+  "unverified": [
+    "Authenticated production authoring read/edit/readback.",
+    "A completed external ChatGPT OAuth session.",
+    "Production rollout of the source-implemented test_player tool."
+  ],
+  "documentation_only": true,
+  "wiki_deployed_in_this_followup": false
+}

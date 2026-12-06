@@ -377,8 +377,10 @@ for (const tool of mcp.tools) {
     '-output.d.ts).\n<!-- /generated-mcp:' +
     tool.name +
     ' -->\n';
-  const status = tool['x-status'] === 'implemented-core'
-    ? 'Implemented tool.' : 'Optional proposal; not a registered tool.';
+  const status = tool.name === 'test_player'
+    ? 'Implemented in source; production rollout pending.'
+    : tool['x-status'] === 'implemented-core'
+      ? 'Implemented tool.' : 'Optional proposal; not a registered tool.';
   guide += '\n## `' + tool.name + '`\n\n' + status + '\n\n' +
     wrap(tool.description) + '\n' + block;
 }

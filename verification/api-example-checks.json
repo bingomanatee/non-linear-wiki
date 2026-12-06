@@ -1813,6 +1813,7 @@
     "describe_resources",
     "get_resources",
     "read_wiki",
-    "get_authoring_context"
+    "get_authoring_context",
+    "test_player"
   ]
 }

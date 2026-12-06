@@ -623,5 +623,31 @@
       "root_node_id": "00000000-0000-4000-8000-000000000002",
       "wiki_topic": "index"
     }
+  },
+  "test_player": {
+    "use_case": "Start a simulated read of the current draft without publishing.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "action": "start",
+      "count": 5
+    },
+    "output": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "editing_revision": 42,
+      "session_token": "opaque-simulation-session-token",
+      "expires_at": "2026-12-06T23:15:00.000Z",
+      "status": "reading",
+      "has_more": true,
+      "choices": [],
+      "events": [
+        {
+          "type": "page",
+          "step": 1,
+          "id": "00000000-0000-4000-8000-000000000020",
+          "title": "The line",
+          "text": "A line is a fundamental idea with endless possibilities."
+        }
+      ]
+    }
   }
 }

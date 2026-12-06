@@ -9,9 +9,9 @@ retained controller compatibility references.
 
 - Every Markdown page was inventoried for version, API and MCP drift.
 - The exact MCP schema now replaces the independently reconstructed eight-tool
-  specification. All 18 registered tools, five artwork/cover additions and
-  native resource/wiki tools are documented; two optional proposals stay
-  explicitly unregistered.
+  specification. The 18-tool live authoring surface and the source-implemented
+  `test_player` addition are documented separately; two optional proposals
+  remain explicitly unregistered.
 - Native routes, TypeScript declarations and the complete closed field catalog
   cover choices, state-driven Story Flow branches, facts/actions, inventory,
   dialogue, characters, places, artwork, audio collections and playlists,
@@ -32,10 +32,12 @@ visual acceptance of every current dialog. Story State's planning canvas
 remains distinct from executable state-driven branches in Story Flow.
 
 An exact source snapshot, schema/example/link checks and a successful static
-build establish documentation consistency. Production endpoint activation,
-authenticated MCP authoring and each external client connection require their
-own live checks. Release receipts record those checks rather than inferring
-them from a page's presence.
+build establish documentation consistency. The public MCP endpoint and OAuth
+discovery were verified on December 6, 2026. Unauthenticated initialization
+was rejected. Authenticated
+production MCP authoring and each external client connection still require
+their own live checks. Release receipts record those checks rather than
+inferring them from a page's presence.
 
 The older Wiki.js source and database remain untouched. This wiki is the
 file-based static site backed by its GitHub repository.
