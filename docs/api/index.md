@@ -1,61 +1,53 @@
-# External API reference
+# External APIs and MCP
 
-Use **`https://api.nonlinearstory.com`** for external HTTP requests. Append the
-paths documented here, for example `/studio-api/stories/{story_id}`. Studio
-uses the same paths through `https://nonlinearstory.com` to keep its browser
-session on the signed-in origin. The hostname itself grants no access.
+Use the native **v5 API** for v5 authoring and the **authoring MCP** for an AI
+editor. Both work with the same story records. Story IDs select records;
+authentication and story permissions still determine access.
 
-This reference documents external story authoring, editions, media, draft
-preview, and published-player requests. Internal system APIs and socket
-contracts are excluded. External clients do not need Socket.IO.
+- [Native v5 HTTP contract](./native-v5): exact routes, envelopes and limits.
+- [Native resource catalog](./native-resources): every declared table, key,
+  column, nullability and default.
+- [Authoring MCP](./mcp): discovered tools, schemas, source readback and wiki.
+- [Authoring recipes](./authoring-v5): reader choices, remembered facts,
+  automatic branches, reusable scenes and validation.
+- [Collections](./collections): shared artwork, contextual tags, audio clip
+  collections, ordered playlists and attachment fields.
+- [Script decorators](./decorators): write and retrieve source associated with
+  a resource; execution belongs to the consuming engine.
+- [Native preview and reading](./preview): validate a draft and read an edition.
+- [Author tokens](./author-tokens) and [authentication](./authentication).
+- [Concurrency and retries](./concurrency) and [errors](./errors).
 
-## Start here
+The main website serves native routes at `https://nonlinearstory.com/v5/`.
+The API hostname serves the corresponding `/v5/` routes where deployed.
+MCP uses a Streamable HTTP endpoint; see its [connection guide](./mcp).
 
-- [Endpoint contracts](./endpoints): methods, paths, parameters, native JSON
-  bodies, response schemas, validation, permissions, and error conditions.
-- [HTTP conventions and delivery](./http-contract): headers, limits,
-  pagination, binary responses, and public-player behavior.
-- [Authentication](./authentication): author sessions, player credentials,
-  and the status of independent author authentication.
-- [Concurrency and retries](./concurrency): story revisions, record versions,
-  progress ETags, and uncertain writes.
-- [Native schemas and compatibility](./versioning): source profiles and
-  immutable editions; never mix schemas between versions.
-- [Errors](./errors): the different error envelopes and recovery rules.
+## Start with the authoring model
 
-## Authoring and reading guides
+A payload is a reusable resource. A placement connects it to a parent and
+position. For example, `content` defines a page while `panel` stores its body;
+`containment_record` places it in a `containment_node`. Moving a placement
+preserves the payload identity. Native table names are singular, not the
+whole-document collection names used by earlier adapters.
 
-- [Read and save stories](./stories)
-- [Resource queries and native patches](./resources)
-- [Preview and published reading](./preview)
-- [Choose your own player](./choose-your-own-player): run and customize a
-  small HTML, CSS, and JavaScript reader.
-- [Player access policy](./player-access)
-- [Published image and audio delivery](./media)
-- [Author-token contract](./author-tokens)
-- [Working with AI editors](./ai-editors)
+Read schema and records, submit a bounded patch with the revisions just read,
+then read back the result. Saving a draft is separate from publishing it.
 
-## Authoring MCP v5
+## Download contracts
 
-[The complete authoring MCP contract](./mcp) specifies all eight requested
-tools: structural map, images, block reads, native block updates, soft deletion,
-named edition snapshots, edition listing, and read-only flow previews.
+- [Native v5 TypeScript declarations](/specifications/native-v5.d.ts)
+- [Native v5 resource catalog](/specifications/native-v5-resources.json)
+- [Exact MCP input/output JSON Schemas](/specifications/mcp-tools.json)
+- [MCP examples](/specifications/mcp.examples.json)
 
-It includes input/output schemas, version resolution, authorization, atomic
-writes, revision checks, retries, limits, and error semantics. Block creation
-and movement are documented as optional extensions, not assumed additions.
-**The eight core tools are implemented; deployment is not yet confirmed.** HTML and Markdown are
-read-only preview outputs; updates use native structured JSON only.
+## Compatibility APIs
 
-## Downloadable specifications
+The retained [controller endpoint reference](./endpoints) documents the older
+`/studio-api/` and resource-controller surfaces. Its `http-main` snapshot has
+v5 document markers but is **not** the dedicated native `/v5/` API. The
+`http-compatible` snapshot describes the older document protocol 2 baseline.
+Use them only for a client that deliberately targets those adapters. A JSON
+body for one surface is not a body for another. See [versioning](./versioning).
 
-- [Current source HTTP API — OpenAPI 3.1](/specifications/http-main.openapi.json)
-- [Compatible source HTTP API — OpenAPI 3.1](/specifications/http-compatible.openapi.json)
-- [Access, media, and author-token extensions — OpenAPI 3.1](/specifications/http-extensions.openapi.json)
-- [MCP v5 tool input/output schemas](/specifications/mcp-tools.json)
-
-The two HTTP specifications identify exact source commits. They describe
-source contracts, not a claim that every development route is deployed.
-[Versioning](./versioning) explains the hosted baseline and deployed media
-extensions. Do not call newer development routes on the hosted service merely
-because they appear in the current-source specification.
+[Custom player tutorial](./choose-your-own-player) uses the supported public
+reading gateway; it does not grant authoring access or expose a player secret.

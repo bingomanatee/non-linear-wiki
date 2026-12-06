@@ -1,10 +1,9 @@
 # Story author-token contract
 
-**Source status:** implemented in the v5 source. The original feature
-checkpoint was `a769de45` (`codex/story-author-tokens`). Production deployment
-has not been verified in this documentation pass. These contracts must not be treated as
-available on a deployment until that rollout is confirmed. This is distinct
-from confirming a particular external OAuth/MCP client connection.
+The native v5 owner-management routes below are implemented in the v5
+authoring service. Use the story's v5 Access form or these supported owner
+routes. MCP endpoint activation and a particular client connection remain
+separate checks; see [MCP](./mcp).
 
 The story's Access form issues tokens. It offers a named,
 expiring token for that story, with a default lifetime of one hour. The owner
@@ -20,15 +19,15 @@ rejected on management requests: a bearer token cannot mint or manage tokens.
 
 | Method | Path | Result |
 | --- | --- | --- |
-| GET | `/studio-api/stories/{story_id}/author-tokens` | Active token summaries |
-| POST | `/studio-api/stories/{story_id}/author-tokens` | Create a token; secret returned once |
-| DELETE | `/studio-api/stories/{story_id}/author-tokens/{token_id}` | Revoke; return remaining active summaries |
+| GET | `/v5/stories/{story_id}/author-tokens` | Active token summaries |
+| POST | `/v5/stories/{story_id}/author-tokens` | Create a token; secret returned once |
+| DELETE | `/v5/stories/{story_id}/author-tokens/{token_id}` | Revoke; return remaining active summaries |
 
 `story_id` and `token_id` are UUIDs. POST requires JSON `{label, hours}`.
 `label` is trimmed, nonempty, maximum 100 characters. `hours` must be exactly
 1, 8, or 24; the API does not default it when omitted. At most 20 unexpired,
 unrevoked tokens may be active for one story. GET and DELETE return 200;
-POST returns 201.
+POST returns 200 in the native v5 API.
 
 ```ts
 interface AuthorTokenSummary {
@@ -72,7 +71,7 @@ interface ListAuthorTokensResponse {
 {
   "request": {
     "method": "GET",
-    "path": "/studio-api/stories/00000000-0000-4000-8000-000000000001/author-tokens"
+    "path": "/v5/stories/00000000-0000-4000-8000-000000000001/author-tokens"
   },
   "response": {
     "tokens": [
@@ -91,7 +90,7 @@ interface ListAuthorTokensResponse {
 {
   "request": {
     "method": "DELETE",
-    "path": "/studio-api/stories/00000000-0000-4000-8000-000000000001/author-tokens/00000000-0000-4000-8000-000000000050"
+    "path": "/v5/stories/00000000-0000-4000-8000-000000000001/author-tokens/00000000-0000-4000-8000-000000000050"
   },
   "response": { "tokens": [] }
 }
@@ -113,7 +112,10 @@ Each request checks expiry, revocation, the issuer's current active account,
 current story ownership, and editing permission. Read, editing, and private
 preview are limited to exactly that story. Story creation, edition capture or
 publication, player access changes, token management, account administration,
-and schema/code changes remain unavailable. A story-scoped token does not
+and database-schema/server-code changes remain unavailable. Native decorator
+source is an editable story resource; it does not execute server code. The
+MCP separately permits named unpublished snapshots with `edition:capture`. A
+story-scoped token does not
 implicitly authenticate legacy resource-service routes.
 
 ```http

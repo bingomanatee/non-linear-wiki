@@ -30,9 +30,11 @@ requests. Previously downloaded content cannot be recalled.
 
 ## Reading and authoring are separate
 
-A player credential does not grant story-editing permission. The proposed
-short-lived author token is a different feature; there is currently no
-self-service author-token button to document. See [API authentication](../api/authentication).
+A player credential does not grant story-editing permission. In native v5,
+the story owner can create an expiring author token in Access, choose a
+one-, eight- or twenty-four-hour lifetime, and revoke it. Its secret appears
+once. Keep it in the MCP client's authentication settings, not story text.
+See [author tokens](../api/author-tokens) and [MCP](../api/mcp).
 
 Domain restrictions and CORS are supplementary controls. They do not prove that
 a caller is the original browser player or stop another server making requests.

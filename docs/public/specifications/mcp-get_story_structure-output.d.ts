@@ -9,6 +9,10 @@ export interface GetStoryStructureOutput {
   root: StoryStructureItem;
   editing_revision: number;
   node_count: number;
+  /**
+   * Detached story flow trees, ordered by node position then ID. Jump edges remain references and are not unfolded.
+   */
+  additional_roots: StoryStructureItem1[];
 }
 export interface StoryStructureItem {
   children: StoryStructureItem1[];

@@ -18,8 +18,11 @@ for (const page of pages) {
   for (const match of source.matchAll(/\]\(([^)]+)\)/g)) {
     const link = match[1].split('#')[0];
     if (!link || /^(https?:|mailto:)/.test(link)) continue;
-    const base = link.startsWith('/') ? resolve(root, 'public', '.' + link) :
-      resolve(dirname(page), link);
+    const base = link.startsWith('/')
+      ? /\.[a-z]+$/i.test(link)
+        ? resolve(root, 'public', '.' + link)
+        : resolve(root, '.' + link)
+      : resolve(dirname(page), link);
     const options = /\.[a-z]+$/i.test(base) ? [base] :
       [base + '.md', join(base, 'index.md')];
     let found = false;

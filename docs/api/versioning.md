@@ -4,14 +4,13 @@
 
 The new API, native document and containment format all use **version 5**.
 Its MCP contract is `5.0.0`, its native profile is `studio-containment-v5`, and
-both `schema_version` and `containment_version` are `5`. The isolated content
-database is `nonlinear_v5_story`, cloned from the existing local v3 data.
+both `schema_version` and `containment_version` are `5`. The native v5 model is
+separate from the existing compatibility installation.
 
-Existing production v4 continues to use `nonlinear_v4_story`. Its story service
+The retained production v4 compatibility story service
 still uses document protocol 2 and the historical boards/flows/blocks model.
-The production database's migration marker is `story-studio-ux-28`; that
-migration number is not a document version. Neither production v4 nor the
-original local v3 database is rewritten by creating the v5 clone.
+Migration markers and document versions are different identities.
+Activating the v5 authoring MCP does not rewrite v4 reader progress.
 
 The v5 importer accepts canonical schema 3 documents by preserving their IDs,
 records, order, content and references, changing only the document and
@@ -19,28 +18,33 @@ containment version markers. Legacy schema 1/2 imports retain their explicit
 structural conversion. Mixed version markers or canonical/legacy hierarchy
 fields are rejected. Schema 4 is not silently treated as schema 3 or 5.
 
-## Source profiles
+## Native v5 and compatibility profiles
 
-| Profile | Source | Purpose |
-| --- | --- | --- |
-| `compatible` | `b0a23791ec265d1b8b6e9d72a355c27ad51ae656` | Historical document protocol 2 baseline, including its private image controller |
-| `main` | `codex/api-v5-alignment` source snapshot | Version 5 native documents, resource queries/patches, author tokens and the bounded MCP |
+The dedicated native v5 API uses `/v5/` routes, singular native table names,
+a closed registry and bounded record transactions. Its [HTTP
+contract](./native-v5),
+[complete catalog](./native-resources) and [MCP contract](./mcp) are the
+current authoring front door. The source snapshot records its exact owning
+commit and whether changes were still uncommitted when extracted. Endpoint
+activation and external client authorization are separately verified.
 
-The source snapshot records its commit and whether schema alignment was still
-uncommitted when extracted. The final release must identify the committed
-source. A source checkout is not proof that its endpoints are deployed.
-The compatible snapshot describes the old document model; production also has
-separately deployed access and media extensions.
+The retained `http-main` and `http-compatible` OpenAPI files describe older
+server/story-server controller adapters. `http-main` has document schema 5
+markers; that does not turn `/studio-api/` into the native `/v5/` API.
+`http-compatible` describes the historical document protocol 2 baseline. Their
+source commits remain in those files. They contain 132 and 124 retained
+external operations respectively, excluding internal system and socket APIs.
 
-The [endpoint reference](./endpoints) lists each profile independently. OpenAPI
-files identify source locations in `x-source`. Version 5 source includes 132
-external HTTP operations; the compatible baseline includes 124. These counts
-expand public-reader catch-all routes into their four supported HTTP operations
-and exclude internal system APIs and sockets. The eight MCP tools use a
-separate contract rather than being counted as ordinary HTTP authoring routes.
+Do not mix native row keys (`content`, `panel`, `containment_record`) with the
+adapter's plural whole-document collections (`contents`, `pages`). Use the
+[compatibility endpoint reference](./endpoints) only for an existing client
+that intentionally targets that adapter.
 
-See [media](./media), [player policy](./player-access), and
-[author tokens](./author-tokens) for extension and deployment status.
+The authoring MCP registers 18 implemented tools. Its downloadable contract
+also retains two explicitly labelled optional proposals, `create_blocks` and
+`move_blocks`; native resource CRUD already supplies working creation and
+movement. Only tool discovery on the connected server establishes which
+tools that deployment actually registers.
 
 ## Native JSON is the write contract
 

@@ -39,3 +39,14 @@ used as a way of replacing or reconnecting an existing block.
 Keep the current scene visible and reveal related flows when you need them.
 Group a scene by its purpose, rather than splitting each sentence into its own
 flow. See [Structures and scope](../principles/structures).
+
+
+## Remembered state and automatic routes
+
+Choices ask the reader. Facts remember consequences. Story Flow Fact Updates
+and Actions can change facts; a state-driven Story Flow Branch selects a
+route from the current values. This is distinct from the Story State planning
+canvas. Test matched and Else paths in a fresh preview.
+
+The [v5 authoring recipes](../api/authoring-v5) explain their native records
+and how an MCP editor creates the same structure with revision checks.

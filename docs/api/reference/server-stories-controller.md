@@ -1,5 +1,11 @@
 # Stories
 
+<!-- compatibility-profile -->
+
+> Compatibility reference: these retained controller contracts are not the dedicated native `/v5/` API. Use [native v5](/api/native-v5), [resource catalog](/api/native-resources) and [MCP](/api/mcp) for current authoring. A document schema version does not change an endpoint family.
+
+<!-- /compatibility-profile -->
+
 HTTP contracts for external content clients. Choose the matching source
 profile; source availability is separate from deployment. Read
 [versioning](../versioning) and [errors](../errors) first.

@@ -314,11 +314,9 @@ for (const profile of ['main', 'compatible']) {
 }
 for (const [file, text] of pages) write(file, text);
 const mcp = read('docs/public/specifications/mcp-tools.json');
-let guide = readFileSync('docs/api/mcp.md', 'utf8').replace(
-  /<!-- generated-mcp:[\s\S]*?<!-- \/generated-mcp:[^>]+ -->/g,
-  '',
-);
-let allTypes = '';
+let guide = readFileSync('docs/api/mcp.md', 'utf8').split('\n## `')[0];
+const wrap = value => value.match(/.{1,78}(?:\s|$)|\S+?(?:\s|$)/g)
+  .map(line => line.trim()).join('\n');
 for (const tool of mcp.tools) {
   const prefix = typeName(tool.name);
   const snippets = [];
@@ -367,9 +365,7 @@ for (const tool of mcp.tools) {
     '\n\n<!-- generated-mcp:' +
     tool.name +
     ' -->\n' +
-    '```ts\n' +
-    snippets.join('\n\n') +
-    '\n```\n\n' +
+
     '**JSON use case:** ' +
     cases[tool.name].use_case +
     '\n\n' +
@@ -381,11 +377,10 @@ for (const tool of mcp.tools) {
     '-output.d.ts).\n<!-- /generated-mcp:' +
     tool.name +
     ' -->\n';
-  const core = new RegExp(
-    '(## (?:[1-8]\\.|Optional extension:) `' + tool.name + '`)(\\n)',
-  );
-  if (core.test(guide)) guide = guide.replace(core, '$1' + block + '$2');
-  else guide += '\n## Optional extension: `' + tool.name + '`\n' + block;
+  const status = tool['x-status'] === 'implemented-core'
+    ? 'Implemented tool.' : 'Optional proposal; not a registered tool.';
+  guide += '\n## `' + tool.name + '`\n\n' + status + '\n\n' +
+    wrap(tool.description) + '\n' + block;
 }
 write('docs/api/mcp.md', guide.trimEnd() + '\n');
 write('docs/public/specifications/mcp.examples.json', cases);
@@ -393,4 +388,5 @@ write('verification/api-example-checks.json', {
   http: results,
   mcp: mcp.tools.map((t) => t.name),
 });
-console.log('MCP: typed and checked all ten input/output pairs');
+console.log('MCP: typed and checked ' + mcp.tools.length +
+  ' input/output pairs');

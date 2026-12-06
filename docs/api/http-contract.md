@@ -1,4 +1,8 @@
-# HTTP conventions and delivery
+# Compatibility HTTP conventions and delivery
+
+Native v5 has its own [HTTP contract](./native-v5), limits, normalized
+records, durable retries and audio routes. The conventions below describe the
+retained compatibility HTTP profiles and existing public-reader gateway.
 
 The base URL is `https://api.nonlinearstory.com`. Routes are relative to that
 origin. Studio browser examples use the equivalent same-origin proxy at
@@ -58,8 +62,8 @@ They are source-profile settings; a front proxy may impose a smaller limit.
 | Legacy content-index matching and staging assistance | 2 MiB (`2mb`) |
 | Other legacy JSON requests in this reference | 100 KiB (`100kb`) |
 
-Do not send a full story merely because the parser permits one. The proposed
-MCP requires bounded resource operations; its smaller proposed budgets are
+Do not send a full story merely because the parser permits one. The implemented
+MCP uses bounded resource operations; its smaller tool budgets are
 specified separately. Images belong on their own delivery path.
 
 ## Playback pagination

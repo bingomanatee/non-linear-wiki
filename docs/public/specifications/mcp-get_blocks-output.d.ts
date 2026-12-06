@@ -15,6 +15,12 @@ export type NativeBlockResource =
         id: string;
         page_text?: string;
         page_document?: string;
+        audio_collection_id?: string | null;
+        audio_playlist_id?: string | null;
+        /**
+         * @maxItems 1000
+         */
+        audio_ids?: string[];
         [k: string]: unknown;
       };
       omitted_fields: string[];
@@ -280,6 +286,8 @@ export interface Statement {
   person_id: string;
   speaker?: StoryServer_91;
   text: string;
+  audio_collection_id?: string | null;
+  audio_playlist_id?: string | null;
   [k: string]: unknown;
 }
 export interface PlayerFonts {
@@ -302,6 +310,8 @@ export interface Conversation {
   id: string;
   statements?: StoryServer_1144;
   title?: string;
+  audio_collection_id?: string | null;
+  audio_playlist_id?: string | null;
   [k: string]: unknown;
 }
 export interface StudioReference {

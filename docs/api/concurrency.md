@@ -1,9 +1,27 @@
 # Concurrency and retries
 
-Three distinct mechanisms exist. Use the mechanism required by the operation;
+Use the mechanism required by the operation;
 a story revision is not a record-version UUID or a playback ETag.
 
-## Native story revisions
+## Native v5 record revisions and durable retries
+
+Native `POST /v5/stories/{id}/changes` and MCP `mutate_resources` require
+a positive `base_revision`, a stable `request_id`, and each row's
+`expected_revision`. New records expect zero; updates/deletes expect the
+positive revision just read. One atomic transaction checks the story and
+records, applies the changes, and retains a durable receipt for 24 hours.
+An identical retry returns its original result; changed input with the same
+request ID fails. Reconcile a real conflict before submitting a new request.
+
+Native record query pagination requires `base_revision` whenever `after` is
+provided. Continue with the returned revision and unchanged selection. A
+conflict must restart the read rather than mixing pages from different drafts.
+
+MCP block mutations retain their own receipts and soft-delete contract.
+Neither surface permits edition writes. Cover changes have an independent
+cover revision. See [native v5](./native-v5) and [MCP](./mcp).
+
+## Compatibility whole-document revisions
 
 Legacy whole-document `PUT /studio-api/stories/{id}` requires a positive
 `base_revision` and complete native `document`. The server compares the editing
@@ -76,6 +94,5 @@ server commit. Preserve the pending edit, read the current affected record or
 run, and determine whether it arrived. Reconcile conflicts instead of fetching
 a new revision solely to force an old full-record write through.
 
-The proposed MCP's atomic batch and durable `request_id` receipts are a
-separate explicit requirement. Do not claim those stronger guarantees for an
-existing route whose source does not implement them.
+Native v5 and MCP durable receipts do not retroactively change compatibility
+routes. Follow the actual target surface's retry contract.

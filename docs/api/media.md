@@ -4,7 +4,25 @@ Media is delivered separately from story structure and block JSON. Follow
 service-returned references; do not build direct storage URLs or put upstream
 credentials in a browser.
 
-## Author images
+## Native v5 media and collections
+
+For v5 authoring, use `POST /v5/stories/{story_id}/images/query`,
+`PUT /v5/stories/{story_id}/images/{image_id}` for raw image uploads, and
+`GET /v5/stories/{story_id}/images/{resource}/{record_id}` for private image
+URLs. Read the [native contract](./native-v5) for exact bodies and selectors.
+Shared assets use `artwork`, collection memberships and contextual tags;
+source and rendered Rive fallbacks retain distinct asset identities.
+
+Audio bytes use the authorized native upload/file endpoints, while clip
+metadata, audio collections, ordered playlists and attachments use ordinary
+resource queries/changes. [Collections](./collections) explains reuse and
+intentional repeated clips. Native preview/published audio routes are listed
+in [preview and reading](./preview).
+
+The remaining paths below document compatibility delivery used by existing
+players. A source URL or file is not an authoring token.
+
+## Compatibility author images
 
 `GET /studio-api/stories/{story_id}/images/{type}/{image_id}` requires author
 permission for that story. `type` is `blob`, `page`, `option`, or `inline`.
@@ -29,7 +47,8 @@ contract does not include an image-generation tool.
 
 ## Published images and payloads
 
-`GET /studio-api/public/stories/{story_id}/images/{type}/{image_id}` resolves the
+`GET /studio-api/public/stories/{story_id}/images/{type}/{image_id}` resolves
+the
 currently eligible published edition and enforces reader origin and player
 policy. It delivers the display rendition, not the private source slot.
 Image queries can require an inline `path`. Response bytes use their actual
@@ -97,7 +116,8 @@ interface PublishedAudioClip {
 This JSON describes the exchange; the response body itself is audio, not JSON.
 
 A successful response is raw `audio/mpeg` with `Cache-Control: no-store` and
-`X-Content-Type-Options: nosniff`. The source caps a clip at 8 MiB. Missing clips,
+`X-Content-Type-Options: nosniff`. The source caps a clip at 8 MiB. Missing
+clips,
 invalid parts, or an edition that is no longer current return 404
 `resource_missing`. The controller checks publication before and after loading
 the clip so a changed live edition cannot knowingly return an old clip.

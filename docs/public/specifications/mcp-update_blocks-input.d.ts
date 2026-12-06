@@ -55,11 +55,18 @@ export type NativeBlockUpdate =
       set?: {
         page_text?: string;
         page_document?: string;
+        audio_collection_id?: string | null;
+        audio_playlist_id?: string | null;
       };
       /**
        * @minItems 1
        */
-      unset?: ("page_text" | "page_document")[];
+      unset?: (
+        | "page_text"
+        | "page_document"
+        | "audio_collection_id"
+        | "audio_playlist_id"
+      )[];
     })
   | ({
       [k: string]: unknown;
@@ -75,11 +82,20 @@ export type NativeBlockUpdate =
         target_id?: StoryServer_91;
         statements?: StoryServer_1144;
         title?: string;
+        audio_collection_id?: string | null;
+        audio_playlist_id?: string | null;
       };
       /**
        * @minItems 1
        */
-      unset?: ("fonts" | "content_id" | "kind" | "target_id")[];
+      unset?: (
+        | "fonts"
+        | "content_id"
+        | "kind"
+        | "target_id"
+        | "audio_collection_id"
+        | "audio_playlist_id"
+      )[];
     })
   | ({
       [k: string]: unknown;
@@ -335,6 +351,8 @@ export interface Statement {
   person_id: string;
   speaker?: StoryServer_91;
   text: string;
+  audio_collection_id?: string | null;
+  audio_playlist_id?: string | null;
   [k: string]: unknown;
 }
 export interface PlayerFonts {

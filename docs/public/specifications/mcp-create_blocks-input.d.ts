@@ -196,6 +196,8 @@ export interface Statement {
   person_id: string;
   speaker?: StoryServer_91;
   text: string;
+  audio_collection_id?: string | null;
+  audio_playlist_id?: string | null;
   [k: string]: unknown;
 }
 export interface PlayerFonts {
@@ -217,4 +219,6 @@ export interface Conversation {
   target_id?: StoryServer_91;
   statements: StoryServer_1144;
   title: string;
+  audio_collection_id?: string | null;
+  audio_playlist_id?: string | null;
 }

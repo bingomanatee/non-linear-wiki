@@ -36,3 +36,8 @@ which your routes produce.
 Use Story State to plan transitions and routes, Facts for actual definitions,
 and Actions for implemented updates. Story State's planned rules are not yet
 integrated into preview execution. Verify actual behavior in the player.
+
+
+For an implemented route, use a Story Flow fact update and state-driven Branch.
+[The authoring guide](../api/authoring-v5) connects this design principle to
+the current native v5 API and MCP records.

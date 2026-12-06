@@ -15,7 +15,13 @@ export interface ImageMetadata {
   id: string;
   status: "found" | "not_found";
   content_type?:
-    "image/jpeg" | "image/png" | "image/webp" | "image/gif" | "image/avif";
+    | "image/jpeg"
+    | "image/png"
+    | "image/webp"
+    | "image/gif"
+    | "image/avif"
+    | "image/svg+xml"
+    | "application/x-rive";
   width?: number;
   height?: number;
   byte_size?: number;

@@ -103,3 +103,28 @@ the browser. This removes the third-party-cookie requirement of an IDE embed.
 Published wiki source: `986b8f34726c6d0bff9e31bd6cab405d2ddc0185`.
 Deployment archive SHA-256:
 `117fb34d00bbb991b747894d9cbd65297c447f760a9af9845783f2ef6cdd561e`.
+
+
+## December 6 native v5 and MCP audit
+
+All 73 Markdown pages were inventoried against current owning sources.
+`v5-wiki-audit.json` records each path and content hash. Native `/v5/`
+authoring now has its own complete HTTP contract, exact resource registry,
+TypeScript download and HOW/WHY guides for choices/state, collections and
+source decorators. Retained controller references are explicitly compatibility
+material; schema5 document markers do not make them native `/v5/` routes.
+
+The MCP generator copies the actual reviewed application contract. It no
+longer reconstructs eight tools from old HTTP types. All 18 registered tools
+and two explicitly optional proposals have schema-checked examples and
+TypeScript declarations. Fresh chats discover their connected story before
+reading wiki guidance. Native `code` targeting includes scalar and exact
+composite identities; TypeScript/GDScript remain opaque source, not execution.
+
+Executed local checks cover links in 73 pages, 256 retained HTTP operation
+contracts, 20 MCP examples and 43 declaration modules. VitePress built
+successfully. Chrome visual review inspected the rendered MCP guide at its
+default desktop viewport and collections at 390x844; local GDScript search
+returned and opened the decorator guide. Existing fonts, branding, responsive
+menu and readable text were retained. No new Studio screenshot acceptance
+is claimed. Live publication and endpoint/client checks remain release evidence.

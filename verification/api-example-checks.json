@@ -1803,6 +1803,16 @@
     "list_editions",
     "preview_flow",
     "create_blocks",
-    "move_blocks"
+    "move_blocks",
+    "get_art",
+    "update_art",
+    "get_story_cover",
+    "set_story_cover",
+    "get_art_subjects",
+    "mutate_resources",
+    "describe_resources",
+    "get_resources",
+    "read_wiki",
+    "get_authoring_context"
   ]
 }

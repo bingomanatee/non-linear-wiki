@@ -3,7 +3,14 @@
 A story ID selects a resource; it grants no permission. Authoring and published
 reading use different credentials. All authorization remains on the server.
 
-## Author sessions
+## Native v5 author sessions
+
+Use `GET /v5/session` for the native v5 author identity. The signed-in
+application cookie or a valid story-scoped author bearer token authorizes
+native `/v5/` resource requests. Cookie writes require the configured browser
+Origin. Bearer clients may omit Origin. See [native v5](./native-v5).
+
+## Compatibility author sessions
 
 The baseline authoring interfaces use the signed-in application's
 `non_linear_session` cookie. A cookie-capable external client needs a legitimate
@@ -42,12 +49,16 @@ or user ID in JSON does not change the signed-in identity.
 
 The [author-token contract](./author-tokens) documents the implemented
 v5 source, issuance/revocation endpoints, exact request/response types, and its
-unverified deployment status. Supported native requests use
-`Authorization: Bearer <author-token>` after that implementation is deployed.
+connection/deployment status. Supported native requests use
+`Authorization: Bearer <author-token>` on a deployment running the v5 authoring
+service.
 
 Author tokens are scoped to one story, expire, and are revocable. They do not
 extend their own lifetime, issue other credentials, publish editions, change
-player access, or grant schema/code access. Do not assume they authenticate
+player access, or grant server, database or deployment access. They can author
+the native
+`code` resource within their story: this is decorator source, not executable
+server code or permission to run it. Do not assume they authenticate
 older resource-service endpoints merely because those endpoints share a host.
 
 ## Published readers and players

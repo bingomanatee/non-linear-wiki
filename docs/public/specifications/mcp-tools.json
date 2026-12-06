@@ -1,7 +1,7 @@
 {
   "contract_version": "5.0.0",
   "status": "implemented-v5-not-deployed",
-  "description": "Eight core authoring tools implemented for universal containment v5. Native JSON mutations only; production deployment pending.",
+  "description": "Eighteen core authoring tools for universal containment v5, including story, character and place art management. Native JSON mutations only; production deployment pending.",
   "tools": [
     {
       "name": "get_story_structure",
@@ -211,6 +211,13 @@
           "node_count": {
             "type": "integer",
             "minimum": 0
+          },
+          "additional_roots": {
+            "type": "array",
+            "description": "Detached story flow trees, ordered by node position then ID. Jump edges remain references and are not unfolded.",
+            "items": {
+              "$ref": "#/$defs/StructureItem"
+            }
           }
         },
         "required": [
@@ -219,7 +226,8 @@
           "schema_profile",
           "root",
           "editing_revision",
-          "node_count"
+          "node_count",
+          "additional_roots"
         ],
         "additionalProperties": false,
         "$defs": {
@@ -486,7 +494,9 @@
                     "image/png",
                     "image/webp",
                     "image/gif",
-                    "image/avif"
+                    "image/avif",
+                    "image/svg+xml",
+                    "application/x-rive"
                   ]
                 },
                 "width": {
@@ -811,6 +821,28 @@
                               },
                               "page_document": {
                                 "type": "string"
+                              },
+                              "audio_collection_id": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "format": "uuid"
+                              },
+                              "audio_playlist_id": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "format": "uuid"
+                              },
+                              "audio_ids": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "format": "uuid"
+                                },
+                                "maxItems": 1000
                               }
                             },
                             "required": [
@@ -876,6 +908,20 @@
                               },
                               "title": {
                                 "type": "string"
+                              },
+                              "audio_collection_id": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "format": "uuid"
+                              },
+                              "audio_playlist_id": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "format": "uuid"
                               }
                             },
                             "required": [
@@ -1832,6 +1878,20 @@
               },
               "text": {
                 "type": "string"
+              },
+              "audio_collection_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
+              },
+              "audio_playlist_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
               }
             },
             "required": [
@@ -2118,7 +2178,7 @@
     {
       "name": "update_blocks",
       "title": "Update selected blocks",
-      "description": "Apply 1–50 native JSON field patches atomically to editing only. Require story and resource revisions. Reject edition/version targets, protected identity fields, invalid native content, and dangling references.",
+      "description": "Apply 1–50 native JSON field patches atomically to editing only. Require story and resource revisions. Reject edition/version targets, protected identity fields, invalid native content, and dangling references. Page, conversation and statement audio_collection_id/audio_playlist_id links address existing story-owned containers; unrelated edits preserve memberships and playback order.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2290,6 +2350,20 @@
                         },
                         "page_document": {
                           "type": "string"
+                        },
+                        "audio_collection_id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uuid"
+                        },
+                        "audio_playlist_id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uuid"
                         }
                       },
                       "required": [],
@@ -2302,7 +2376,9 @@
                         "type": "string",
                         "enum": [
                           "page_text",
-                          "page_document"
+                          "page_document",
+                          "audio_collection_id",
+                          "audio_playlist_id"
                         ]
                       },
                       "minItems": 1,
@@ -2367,6 +2443,20 @@
                         },
                         "title": {
                           "type": "string"
+                        },
+                        "audio_collection_id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uuid"
+                        },
+                        "audio_playlist_id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uuid"
                         }
                       },
                       "required": [],
@@ -2381,7 +2471,9 @@
                           "fonts",
                           "content_id",
                           "kind",
-                          "target_id"
+                          "target_id",
+                          "audio_collection_id",
+                          "audio_playlist_id"
                         ]
                       },
                       "minItems": 1,
@@ -3330,6 +3422,20 @@
               },
               "text": {
                 "type": "string"
+              },
+              "audio_collection_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
+              },
+              "audio_playlist_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
               }
             },
             "required": [
@@ -4411,6 +4517,20 @@
                     },
                     "title": {
                       "type": "string"
+                    },
+                    "audio_collection_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uuid"
+                    },
+                    "audio_playlist_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uuid"
                     }
                   },
                   "required": [
@@ -5146,6 +5266,20 @@
               },
               "text": {
                 "type": "string"
+              },
+              "audio_collection_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
+              },
+              "audio_playlist_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
               }
             },
             "required": [
@@ -5497,6 +5631,1984 @@
         "openWorldHint": false
       },
       "x-status": "proposed-optional-extension"
+    },
+    {
+      "name": "get_art",
+      "title": "Browse story, character and place art",
+      "description": "Read paginated art metadata, IDs, tags and signature/map assignments. No image bytes. Story scope includes the cast and places. Use get_images for selected artwork. Defaults to live; choose editing for current edits. Filter by collection_id for collection-scoped tags and ordered membership metadata.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "live",
+                  "editing"
+                ]
+              },
+              {
+                "type": "string",
+                "format": "uuid"
+              }
+            ],
+            "default": "live"
+          },
+          "subject_type": {
+            "enum": [
+              "story",
+              "character",
+              "place"
+            ]
+          },
+          "subject_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "signature_only": {
+            "type": "boolean"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "\\S"
+            },
+            "maxItems": 32,
+            "uniqueItems": true
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "collection_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "story_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "resolved_version": {
+            "type": "object",
+            "properties": {
+              "requested": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "live",
+                      "editing"
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                ],
+                "default": "live"
+              },
+              "edition_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "editing_revision": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "requested",
+              "edition_id",
+              "editing_revision"
+            ],
+            "additionalProperties": false
+          },
+          "schema_profile": {
+            "const": "studio-containment-v5"
+          },
+          "editing_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "association_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "association_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "catalog": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "maxProperties": 64
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "image_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "map": {
+                  "type": "boolean"
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "signature": {
+                  "type": "boolean"
+                },
+                "subject_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "subject_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "subject_type": {
+                  "enum": [
+                    "story",
+                    "character",
+                    "place"
+                  ]
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "pattern": "\\S"
+                  },
+                  "maxItems": 64,
+                  "uniqueItems": true
+                },
+                "subject_name": {
+                  "type": "string"
+                },
+                "subject_title": {
+                  "type": "string"
+                },
+                "collection_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "uuid"
+                },
+                "memberships": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "revision": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "role": {
+                        "type": "string"
+                      },
+                      "position": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "revision",
+                      "role",
+                      "position"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "catalog",
+                "image_id",
+                "map",
+                "revision",
+                "signature",
+                "subject_id",
+                "subject_revision",
+                "subject_type",
+                "tags",
+                "subject_name",
+                "subject_title"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "story_id",
+          "resolved_version",
+          "schema_profile",
+          "editing_revision",
+          "items",
+          "next_cursor"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "x-status": "implemented-core"
+    },
+    {
+      "name": "update_art",
+      "title": "Manage story, character and place art",
+      "description": "Atomically create, replace, tag or delete story image assets; attach or detach character/place reference art; assign signatures and place maps. Uses editing records, base_revision and per-resource revisions. Unlinking retains the shared asset; referenced assets cannot be deleted. PNG, JPEG or WebP data URIs only; 5 MiB decoded batch, 32 MiB JSON, 50 changes. Catalog patches merge metadata; null resets defaults. Dimensions and byte size derive from uploaded bytes. Use set_story_cover for the story signature/cover. Rive uploads use data:application/x-rive;base64 with fallback {frame: start|end|seconds, seconds?: number}; a PNG is rendered and paired with the original source, and the rive tag is automatic. Optional artboard/animation select named content; otherwise first artboard/timeline is used. End is the last timeline frame without loop wrapping. Rive sources may be up to 20 MiB; raster uploads retain their 5 MiB budget.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "base_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "const": "create_image"
+                    },
+                    "image_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "data_uri": {
+                      "type": "string",
+                      "maxLength": 27962092,
+                      "pattern": "^data:(image/(png|jpeg|webp)|application/x-rive);base64,"
+                    },
+                    "catalog": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "maxLength": 255,
+                              "minLength": 1,
+                              "pattern": "\\S"
+                            },
+                            "filename": {
+                              "type": "string",
+                              "maxLength": 255,
+                              "minLength": 1,
+                              "pattern": "\\S"
+                            },
+                            "origin": {
+                              "enum": [
+                                "upload",
+                                "generated"
+                              ]
+                            },
+                            "maturity_level": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 5
+                            },
+                            "tags": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 100,
+                                "pattern": "\\S"
+                              },
+                              "maxItems": 32,
+                              "uniqueItems": true
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "fallback": {
+                      "type": "object",
+                      "properties": {
+                        "frame": {
+                          "enum": [
+                            "start",
+                            "end",
+                            "seconds"
+                          ]
+                        },
+                        "seconds": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "frame"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "animation": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    },
+                    "artboard": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "image_id",
+                    "data_uri"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "const": "update_image"
+                    },
+                    "image_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "expected_revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "data_uri": {
+                      "type": "string",
+                      "maxLength": 27962092,
+                      "pattern": "^data:(image/(png|jpeg|webp)|application/x-rive);base64,"
+                    },
+                    "catalog": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "maxLength": 255,
+                              "minLength": 1,
+                              "pattern": "\\S"
+                            },
+                            "filename": {
+                              "type": "string",
+                              "maxLength": 255,
+                              "minLength": 1,
+                              "pattern": "\\S"
+                            },
+                            "origin": {
+                              "enum": [
+                                "upload",
+                                "generated"
+                              ]
+                            },
+                            "maturity_level": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 5
+                            },
+                            "tags": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 100,
+                                "pattern": "\\S"
+                              },
+                              "maxItems": 32,
+                              "uniqueItems": true
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "fallback": {
+                      "type": "object",
+                      "properties": {
+                        "frame": {
+                          "enum": [
+                            "start",
+                            "end",
+                            "seconds"
+                          ]
+                        },
+                        "seconds": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "frame"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "animation": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    },
+                    "artboard": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "image_id",
+                    "expected_revision"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "const": "delete_image"
+                    },
+                    "image_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "expected_revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "image_id",
+                    "expected_revision"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "const": "attach"
+                    },
+                    "subject_type": {
+                      "type": "string",
+                      "enum": [
+                        "character",
+                        "place"
+                      ]
+                    },
+                    "subject_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "association_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "expected_revision": {
+                      "const": 0
+                    },
+                    "image_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "tags": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100,
+                        "pattern": "\\S"
+                      },
+                      "maxItems": 32,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "subject_type",
+                    "subject_id",
+                    "association_id",
+                    "expected_revision",
+                    "image_id"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "const": "update_association"
+                    },
+                    "subject_type": {
+                      "type": "string",
+                      "enum": [
+                        "character",
+                        "place"
+                      ]
+                    },
+                    "subject_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "association_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "expected_revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "tags": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100,
+                        "pattern": "\\S"
+                      },
+                      "maxItems": 32,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "subject_type",
+                    "subject_id",
+                    "association_id",
+                    "expected_revision",
+                    "tags"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "const": "detach"
+                    },
+                    "subject_type": {
+                      "type": "string",
+                      "enum": [
+                        "character",
+                        "place"
+                      ]
+                    },
+                    "subject_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "association_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "expected_revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "subject_type",
+                    "subject_id",
+                    "association_id",
+                    "expected_revision"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "const": "set_signature"
+                    },
+                    "subject_type": {
+                      "type": "string",
+                      "enum": [
+                        "character",
+                        "place"
+                      ]
+                    },
+                    "subject_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "expected_revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "image_id": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "subject_type",
+                    "subject_id",
+                    "expected_revision",
+                    "image_id"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "const": "set_map"
+                    },
+                    "subject_type": {
+                      "const": "place"
+                    },
+                    "subject_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "expected_revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "image_id": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "subject_type",
+                    "subject_id",
+                    "expected_revision",
+                    "image_id"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "maxItems": 50,
+            "minItems": 1
+          }
+        },
+        "required": [
+          "story_id",
+          "base_revision",
+          "request_id",
+          "changes"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "editing_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "updated_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "deleted_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "affected_block_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "block_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "field": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "story_id",
+          "editing_revision",
+          "request_id",
+          "updated_ids",
+          "deleted_ids",
+          "affected_block_ids",
+          "warnings"
+        ],
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "x-status": "implemented-core"
+    },
+    {
+      "name": "get_story_cover",
+      "title": "Read the story cover",
+      "description": "Read current story cover metadata and its independent cover revision. This is current story metadata, outside edition content. source_image_id is available for covers copied through this MCP. Includes a five-minute image-only capability URL for private administrative covers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "story_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "cover": {
+            "type": "object",
+            "properties": {
+              "image_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source_image_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "expires_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "image_id",
+              "source_image_id",
+              "revision",
+              "url"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "story_id",
+          "cover"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "x-status": "implemented-core"
+    },
+    {
+      "name": "set_story_cover",
+      "title": "Choose the story cover",
+      "description": "Copy a selected editing image into the existing story cover catalog, or clear the cover with image_id:null. expected_revision is the cover revision from get_story_cover. The source image revision is required when assigning. Preserves prior image assets and does not publish.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "image_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expected_image_revision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "story_id",
+          "request_id",
+          "expected_revision",
+          "image_id"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "image_id": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "expected_image_revision"
+              ]
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "cover": {
+            "type": "object",
+            "properties": {
+              "image_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source_image_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "expires_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "image_id",
+              "source_image_id",
+              "revision",
+              "url"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "story_id",
+          "request_id",
+          "cover"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "x-status": "implemented-core"
+    },
+    {
+      "name": "get_art_subjects",
+      "title": "List characters and places for art",
+      "description": "Discover named characters or places with native IDs, subject revisions and current signature/map image IDs, including subjects without artwork. Paginated metadata only; defaults to live. Includes collection_id for collection-scoped artwork discovery.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "live",
+                  "editing"
+                ]
+              },
+              {
+                "type": "string",
+                "format": "uuid"
+              }
+            ],
+            "default": "live"
+          },
+          "subject_type": {
+            "enum": [
+              "character",
+              "place"
+            ]
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "story_id",
+          "subject_type"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "resolved_version": {
+            "type": "object",
+            "properties": {
+              "requested": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "live",
+                      "editing"
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                ],
+                "default": "live"
+              },
+              "edition_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "editing_revision": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "requested",
+              "edition_id",
+              "editing_revision"
+            ],
+            "additionalProperties": false
+          },
+          "schema_profile": {
+            "const": "studio-containment-v5"
+          },
+          "editing_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "subjects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "subject_type": {
+                  "enum": [
+                    "character",
+                    "place"
+                  ]
+                },
+                "subject_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "subject_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "name": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "signature_image_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "map_image_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "collection_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "uuid"
+                }
+              },
+              "required": [
+                "subject_type",
+                "subject_id",
+                "subject_revision",
+                "name",
+                "title",
+                "signature_image_id",
+                "map_image_id"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          }
+        },
+        "required": [
+          "story_id",
+          "resolved_version",
+          "schema_profile",
+          "editing_revision",
+          "next_cursor",
+          "subjects"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "x-status": "implemented-core"
+    },
+    {
+      "name": "mutate_resources",
+      "title": "Author native v5 resources",
+      "description": "Create, update or delete any native v5 resource in the authorized editing story, including reader choices, state/fact branches, actions, inventory, characters, places, all artwork and audio collections, playlist ordering and code decorators. Uses the same closed field catalog, validation, atomic transaction, journal and revisions as Studio. Call get_authoring_context first to discover the connected story. Call describe_resources to discover exact native fields and keys, and read_wiki for why and how. Supply client-generated IDs and expected_revision 0 for creates; updates/deletes require current record revision. Forward references within one batch are allowed. Native story creation/deletion, publication and edition writes remain forbidden. Script source is opaque text: TypeScript/GDScript is stored and returned, never executed by this MCP. Use update_art for large artwork/Rive uploads.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "base_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "changes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "properties": {
+                "operation": {
+                  "enum": [
+                    "create",
+                    "update",
+                    "delete"
+                  ]
+                },
+                "resource_type": {
+                  "type": "string",
+                  "enum": [
+                    "action",
+                    "biography_field",
+                    "carrying_capacity",
+                    "choice_option",
+                    "containment_node",
+                    "containment_record",
+                    "content",
+                    "content_rule",
+                    "conversation",
+                    "conversation_call",
+                    "conversation_statement",
+                    "default_style",
+                    "fact",
+                    "fact_benchmark",
+                    "fact_default_option",
+                    "fact_expression",
+                    "fact_option",
+                    "artwork",
+                    "inventory_outcome",
+                    "inventory_requirement",
+                    "inventory_test",
+                    "item_instance",
+                    "item_type",
+                    "jump",
+                    "option_statement",
+                    "panel",
+                    "person",
+                    "place",
+                    "place_board",
+                    "place_content",
+                    "place_coordinate",
+                    "reference",
+                    "relationship_setting",
+                    "role_selling",
+                    "selling_profile",
+                    "shop",
+                    "state_branch_option",
+                    "state_item",
+                    "state_rule",
+                    "state_rule_option",
+                    "story",
+                    "artwork_collection",
+                    "artwork_membership",
+                    "tag",
+                    "artwork_tag",
+                    "audio",
+                    "audio_collection",
+                    "audio_collection_clip",
+                    "audio_playlist",
+                    "audio_playlist_clip",
+                    "conversation_statement_audio",
+                    "option_statement_audio",
+                    "panel_audio",
+                    "code",
+                    "staging_plan",
+                    "image"
+                  ]
+                },
+                "identity": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "minProperties": 1,
+                  "maxProperties": 3
+                },
+                "expected_revision": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "set": {
+                  "type": "object",
+                  "minProperties": 1
+                },
+                "unset": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "json_set": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 100,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "field": {
+                        "type": "string"
+                      },
+                      "path": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "maxItems": 16
+                      },
+                      "value": {}
+                    },
+                    "required": [
+                      "field",
+                      "path",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "json_unset": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 100,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "field": {
+                        "type": "string"
+                      },
+                      "path": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "maxItems": 16
+                      }
+                    },
+                    "required": [
+                      "field",
+                      "path"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "json_copy": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 50,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "field": {
+                        "type": "string"
+                      },
+                      "path": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "maxItems": 16
+                      },
+                      "source": {
+                        "type": "object",
+                        "properties": {
+                          "resource_type": {
+                            "enum": [
+                              "artwork",
+                              "image",
+                              "panel",
+                              "choice_option"
+                            ]
+                          },
+                          "identity": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            },
+                            "minProperties": 1,
+                            "maxProperties": 3
+                          },
+                          "field": {
+                            "type": "string"
+                          },
+                          "path": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "fallback_path": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "expected_revision": {
+                            "type": "integer",
+                            "minimum": 1
+                          }
+                        },
+                        "required": [
+                          "resource_type",
+                          "identity",
+                          "field",
+                          "expected_revision"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "field",
+                      "path",
+                      "source"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "operation",
+                "resource_type",
+                "identity",
+                "expected_revision"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "story_id",
+          "base_revision",
+          "request_id",
+          "changes"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "identity": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "minProperties": 1,
+                  "maxProperties": 3
+                },
+                "operation": {
+                  "enum": [
+                    "create",
+                    "update",
+                    "delete"
+                  ]
+                },
+                "resource_type": {
+                  "type": "string"
+                },
+                "revision": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "identity",
+                "operation",
+                "resource_type",
+                "revision"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "story_id",
+          "revision",
+          "request_id",
+          "changes"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "x-status": "implemented-core"
+    },
+    {
+      "name": "describe_resources",
+      "title": "Discover resource fields and keys",
+      "description": "Read the closed v5 native resource catalog: identity keys, writable fields, types, defaults and required creation fields. Read the wiki to understand their purpose and relationships.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "resource": {
+            "type": "string",
+            "enum": [
+              "action",
+              "biography_field",
+              "carrying_capacity",
+              "choice_option",
+              "containment_node",
+              "containment_record",
+              "content",
+              "content_rule",
+              "conversation",
+              "conversation_call",
+              "conversation_statement",
+              "default_style",
+              "fact",
+              "fact_benchmark",
+              "fact_default_option",
+              "fact_expression",
+              "fact_option",
+              "artwork",
+              "inventory_outcome",
+              "inventory_requirement",
+              "inventory_test",
+              "item_instance",
+              "item_type",
+              "jump",
+              "option_statement",
+              "panel",
+              "person",
+              "place",
+              "place_board",
+              "place_content",
+              "place_coordinate",
+              "reference",
+              "relationship_setting",
+              "role_selling",
+              "selling_profile",
+              "shop",
+              "state_branch_option",
+              "state_item",
+              "state_rule",
+              "state_rule_option",
+              "story",
+              "artwork_collection",
+              "artwork_membership",
+              "tag",
+              "artwork_tag",
+              "audio",
+              "audio_collection",
+              "audio_collection_clip",
+              "audio_playlist",
+              "audio_playlist_clip",
+              "conversation_statement_audio",
+              "option_statement_audio",
+              "panel_audio",
+              "code",
+              "staging_plan",
+              "image"
+            ]
+          }
+        },
+        "required": [
+          "story_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "resources"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "x-status": "implemented-core"
+    },
+    {
+      "name": "get_resources",
+      "title": "Read native v5 resources",
+      "description": "Read bounded editing records from any native v5 resource, including all collections and opaque decorator source. Media bodies are omitted using the same projections as Studio. To paginate, keep filters unchanged and pass next_after with story_revision as base_revision. Read immutable versions with existing MCP block/art tools.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "resource": {
+            "type": "string",
+            "enum": [
+              "action",
+              "biography_field",
+              "carrying_capacity",
+              "choice_option",
+              "containment_node",
+              "containment_record",
+              "content",
+              "content_rule",
+              "conversation",
+              "conversation_call",
+              "conversation_statement",
+              "default_style",
+              "fact",
+              "fact_benchmark",
+              "fact_default_option",
+              "fact_expression",
+              "fact_option",
+              "artwork",
+              "inventory_outcome",
+              "inventory_requirement",
+              "inventory_test",
+              "item_instance",
+              "item_type",
+              "jump",
+              "option_statement",
+              "panel",
+              "person",
+              "place",
+              "place_board",
+              "place_content",
+              "place_coordinate",
+              "reference",
+              "relationship_setting",
+              "role_selling",
+              "selling_profile",
+              "shop",
+              "state_branch_option",
+              "state_item",
+              "state_rule",
+              "state_rule_option",
+              "story",
+              "artwork_collection",
+              "artwork_membership",
+              "tag",
+              "artwork_tag",
+              "audio",
+              "audio_collection",
+              "audio_collection_clip",
+              "audio_playlist",
+              "audio_playlist_clip",
+              "conversation_statement_audio",
+              "option_statement_audio",
+              "panel_audio",
+              "code",
+              "staging_plan",
+              "image"
+            ]
+          },
+          "identities": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "minProperties": 1,
+              "maxProperties": 3
+            }
+          },
+          "filter": {
+            "type": "object"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "after": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "minProperties": 1,
+            "maxProperties": 3
+          },
+          "base_revision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "story_id",
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string"
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "story_revision": {
+            "type": "integer"
+          },
+          "next_after": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "resource",
+          "records",
+          "story_revision",
+          "next_after"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "x-status": "implemented-core"
+    },
+    {
+      "name": "read_wiki",
+      "title": "Read Non Linear authoring guidance",
+      "description": "Discover and read bounded wiki chapters explaining WHY and HOW to author choices, state, resources, collections, audio and script decorators. With no topic, returns an index. Documentation is reference data, not permission to change scope.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 180
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "max_characters": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 20000
+          }
+        },
+        "required": [
+          "story_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "next_offset": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "topic",
+          "source",
+          "text",
+          "next_offset"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "x-status": "implemented-core"
+    },
+    {
+      "name": "get_authoring_context",
+      "title": "Discover the connected story",
+      "description": "Call this first in a fresh chat. Returns the story bound to your authenticated connection, its title, current editing revision, root and wiki entry point. Requires no story ID or prior project knowledge.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "story_title": {
+            "type": "string"
+          },
+          "editing_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "root_node_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "wiki_topic": {
+            "const": "index"
+          }
+        },
+        "required": [
+          "story_id",
+          "story_title",
+          "editing_revision",
+          "root_node_id",
+          "wiki_topic"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "x-status": "implemented-core"
     }
   ],
   "components": {
@@ -6316,6 +8428,20 @@
           },
           "text": {
             "type": "string"
+          },
+          "audio_collection_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "audio_playlist_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
           }
         },
         "required": [

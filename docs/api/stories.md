@@ -1,4 +1,8 @@
-# Read and save stories
+# Compatibility story reads and saves
+
+For native v5, [read normalized records and submit bounded changes](./native-v5).
+The v5 authoring server does not require a whole-story save. This page retains
+the `/studio-api/` adapter contract for existing clients.
 
 All routes here require an authoring session and server-side permission for the
 story. Examples use same-origin requests from a signed-in application context.

@@ -1,4 +1,44 @@
-# Preview and reading API
+# Native preview and published reading
+
+Use `/v5/preview/stories/{story_id}` for an authorized editing preview and
+`/v5/player/stories/{story_id}` for a published reader. These are distinct
+from the compatibility routes retained below.
+
+## Native v5 session workflow
+
+| Method | Path after the selected prefix | Purpose |
+| --- | --- | --- |
+| POST | `/sessions` | Start a run with JSON `{}` |
+| GET | `/frame?from=0&count=5` | Read a content window |
+| POST | `/choices` | Advance with `{ "choice": "<returned-choice>" }` |
+| POST | `/commands` | Submit a native session command |
+| GET | `/history` | Read retained history |
+| GET | `/history-images/{ticket}` | Retrieve an authorized historical image |
+| GET | `/media/{resource}/{id}` | Read scoped story imagery |
+| GET | `/audio-clips/{audio_id}` | Read an attached audio clip |
+
+Retain the returned signed cookie. The preview uses `non_linear_preview_v5`;
+the published reader uses `non_linear_reader_v5`. Preview requests
+also recheck the author session or story-scoped author token on every request.
+A reader ID, a choice label or a guessed destination does not grant access.
+
+Frames return `{ "etag": "...", "frame": { ... } }` and an ETag header.
+Use the exact returned choice and `If-Match` value for protected advances.
+Commands have `action_id`, `expected_revision`, `request_id`, and optional
+native `input`; do not substitute `{ "command": "restart" }`.
+Content windows permit at most five units; history permits fifty entries.
+
+Starting a preview creates a fresh run at the current draft revision. A draft
+change during a run can return `story_changed`; start a new preview rather
+than silently mixing draft versions. An edition reader remains attached to its
+resolved publication. Saving a draft does not publish it.
+
+MCP `preview_flow` returns saved prose as Markdown or inert HTML. It does not
+execute a full reader session. Test every choice, fact update and automatic
+branch in the actual player, including fallback, joins and saved state.
+
+## Compatibility reading routes
+
 
 Draft playback requires an authoring session and permission to the story.
 Published reading uses a different route and an anonymous reader session where

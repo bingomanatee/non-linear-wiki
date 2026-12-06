@@ -58,3 +58,28 @@ and native source-example checks before updating snapshots with
 `scripts/snapshot-api.mjs`. These are local source inspections, not production
 HTTP tests or story mutations. Inspect changed native contracts and availability
 before regenerating; do not claim a source checkout is the hosted deployment.
+
+
+## Native v5 and MCP documentation
+
+The native v5 resource registry, public TypeScript declarations and exact MCP
+contract are reviewed snapshots of the owning application, not reconstructed
+from the retained compatibility HTTP adapters. To update them after reviewing
+the owning changes:
+
+```sh
+node scripts/snapshot-native.mjs /absolute/path/to/non-linear
+npm run reference:build
+npm run check
+npm run build
+```
+
+`verification/native-v5-source.json` identifies the owning source and whether
+it contained uncommitted changes when sampled. `build-native-catalog.mjs`
+renders every declared native field. MCP examples/types are checked against
+the exact snapshot; build-mcp never independently invents a tool contract.
+The retained controller references are labelled compatibility material.
+
+The MCP's documentation bundle consumes these canonical Markdown pages with
+a source revision. Authoring recipes, collections and decorators explain
+purpose as well as fields. Keep those guides aligned when changing contracts.

@@ -42,6 +42,7 @@ export const cases = {
       },
       editing_revision: 42,
       node_count: 2,
+      additional_roots: [],
       root: {
         id: id(2),
         kind: 'root',
@@ -240,3 +241,55 @@ export const cases = {
     output: receipt,
   },
 };
+
+
+const emptyCover = { image_id: null, source_image_id: null, revision: 1,
+  url: null };
+Object.assign(cases, {
+  get_art: { use_case: 'List one collection without loading image bytes.',
+    input: { story_id, version: 'editing', collection_id: id(70) },
+    output: { ...common, editing_revision: 42, items: [], next_cursor: null } },
+  get_art_subjects: { use_case: 'Find characters and their artwork collections.',
+    input: { story_id, version: 'editing', subject_type: 'character' },
+    output: { ...common, editing_revision: 42, subjects: [], next_cursor: null } },
+  get_story_cover: { use_case: 'Read the independent cover revision.',
+    input: { story_id }, output: { story_id, cover: emptyCover } },
+  set_story_cover: { use_case: 'Clear the cover without deleting source artwork.',
+    input: { story_id, request_id: 'clear-cover-001', expected_revision: 1,
+      image_id: null }, output: { story_id, request_id: 'clear-cover-001',
+      cover: { ...emptyCover, revision: 2 } } },
+  update_art: { use_case: 'Rename existing catalog art while retaining its bytes.',
+    input: { ...base, changes: [{ operation: 'update_image', image_id: id(30),
+      expected_revision: 7, catalog: { name: 'Wireframe stegosaur' } }] },
+    output: { ...receipt, updated_ids: [id(30)], affected_block_ids: [] } },
+  mutate_resources: { use_case: 'Create a reusable audio playlist.',
+    input: { ...base, changes: [{ operation: 'create',
+      resource_type: 'audio_playlist', identity: { id: id(80) },
+      expected_revision: 0, set: { name: 'Classroom narration' } }] },
+    output: { story_id, revision: 43, request_id: base.request_id, changes: [{
+      operation: 'create', resource_type: 'audio_playlist',
+      identity: { id: id(80) }, revision: 1 }] } },
+  describe_resources: { use_case: 'Discover code fields before editing source.',
+    input: { story_id, resource: 'code' }, output: { resources: [] } },
+  get_resources: { use_case: 'Read a decorator source by exact identity.',
+    input: { story_id, resource: 'code', identities: [{ id: id(90) }] },
+    output: { resource: 'code', records: [{ identity: { id: id(90) },
+      revision: 1, complete: true, omitted_fields: [], data: { id: id(90),
+        resource_table: 'content', resource_id: id(20), language: 'gdscript',
+        script: 'extends RefCounted\n', metadata: {} } }],
+      story_revision: 42, next_after: null } },
+  read_wiki: { use_case: 'Read how choices and remembered facts work together.',
+    input: { story_id, topic: 'api/authoring-v5', max_characters: 2000 },
+    output: { topic: 'api/authoring-v5',
+      source: 'https://wiki.nonlinearstory.com/api/authoring-v5',
+      text: '# Authoring choices and state branches\n', next_offset: null } },
+});
+
+Object.assign(cases, {
+  get_authoring_context: {
+    use_case: 'Discover the connected story from a fresh chat.',
+    input: {},
+    output: { story_id, story_title: 'The line', editing_revision: 42,
+      root_node_id: id(2), wiki_topic: 'index' },
+  },
+});

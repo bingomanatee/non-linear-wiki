@@ -1,0 +1,387 @@
+{
+  "reviewed_date": "2026-12-06",
+  "pages": 73,
+  "native_resources": 55,
+  "mcp_implemented_tools": 18,
+  "mcp_optional_proposals": 2,
+  "method": "Owning-source API/registry/MCP comparison, exhaustive Markdown inventory, targeted corrections, exact schema snapshots, compatibility labelling, schema/example/type/link checks and executed visual review.",
+  "visual_review": {
+    "surface": "local built VitePress preview",
+    "desktop": "default Chrome viewport 1648x850",
+    "mobile": "390x844",
+    "observed": [
+      "MCP guide header, navigation and readable content",
+      "collections guide narrow layout",
+      "local search GDScript returned and opened decorator guide"
+    ],
+    "limitations": "Existing editor screenshots remain dated Dec2; no fresh visual acceptance of every Studio dialog."
+  },
+  "deployment": "Parent coordinates live MCP/wiki publication and authenticated checks; this record does not infer deployment from source.",
+  "inventory": [
+    {
+      "path": "docs/api/ai-editors.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "a0090f04487a15a924aa3795de25d9c39a9b138ae9bc9778ec92e5d090ec8a2b"
+    },
+    {
+      "path": "docs/api/authentication.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "663121cd5ebc563bc5b976853b289ecdee1eedcbffff02ded9c9aca1b9ba76c1"
+    },
+    {
+      "path": "docs/api/author-tokens.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "4139ea46ac0060a2b1db7375de3b8af8b13b76fd55f481e91acef9bbc1589712"
+    },
+    {
+      "path": "docs/api/authoring-v5.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "5db2c0ab603fd1edce7352506c96e111f9bcf28f9e512330f9b54adba00a16ae"
+    },
+    {
+      "path": "docs/api/choose-your-own-player.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "1ea575db312736c0db389f21e6b8ba4987808d65c6fc91b517120144f6bec379"
+    },
+    {
+      "path": "docs/api/collections.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "6c00dc63b81c238f5cad7656c6a122b4d628b1447760922a2330762f0afab8ac"
+    },
+    {
+      "path": "docs/api/concurrency.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "bfa2b2c9329ceadd69cc7913b15ea5560d3fa2e30736f00beffe64ad1c36e395"
+    },
+    {
+      "path": "docs/api/decorators.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "3940fa1187dcda78830202e13757979915d9a88dabf47c6fd9a15ac26e7bf9a7"
+    },
+    {
+      "path": "docs/api/endpoints.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "2771939dbd166ed7d8f1e070ab8ead8773cafdc6836e6b6b423ff277e074864b"
+    },
+    {
+      "path": "docs/api/errors.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "f5b4070ccfbb8c78d0ebae01a1a34020502c2b0573d9d2fb5e8430d0baba1f01"
+    },
+    {
+      "path": "docs/api/http-contract.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "183649530bb275b04f7e58acea31e75445ca027d4a84d8fff9c45bf6f6a83168"
+    },
+    {
+      "path": "docs/api/index.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "7091c6c84dbf9e8c3e1187da54d6d7f5bc872fdff03ffd5e9552d7709c18e556"
+    },
+    {
+      "path": "docs/api/mcp.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "caf27c16bf5622b6d22d717385f05bec54a1c6b344851cd81c0ae1554ee5d9df"
+    },
+    {
+      "path": "docs/api/media.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "a267d8d5f287503950206b3c10ca2196e1afc43ac79a04a3b5100a563a1b50b2"
+    },
+    {
+      "path": "docs/api/native-resources.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "4401bbed3c5def201d7c9607fe5da35b5430bc8e83dca83a26d46ef88b6cb2e5"
+    },
+    {
+      "path": "docs/api/native-v5.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "6592d529185b6339176dcbdb70322b172c019bd82e2de9e01c7d013a106d63de"
+    },
+    {
+      "path": "docs/api/player-access.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "f1b1fa128d01c876f63210aa493b536202df7d74b6ed6862c90c478c97df0a0c"
+    },
+    {
+      "path": "docs/api/preview.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "207fc21037328cbf45e692af034f2cbb122bd703b79d558346dc1db1ab6f1882"
+    },
+    {
+      "path": "docs/api/reference/server-assist-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "9313f20547d20ae406bf3d92686ba07984488ecb9c98458f9bd19e4a72ea75df"
+    },
+    {
+      "path": "docs/api/reference/server-character-ai-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "3fa2ab18ab6277c1c9a19de01bb4241cad4b892f29480af71d8c57652baea00a"
+    },
+    {
+      "path": "docs/api/reference/server-characters-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "b3fbc839081a98c08259a797a3952fe0dee71862b1966c6317355399e18dde03"
+    },
+    {
+      "path": "docs/api/reference/server-comments-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "9b219997ca4da4e2d4681bb5e8dd1641a3fca5308f080703040910c147b054ee"
+    },
+    {
+      "path": "docs/api/reference/server-conditions-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "a84d8a09d8c3559ea7beb6469edbae4d43ee975f8f939e68596c998a372a93fe"
+    },
+    {
+      "path": "docs/api/reference/server-content-index-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "529fcbef98d5f0689dcd50597f8a7a15e6bac933d2ec5dcd7d353286987051ac"
+    },
+    {
+      "path": "docs/api/reference/server-conversation-ai-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "4246208c3c14316914f74602cf3557ed8cce00825c0eb44839a7bff5384515e8"
+    },
+    {
+      "path": "docs/api/reference/server-conversations-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "51ebdbb33625f160584b77cee0ee518c9fb5b8ed822a08d284fa96bfb7600650"
+    },
+    {
+      "path": "docs/api/reference/server-creation-portrait-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "f157949f5cb73a77304d3c98e7bfe384b3017311038f12b4de4f5c44f8989514"
+    },
+    {
+      "path": "docs/api/reference/server-edition-outline-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "e9b1f4196001840f16860e5fa8af3ca58ff995c8c9c7b5230d184f5be8f9f198"
+    },
+    {
+      "path": "docs/api/reference/server-editions-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "00f9c81a3e2bdefb4ff76756fabd8f327a7e74ce7ebbceb844910832d0bfad84"
+    },
+    {
+      "path": "docs/api/reference/server-image-input-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "35f0e7f0ce3eedfa861ca15e1f514d396b359100c9c21b76545a4bca80a0158b"
+    },
+    {
+      "path": "docs/api/reference/server-image-records-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "9a38c61fee2b83d27348d899211fc5c1658c0b4f0c70f86ad663991e5e77ab68"
+    },
+    {
+      "path": "docs/api/reference/server-playthrough-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "d453d30f2cb7b4ede855a84c78e78500adeee94a25f3727223763626c2662232"
+    },
+    {
+      "path": "docs/api/reference/server-relationships-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "33a1c7d9af11452be7964e461ec5330dc3230021667791f699e06fe0962d93f0"
+    },
+    {
+      "path": "docs/api/reference/server-review-messages-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "0f1203e9bb01e48dbdced6402ca27e85111e93444f8fea52172da1b960803ecf"
+    },
+    {
+      "path": "docs/api/reference/server-session-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "8a94dcadae06882a8664f540c71a8789092657f447b58f30bded1f5be6e6278e"
+    },
+    {
+      "path": "docs/api/reference/server-staging-assist-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "f76692b01e36a84f2b0fe2ea4a25a71ff66496fb00bba82c3c9959f50148d0e5"
+    },
+    {
+      "path": "docs/api/reference/server-state-types-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "69a349101df43d3d34eaa18e89783cc5098d5b093c3b3748d6d4041711e514ad"
+    },
+    {
+      "path": "docs/api/reference/server-stories-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "5055b47ebc3580f421dde0f7e45afb7d657022906ce64cc3846069603b73f8c5"
+    },
+    {
+      "path": "docs/api/reference/server-story-export-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "e69e0baa9dbc12806e37a198b0e6323e69cbe7f0e43ba211834eecc20cf9fa48"
+    },
+    {
+      "path": "docs/api/reference/server-story-states-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "2cfd1dcd9dd3bb8a2e37e88d41bfda0c590aafbc8cdc0ee960507626dbec3032"
+    },
+    {
+      "path": "docs/api/reference/server-trash-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "9e199c75a4710dbc3c38a426cde303e93a4c74455aff13ceadb58ed444fec7fa"
+    },
+    {
+      "path": "docs/api/reference/story-server-access-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "37671b2bf3395e4340966009642bd7d6e6530273b55189827d458f98a1c66ce9"
+    },
+    {
+      "path": "docs/api/reference/story-server-author-tokens-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "3f7e55c3c97aaad1fcaa10d433e3dc7ce6bcb5c4102215061840f0a536c5e274"
+    },
+    {
+      "path": "docs/api/reference/story-server-collection-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "d27cf5101e9365a03db5be966821a510fc0d5a05ebbdfc4ee30d2b0cf603c683"
+    },
+    {
+      "path": "docs/api/reference/story-server-delivery-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "a8d000bf8aca4979ddbee4e1fdd2a07bd4b40485b404c1456f3c3dd9283c83bd"
+    },
+    {
+      "path": "docs/api/reference/story-server-player-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "fbd180cb94a0d3b3c0463534a05e9093d4ed7dd76a625dfc9a012194346df1ec"
+    },
+    {
+      "path": "docs/api/reference/story-server-publication-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "3f3d3b53c6245cf539af56ccb86e48787f0a920c2275f93e52deb756d62c7423"
+    },
+    {
+      "path": "docs/api/reference/story-server-reader-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "e452478031c16415847b14460cc98120c2c2215f7d2947ad09d2f5e5155fdbd1"
+    },
+    {
+      "path": "docs/api/reference/story-server-stories-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "20e3ed9abe997863160ff8fc8a568acbb78e4e647a801dfa2e780708b087e291"
+    },
+    {
+      "path": "docs/api/reference/story-server-story-image-controller.md",
+      "review": "compatibility-reference-labelled",
+      "sha256": "73da71e7d25190d268ba42a974f523e0df562bced02b0975ea63b742b3c69f28"
+    },
+    {
+      "path": "docs/api/resources.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "420bf643bc3f13ca6114df0e6fe02766d3be621804cda67d0e0701911fbd6f8f"
+    },
+    {
+      "path": "docs/api/stories.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "efc6bfd171b878ebf047d75881e39080c5542003b3e417f48bbf4a202250f667"
+    },
+    {
+      "path": "docs/api/versioning.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "54cf2f0b65e114ff60b08eca969b100f2f0fd5de39d1a81fe954a4444b652a7f"
+    },
+    {
+      "path": "docs/contributing.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "dd1c60a41b75c2862567ad50239fe0bd21f724e43497fff70c91792ce28d0d97"
+    },
+    {
+      "path": "docs/guide/access.md",
+      "review": "editor-guide-with-dated-screenshot-boundary",
+      "sha256": "0c9b9a3c3b65785a3f5a19efff70f97acba573d2a5edfcbb6f5c6ef11a3b2388"
+    },
+    {
+      "path": "docs/guide/actions.md",
+      "review": "editor-guide-with-dated-screenshot-boundary",
+      "sha256": "1de296bd0fff0beecf443e7174fc10e4e88069b849ca50b568b84c3327dea71e"
+    },
+    {
+      "path": "docs/guide/conversations.md",
+      "review": "editor-guide-with-dated-screenshot-boundary",
+      "sha256": "51be2dc9f8a64ed087e4a284c725a7672b4afa99122592cf646ecbed6c1f0930"
+    },
+    {
+      "path": "docs/guide/facts.md",
+      "review": "editor-guide-with-dated-screenshot-boundary",
+      "sha256": "83d6f0899ec7c716996037f2c15c53d3209df8cad91cf3d062f5d0bfe2d47147"
+    },
+    {
+      "path": "docs/guide/getting-started.md",
+      "review": "editor-guide-with-dated-screenshot-boundary",
+      "sha256": "40f8de5e27ce70bf4c322948148edbecf28d1f42e482e5f58614b3c28def4c33"
+    },
+    {
+      "path": "docs/guide/inventory.md",
+      "review": "editor-guide-with-dated-screenshot-boundary",
+      "sha256": "30cf795bc9c2d0a66c4575ebcb2e9b1746bdd093b2b7ef2e15569ea2489c4d60"
+    },
+    {
+      "path": "docs/guide/people.md",
+      "review": "editor-guide-with-dated-screenshot-boundary",
+      "sha256": "ad17409eb174d91172537c33a7feda1d4a59d6e2aafe6bb906f89663f071f752"
+    },
+    {
+      "path": "docs/guide/places.md",
+      "review": "editor-guide-with-dated-screenshot-boundary",
+      "sha256": "57a3d66a710c285d825f295a1b3a24bca5241818b451ac209e7757b07b7c3dc6"
+    },
+    {
+      "path": "docs/guide/preview-and-editions.md",
+      "review": "editor-guide-with-dated-screenshot-boundary",
+      "sha256": "3b1a581c095169e5dc1ec33b14f7fb228d9316fe269d9aae7243c581fed27db2"
+    },
+    {
+      "path": "docs/guide/story-flow.md",
+      "review": "editor-guide-with-dated-screenshot-boundary",
+      "sha256": "38a7286b786bf0d83e99bae611adac4e5c057d1cfe2bb03d3eb0c92514e3d844"
+    },
+    {
+      "path": "docs/guide/story-state.md",
+      "review": "editor-guide-with-dated-screenshot-boundary",
+      "sha256": "5b8a0aed3ffe20dae5c10867780e12a3799fae2d6e56ddc97a0983b01becd635"
+    },
+    {
+      "path": "docs/index.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "04fd2f7517a2b82cd079cb4094d2aaefbcbf0da6c52953ba12017dc9bb2570fc"
+    },
+    {
+      "path": "docs/principles/choices.md",
+      "review": "stable-storytelling-principles",
+      "sha256": "f84aa7c97e7e26b0025700ae3ab5fe0f94487f98b93a195a9c17ded4fa8bf029"
+    },
+    {
+      "path": "docs/principles/dialogue.md",
+      "review": "stable-storytelling-principles",
+      "sha256": "ff71bd0b85c31e8136110b4578c075bd901ab137b130acd847178f8af4169149"
+    },
+    {
+      "path": "docs/principles/index.md",
+      "review": "stable-storytelling-principles",
+      "sha256": "09f799a6f5c0a1cdbef1a66a1b662cd2336411e9883eb48f6fee75866e438140"
+    },
+    {
+      "path": "docs/principles/state.md",
+      "review": "stable-storytelling-principles",
+      "sha256": "8dc5e1783f035e1b21d5e714ba4c897e99b9e4899bd3018a638fafbf062279d3"
+    },
+    {
+      "path": "docs/principles/structures.md",
+      "review": "stable-storytelling-principles",
+      "sha256": "b38f5331d2ebc2f126bfd1b979984210ca3306e1bfc7e72d63d9d2624bf8f8cb"
+    },
+    {
+      "path": "docs/principles/testing.md",
+      "review": "stable-storytelling-principles",
+      "sha256": "500fdf5b4506206f502272eb47fa848f4ec922a6c6b5adf96c28b79d6532dfe8"
+    },
+    {
+      "path": "docs/review-status.md",
+      "review": "current-v5-or-explicit-compatibility-guidance",
+      "sha256": "3fe1b57c17bb82f21fdca1907fc5a6f2d0e5d1b270158041142fbdbfc5f16da1"
+    }
+  ]
+}

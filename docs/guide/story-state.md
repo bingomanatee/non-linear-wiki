@@ -26,3 +26,9 @@ not the same operation as changing a reader's progress.
 For typed values and bounds, use [Facts](./facts). For calculations and updates,
 use [Actions](./actions). [State and consequences](../principles/state) explains
 how to choose a small, useful state model.
+
+
+Runtime state-based branching is available in **Story Flow** through Branch
+blocks, facts and updates. The planning canvas limitation above does not mean
+that all remembered-state routing is unavailable. See the
+[v5 branch workflow](../api/authoring-v5) for the distinction and testing.

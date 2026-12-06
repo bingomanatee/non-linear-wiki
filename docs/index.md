@@ -26,8 +26,9 @@ features:
 ## A guide to the current editor
 
 This wiki is being rebuilt from the current application. The editor guides
-use newly captured screens and describe the behavior checked on
-**December 2, 2026**. Older wiki articles have not been copied in bulk.
+retain screens captured on **December 2, 2026**. The v5 API, MCP,
+collections and decorator contracts were reviewed against their owning
+source on **December 6, 2026**. Older wiki articles have not been copied in bulk.
 
 Start with [Getting started](./guide/getting-started), or choose a topic in
 navigation. [Review status](./review-status) explains what has been checked

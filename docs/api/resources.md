@@ -1,8 +1,13 @@
-# Native resource queries and patches
+# Compatibility resource queries and patches
 
-**Availability:** these routes are present in current `main` source. They are
-not part of the older hosted-compatible baseline. Check deployment support
-before calling them. The [full endpoint contract](./reference/story-server-stories-controller)
+For the native v5 editor and MCP, use [native v5 resource routes](./native-v5),
+the [complete native catalog](./native-resources), and
+[authoring recipes](./authoring-v5). This retained page describes the older
+`/studio-api/` adapter and its plural whole-document resource names. It is not
+the v5 `/records/{resource}/query` or `/changes` contract.
+
+**Profile:** these routes belong to the retained compatibility snapshot.
+Use them only for a client intentionally targeting that adapter. The [full endpoint contract](./reference/story-server-stories-controller)
 and [OpenAPI download](/specifications/http-main.openapi.json) contain their
 complete schemas.
 

@@ -14,6 +14,7 @@
       "schema_profile": "studio-containment-v5",
       "editing_revision": 42,
       "node_count": 2,
+      "additional_roots": [],
       "root": {
         "id": "00000000-0000-4000-8000-000000000002",
         "kind": "root",
@@ -316,6 +317,215 @@
         "00000000-0000-4000-8000-000000000020"
       ],
       "warnings": []
+    }
+  },
+  "get_art": {
+    "use_case": "List one collection without loading image bytes.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "version": "editing",
+      "collection_id": "00000000-0000-4000-8000-000000000070"
+    },
+    "output": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "resolved_version": {
+        "requested": "editing",
+        "edition_id": null,
+        "editing_revision": 42
+      },
+      "schema_profile": "studio-containment-v5",
+      "editing_revision": 42,
+      "items": [],
+      "next_cursor": null
+    }
+  },
+  "get_art_subjects": {
+    "use_case": "Find characters and their artwork collections.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "version": "editing",
+      "subject_type": "character"
+    },
+    "output": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "resolved_version": {
+        "requested": "editing",
+        "edition_id": null,
+        "editing_revision": 42
+      },
+      "schema_profile": "studio-containment-v5",
+      "editing_revision": 42,
+      "subjects": [],
+      "next_cursor": null
+    }
+  },
+  "get_story_cover": {
+    "use_case": "Read the independent cover revision.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001"
+    },
+    "output": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "cover": {
+        "image_id": null,
+        "source_image_id": null,
+        "revision": 1,
+        "url": null
+      }
+    }
+  },
+  "set_story_cover": {
+    "use_case": "Clear the cover without deleting source artwork.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "request_id": "clear-cover-001",
+      "expected_revision": 1,
+      "image_id": null
+    },
+    "output": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "request_id": "clear-cover-001",
+      "cover": {
+        "image_id": null,
+        "source_image_id": null,
+        "revision": 2,
+        "url": null
+      }
+    }
+  },
+  "update_art": {
+    "use_case": "Rename existing catalog art while retaining its bytes.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "base_revision": 42,
+      "request_id": "edit-arrival-001",
+      "changes": [
+        {
+          "operation": "update_image",
+          "image_id": "00000000-0000-4000-8000-000000000030",
+          "expected_revision": 7,
+          "catalog": {
+            "name": "Wireframe stegosaur"
+          }
+        }
+      ]
+    },
+    "output": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "editing_revision": 43,
+      "request_id": "edit-arrival-001",
+      "updated_ids": [
+        "00000000-0000-4000-8000-000000000030"
+      ],
+      "deleted_ids": [],
+      "affected_block_ids": [],
+      "warnings": []
+    }
+  },
+  "mutate_resources": {
+    "use_case": "Create a reusable audio playlist.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "base_revision": 42,
+      "request_id": "edit-arrival-001",
+      "changes": [
+        {
+          "operation": "create",
+          "resource_type": "audio_playlist",
+          "identity": {
+            "id": "00000000-0000-4000-8000-000000000080"
+          },
+          "expected_revision": 0,
+          "set": {
+            "name": "Classroom narration"
+          }
+        }
+      ]
+    },
+    "output": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "revision": 43,
+      "request_id": "edit-arrival-001",
+      "changes": [
+        {
+          "operation": "create",
+          "resource_type": "audio_playlist",
+          "identity": {
+            "id": "00000000-0000-4000-8000-000000000080"
+          },
+          "revision": 1
+        }
+      ]
+    }
+  },
+  "describe_resources": {
+    "use_case": "Discover code fields before editing source.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "resource": "code"
+    },
+    "output": {
+      "resources": []
+    }
+  },
+  "get_resources": {
+    "use_case": "Read a decorator source by exact identity.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "resource": "code",
+      "identities": [
+        {
+          "id": "00000000-0000-4000-8000-000000000090"
+        }
+      ]
+    },
+    "output": {
+      "resource": "code",
+      "records": [
+        {
+          "identity": {
+            "id": "00000000-0000-4000-8000-000000000090"
+          },
+          "revision": 1,
+          "complete": true,
+          "omitted_fields": [],
+          "data": {
+            "id": "00000000-0000-4000-8000-000000000090",
+            "resource_table": "content",
+            "resource_id": "00000000-0000-4000-8000-000000000020",
+            "language": "gdscript",
+            "script": "extends RefCounted\n",
+            "metadata": {}
+          }
+        }
+      ],
+      "story_revision": 42,
+      "next_after": null
+    }
+  },
+  "read_wiki": {
+    "use_case": "Read how choices and remembered facts work together.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "topic": "api/authoring-v5",
+      "max_characters": 2000
+    },
+    "output": {
+      "topic": "api/authoring-v5",
+      "source": "https://wiki.nonlinearstory.com/api/authoring-v5",
+      "text": "# Authoring choices and state branches\n",
+      "next_offset": null
+    }
+  },
+  "get_authoring_context": {
+    "use_case": "Discover the connected story from a fresh chat.",
+    "input": {},
+    "output": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "story_title": "The line",
+      "editing_revision": 42,
+      "root_node_id": "00000000-0000-4000-8000-000000000002",
+      "wiki_topic": "index"
     }
   }
 }

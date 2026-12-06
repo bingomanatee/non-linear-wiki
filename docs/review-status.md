@@ -1,29 +1,41 @@
 # Review status
 
-This first edition was written from the current Studio and its compatible
-server source, reviewed on **December 2, 2026**. Screenshots are new captures
-from the running application, not images carried over from the old wiki.
+The wiki was audited against the owning native v5 API, current MCP tool
+contract and normalized resource registry on **December 6, 2026**. The
+[API overview](./api/) now distinguishes current `/v5/` authoring from the
+retained controller compatibility references.
 
-## Included
+## Reviewed documentation
 
-- The primary Studio pages and the draft/published edition distinction.
-- Explicit flow context controls, parent breadcrumbs, and editable related rows.
-- Conversation cards, story-level typography, and shortened expanded previews.
-- Story-specific player access, separated from authoring authorization.
-- External HTTP contracts, native schemas, TypeScript declarations, JSON
-  examples, permissions, limits, errors, and concurrency rules.
-- Source-profile and deployment distinctions, plus the complete proposed MCP.
-- Fresh practical articles on nonlinear storytelling.
+- Every Markdown page was inventoried for version, API and MCP drift.
+- The exact MCP schema now replaces the independently reconstructed eight-tool
+  specification. All 18 registered tools, five artwork/cover additions and
+  native resource/wiki tools are documented; two optional proposals stay
+  explicitly unregistered.
+- Native routes, TypeScript declarations and the complete closed field catalog
+  cover choices, state-driven Story Flow branches, facts/actions, inventory,
+  dialogue, characters, places, artwork, audio collections and playlists,
+  production staging and opaque decorator source.
+- Source writing/readback covers TypeScript and GDScript with exact resource
+  targeting. Execution remains the consuming engine's responsibility.
+- HOW/WHY guides explain shared memberships, ordered/repeated clips, reference
+  identity, branching, revision conflicts, retries and player verification.
+- Retained compatibility controller pages are explicitly labelled and link to
+  native v5. Their source snapshots are preserved rather than misrepresented
+  as the new HTTP API.
 
-## Deliberately not claimed as complete
+## Evidence boundaries
 
-- Story State runtime execution: it remains a planning tool and a substantial
-  future integration task.
-- Production rollout of the implemented author-token feature branch.
-- An operational OAuth/MCP connection or dedicated authoring agent; the MCP
-  contract is a documented proposal, not a deployed integration.
-- Newer resource APIs that are not part of the deployed compatible server.
-- A comprehensive reference for every dialog or an exhaustive security audit.
+Editor screenshots were captured on December 2, 2026. They remain historical
+illustrations of the checked editor; this source audit does not claim fresh
+visual acceptance of every current dialog. Story State's planning canvas
+remains distinct from executable state-driven branches in Story Flow.
 
-The existing Wiki.js content and database have been preserved. Old material can
-be reviewed and rewritten topic by topic; it has not been migrated in bulk.
+An exact source snapshot, schema/example/link checks and a successful static
+build establish documentation consistency. Production endpoint activation,
+authenticated MCP authoring and each external client connection require their
+own live checks. Release receipts record those checks rather than inferring
+them from a page's presence.
+
+The older Wiki.js source and database remain untouched. This wiki is the
+file-based static site backed by its GitHub repository.

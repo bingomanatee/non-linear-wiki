@@ -1,0 +1,4132 @@
+[
+  {
+    "table_name": "action",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "name",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "title",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "output_type",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "script",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "parameters",
+        "nullable": false,
+        "udt_name": "jsonb",
+        "data_type": "jsonb",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "biography_field",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "person_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "label",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "multiline",
+        "nullable": false,
+        "udt_name": "bool",
+        "data_type": "boolean",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "value",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "person_id", "id"]
+  },
+  {
+    "table_name": "carrying_capacity",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "person_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "max_weight",
+        "nullable": true,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "max_volume",
+        "nullable": true,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "choice_option",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "choice_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "choice_kind",
+        "nullable": false,
+        "udt_name": "content_kind",
+        "data_type": "USER-DEFINED",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "label",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "description",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "outcome",
+        "nullable": false,
+        "udt_name": "choice_outcome",
+        "data_type": "USER-DEFINED",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "reference_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "conversation_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "conversation_target_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "fact_id",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "image",
+        "nullable": true,
+        "udt_name": "jsonb",
+        "data_type": "jsonb",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "branch_condition",
+        "nullable": true,
+        "udt_name": "jsonb",
+        "data_type": "jsonb",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "artwork_collection_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "containment_node",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "content_type",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "kind",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "title",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "name",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "description",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "containment_record",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "node_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "record_type",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "record_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "role",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "content",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "kind",
+        "nullable": false,
+        "udt_name": "content_kind",
+        "data_type": "USER-DEFINED",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "name",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "description",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "title",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "fact_id",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "logic_mode",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "action_id",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "branch_predicate",
+        "nullable": true,
+        "udt_name": "jsonb",
+        "data_type": "jsonb",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "artwork_collection_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "content_rule",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "content_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "fact_id",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "value",
+        "nullable": false,
+        "udt_name": "jsonb",
+        "data_type": "jsonb",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "expressions_enabled",
+        "nullable": false,
+        "udt_name": "bool",
+        "data_type": "boolean",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "conversation",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "title",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "content_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "kind",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "target_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "fonts",
+        "nullable": true,
+        "udt_name": "jsonb",
+        "data_type": "jsonb",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "audio_collection_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "audio_playlist_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "conversation_call",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "content_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "kind",
+        "nullable": false,
+        "udt_name": "content_kind",
+        "data_type": "USER-DEFINED",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "conversation_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "content_id"]
+  },
+  {
+    "table_name": "conversation_statement",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "conversation_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "person_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "text",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "speaker",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "audio_collection_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "audio_playlist_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "default_style",
+    "columns": [
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "kind",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "font_family",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "font_size",
+        "nullable": true,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "font_weight",
+        "nullable": true,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "line_height",
+        "nullable": true,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "margin_bottom",
+        "nullable": true,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "font_style",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "text_decoration",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "text_align",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      }
+    ],
+    "keys": ["id"]
+  },
+  {
+    "table_name": "fact",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "title",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "name",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "kind",
+        "nullable": false,
+        "udt_name": "fact_kind",
+        "data_type": "USER-DEFINED",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "description",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "can_be_unset",
+        "nullable": false,
+        "udt_name": "bool",
+        "data_type": "boolean",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "multiple_values_allowed",
+        "nullable": false,
+        "udt_name": "bool",
+        "data_type": "boolean",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "default_is_unset",
+        "nullable": false,
+        "udt_name": "bool",
+        "data_type": "boolean",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "default_boolean",
+        "nullable": true,
+        "udt_name": "bool",
+        "data_type": "boolean",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "default_numeric",
+        "nullable": true,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "default_text",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "default_option_id",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "minimum",
+        "nullable": true,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "maximum",
+        "nullable": true,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "code",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false,
+        "generated_on_insert": true
+      },
+      {
+        "name": "source",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "system_key",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "show_in_summary",
+        "nullable": false,
+        "udt_name": "bool",
+        "data_type": "boolean",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "fact_benchmark",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "fact_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "label",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "threshold",
+        "nullable": false,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "fact_id", "id"]
+  },
+  {
+    "table_name": "fact_default_option",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "fact_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "option_id",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "fact_expression",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "content_rule_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "state_rule_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "choice_option_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "state_option_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "owner_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": true
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "predicate",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "value",
+        "nullable": false,
+        "udt_name": "jsonb",
+        "data_type": "jsonb",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "upper_value",
+        "nullable": true,
+        "udt_name": "jsonb",
+        "data_type": "jsonb",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "fact_option",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "fact_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "label",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "fact_id", "id"]
+  },
+  {
+    "table_name": "artwork",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "data_uri",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "catalog",
+        "nullable": true,
+        "udt_name": "jsonb",
+        "data_type": "jsonb",
+        "has_default": false,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "inventory_outcome",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "option_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "quantity",
+        "nullable": true,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "result",
+        "nullable": true,
+        "udt_name": "bool",
+        "data_type": "boolean",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "inventory_requirement",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "test_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "item_type_id",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "quantity",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "inventory_test",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "content_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "kind",
+        "nullable": false,
+        "udt_name": "content_kind",
+        "data_type": "USER-DEFINED",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "mode",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "owner_id",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "item_type_id",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "item_instance",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "item_type_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "name",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "edition",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "person_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "place_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "content_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "shop_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "item_type",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "title",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "description",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "image_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "base_price",
+        "nullable": false,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "weight",
+        "nullable": false,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "volume",
+        "nullable": false,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "artwork_collection_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "jump",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "content_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "kind",
+        "nullable": false,
+        "udt_name": "content_kind",
+        "data_type": "USER-DEFINED",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "continue",
+        "nullable": false,
+        "udt_name": "bool",
+        "data_type": "boolean",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "reference_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "content_id"]
+  },
+  {
+    "table_name": "option_statement",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "option_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "person_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "text",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "speaker",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "audio_collection_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "audio_playlist_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "option_id"]
+  },
+  {
+    "table_name": "panel",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "content_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "kind",
+        "nullable": false,
+        "udt_name": "content_kind",
+        "data_type": "USER-DEFINED",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "document",
+        "nullable": false,
+        "udt_name": "jsonb",
+        "data_type": "jsonb",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "audio_collection_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "audio_playlist_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "content_id"]
+  },
+  {
+    "table_name": "person",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "name",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "title",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "display_name",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "description",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "regard",
+        "nullable": false,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "image_source",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "image_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "avatar_background",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "avatar_eyes",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "avatar_glasses",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "avatar_hair",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "avatar_hair_color",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "avatar_mouth",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "avatar_nose",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "avatar_shirt",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "avatar_shirt_color",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "avatar_skin",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "code",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false,
+        "generated_on_insert": true
+      },
+      {
+        "name": "mode",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "artwork_collection_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "place",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "parent_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "title",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "name",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "description",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "address",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "kind",
+        "nullable": false,
+        "udt_name": "location_kind",
+        "data_type": "USER-DEFINED",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "map_image_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "primary_image_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "artwork_collection_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "place_board",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "place_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "board_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "place_content",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "place_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "content_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "place_coordinate",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "place_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "role",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "longitude",
+        "nullable": false,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "latitude",
+        "nullable": false,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "reference",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "target_type",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "target_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "relationship_setting",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "observer_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "target_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "initial",
+        "nullable": false,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "minimum",
+        "nullable": false,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "maximum",
+        "nullable": false,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "like_friction",
+        "nullable": true,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "dislike_friction",
+        "nullable": true,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "role_selling",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "person_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "shop_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "buy_enabled",
+        "nullable": false,
+        "udt_name": "bool",
+        "data_type": "boolean",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "sell_enabled",
+        "nullable": false,
+        "udt_name": "bool",
+        "data_type": "boolean",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "buy_rate",
+        "nullable": false,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "sell_rate",
+        "nullable": false,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "trade_cutoff",
+        "nullable": true,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "selling_profile",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "selling_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "relationship",
+        "nullable": false,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "buy_rate",
+        "nullable": false,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "sell_rate",
+        "nullable": false,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "shop",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "title",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "description",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "place_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "content_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "state_branch_option",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "title",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "description",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "target_flow_id",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "fact_id",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "expressions_enabled",
+        "nullable": false,
+        "udt_name": "bool",
+        "data_type": "boolean",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "branch_condition",
+        "nullable": true,
+        "udt_name": "jsonb",
+        "data_type": "jsonb",
+        "has_default": false,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "state_item",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "kind",
+        "nullable": false,
+        "udt_name": "state_item_kind",
+        "data_type": "USER-DEFINED",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "group_mode",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "fact_id",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "target_flow_id",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "branch_predicate",
+        "nullable": true,
+        "udt_name": "jsonb",
+        "data_type": "jsonb",
+        "has_default": false,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "state_rule",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "fact_id",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "value_kind",
+        "nullable": false,
+        "udt_name": "state_value_kind",
+        "data_type": "USER-DEFINED",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "boolean_value",
+        "nullable": true,
+        "udt_name": "bool",
+        "data_type": "boolean",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "numeric_value",
+        "nullable": true,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "option_id",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "expressions_enabled",
+        "nullable": false,
+        "udt_name": "bool",
+        "data_type": "boolean",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "state_rule_option",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "rule_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "option_id",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "story",
+    "columns": [
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "name",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "description",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "root_node_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "title",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "state_initialized",
+        "nullable": false,
+        "udt_name": "bool",
+        "data_type": "boolean",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "conversation_root_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "inventory_control",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "artwork_collection_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      }
+    ],
+    "keys": ["id"]
+  },
+  {
+    "table_name": "artwork_collection",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "title",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "principal_artwork_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "parent_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "purpose",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "artwork_membership",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "collection_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "artwork_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "role",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "tag",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "label",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "artwork_tag",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "membership_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "tag_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "audio",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "channel",
+        "nullable": false,
+        "udt_name": "int2",
+        "data_type": "smallint",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "duration",
+        "nullable": true,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "format",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "metadata",
+        "nullable": false,
+        "udt_name": "jsonb",
+        "data_type": "jsonb",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "path",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "player_token",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "source_id",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "source_table",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "source_type",
+        "nullable": true,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "speed",
+        "nullable": false,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "status",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "text",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "volume",
+        "nullable": false,
+        "udt_name": "float8",
+        "data_type": "double precision",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "speaker",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "audio_collection",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "name",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "audio_collection_clip",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "audio_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "collection_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "audio_playlist",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "name",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "audio_playlist_clip",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "audio_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "playlist_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "conversation_statement_audio",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "audio_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "statement_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "option_statement_audio",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "audio_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "option_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "panel_audio",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "audio_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "content_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "position",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": ["story_id", "id"]
+  },
+  {
+    "table_name": "code",
+    "columns": [
+      {
+        "name": "detached",
+        "nullable": false,
+        "udt_name": "bool",
+        "data_type": "boolean",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "resource_table",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "resource_id",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "script",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "language",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "metadata",
+        "nullable": true,
+        "udt_name": "jsonb",
+        "data_type": "jsonb",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      }
+    ],
+    "keys": [
+      "story_id",
+      "id"
+    ]
+  },
+  {
+    "table_name": "staging_plan",
+    "columns": [
+      {
+        "name": "story_id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "id",
+        "nullable": false,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "subject_type",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "subject_id",
+        "nullable": false,
+        "udt_name": "text",
+        "data_type": "text",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "members",
+        "nullable": false,
+        "udt_name": "jsonb",
+        "data_type": "jsonb",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "revision",
+        "nullable": false,
+        "udt_name": "int4",
+        "data_type": "integer",
+        "has_default": true,
+        "generated": false
+      },
+      {
+        "name": "metadata",
+        "nullable": true,
+        "udt_name": "jsonb",
+        "data_type": "jsonb",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "artwork_collection_id",
+        "nullable": true,
+        "udt_name": "uuid",
+        "data_type": "uuid",
+        "has_default": false,
+        "generated": false
+      },
+      {
+        "name": "composition",
+        "nullable": true,
+        "udt_name": "jsonb",
+        "data_type": "jsonb",
+        "has_default": false,
+        "generated": false
+      }
+    ],
+    "keys": [
+      "story_id",
+      "id"
+    ]
+  }
+]

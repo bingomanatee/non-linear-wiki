@@ -4,7 +4,17 @@ Check HTTP status before parsing a response as content. The services do not all
 use the same error envelope, and the older resource service does not promise a
 machine-readable code for every failure.
 
-## Native story service
+## Native v5 authoring
+
+Native `/v5/` authoring errors use `{ "error": "code" }`, with HTTP status
+indicating the class of failure. A revision conflict can include
+`current_revision`. Correct invalid requests, reauthenticate after 401, stop
+after permission denial, and reread/reconcile after 409. Constraint failures
+return native validation/reference codes. Unexpected server failures are
+sanitized as 503 `temporarily_unavailable`. See [the exact v5
+contract](./native-v5).
+
+## Compatibility story service
 
 A failed request normally returns a JSON object with `code`:
 

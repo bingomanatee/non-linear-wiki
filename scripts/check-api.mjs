@@ -103,12 +103,13 @@ for (const profile of ['main', 'compatible']) {
 }
 const mcp = read('docs/public/specifications/mcp-tools.json');
 const cases = read('docs/public/specifications/mcp.examples.json');
-assert.equal(mcp.status, 'implemented-v5-not-deployed');
+assert.deepEqual(mcp, read('verification/api-sources/mcp.json'),
+  'Published MCP contract drifted from reviewed owning source');
 assert.equal(mcp.contract_version, '5.0.0');
-assert.equal(
-  mcp.tools.filter((t) => t['x-status'] === 'implemented-core').length,
-  8,
-);
+for (const name of ['get_authoring_context', 'mutate_resources',
+  'get_resources', 'describe_resources', 'read_wiki'])
+  assert(mcp.tools.some(tool => tool.name === name &&
+    tool['x-status'] === 'implemented-core'), name + ' is missing');
 const ajv = new Ajv({ strict: false, allErrors: true });
 addFormats(ajv);
 for (const tool of mcp.tools) {
