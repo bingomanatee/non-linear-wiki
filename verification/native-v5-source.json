@@ -1,6 +1,6 @@
 {
-  "commit": "1926f54b7f0f1d3258878e490f1c2d99171cf9c3",
-  "working_tree": true,
+  "commit": "7366542b06d5129e2677b2617438ebe2280a0eff",
+  "working_tree": false,
   "files": {
     "projects/story-mcp/specification.json": "verification/api-sources/mcp.json",
     "apps/story-api-v5/src/model/resources.json": "verification/api-sources/native-v5-resources.json",

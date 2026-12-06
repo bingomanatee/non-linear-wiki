@@ -14,5 +14,11 @@
   "existing_navigation_and_styles_preserved": true,
   "production_test_player_rollout": "pending",
   "production_authenticated_write_readback": "unverified",
-  "wiki_deployed_in_this_followup": false
+  "wiki_deployed_in_this_followup": false,
+  "owning_source_commit": "7366542b06d5129e2677b2617438ebe2280a0eff",
+  "owning_source_test_evidence": [
+    "Real SDK/HTTP simulated dialogue, choices, state, inventory, restore and restart passed.",
+    "Token expiry, tamper, scope and revision rejection and zero persistent writes passed.",
+    "Focused core12/12 and legacy MCP HTTP passed in owning source."
+  ]
 }
