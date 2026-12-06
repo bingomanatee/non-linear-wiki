@@ -1,0 +1,88 @@
+{
+  "source_commit": "b2b3e6ed2e5c42cc36b62abdbca8a0d022106381",
+  "site": "https://wiki.nonlinearstory.com/",
+  "hosting_status": "SUCCEED",
+  "hosting": {
+    "service": "Amplify Hosting",
+    "app_id": "dad16wo1emx5k",
+    "region": "us-east-2",
+    "branch": "main",
+    "job_id": "6",
+    "started_at": "2026-12-06T22:20:08.553Z",
+    "completed_at": "2026-12-06T22:20:21.628Z"
+  },
+  "archive_sha256": "de09c6e5537bdf8a73834ac7cc3513287ea79c9e00388ba454e956e2eab017b3",
+  "archive_bytes": 3396929,
+  "archive_removed": true,
+  "files_verified": 339,
+  "verification_manifest_sha256": "dc2b45da86b0d75d68e088bd2bef7b439ec6a48783c2d39adca43b0ddacae292",
+  "deep_links": [
+    {
+      "url": "https://wiki.nonlinearstory.com/",
+      "status": 200,
+      "bytes": 16526
+    },
+    {
+      "url": "https://wiki.nonlinearstory.com/api/",
+      "status": 200,
+      "bytes": 34459
+    },
+    {
+      "url": "https://wiki.nonlinearstory.com/api/mcp",
+      "status": 200,
+      "bytes": 216589
+    },
+    {
+      "url": "https://wiki.nonlinearstory.com/api/native-v5",
+      "status": 200,
+      "bytes": 167779
+    },
+    {
+      "url": "https://wiki.nonlinearstory.com/api/native-resources",
+      "status": 200,
+      "bytes": 98736
+    },
+    {
+      "url": "https://wiki.nonlinearstory.com/api/collections",
+      "status": 200,
+      "bytes": 36708
+    },
+    {
+      "url": "https://wiki.nonlinearstory.com/api/decorators",
+      "status": 200,
+      "bytes": 40252
+    },
+    {
+      "url": "https://wiki.nonlinearstory.com/api/authoring-v5",
+      "status": 200,
+      "bytes": 46263
+    },
+    {
+      "url": "https://wiki.nonlinearstory.com/guide/story-state",
+      "status": 200,
+      "bytes": 32462
+    }
+  ],
+  "mcp_implemented_tools": 18,
+  "mcp_optional_proposals": 2,
+  "native_resource_tables": 55,
+  "native_image_alias": true,
+  "markdown_pages_audited": 73,
+  "local_checks": {
+    "retained_compatibility_http_contracts": 256,
+    "mcp_examples": 20,
+    "typescript_modules": 43,
+    "static_build": "passed"
+  },
+  "visual_checks": [
+    "Local desktop MCP guide and390x844 collections guide",
+    "Published desktop collections guide",
+    "Published GDScript search returned and opened source guidance",
+    "Published390x844 decorator guide after settled navigation"
+  ],
+  "boundaries": [
+    "Existing Studio screenshots remain dated December2; this is not fresh UI signoff of every Studio dialog.",
+    "MCP endpoint activation and authenticated authoring/client checks are separate from this static wiki release.",
+    "Source snapshots identify their owning commit and exact file hashes; source working_tree:true is explicit."
+  ]
+}
