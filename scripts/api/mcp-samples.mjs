@@ -1,4 +1,7 @@
 import { id, richText } from './samples.mjs';
+import nativeRegistry
+  from '../../verification/api-sources/native-v5-resources.json'
+  with { type: 'json' };
 
 const story_id = id(1);
 const base = { story_id, base_revision: 42, request_id: 'edit-arrival-001' };
@@ -144,7 +147,7 @@ export const cases = {
         },
       ],
     },
-    output: receipt,
+    output: { ...receipt, updated_ids: [id(21)] },
   },
   delete_blocks: {
     use_case: 'Soft-delete an unreferenced draft block.',
@@ -270,11 +273,23 @@ Object.assign(cases, {
       operation: 'create', resource_type: 'audio_playlist',
       identity: { id: id(80) }, revision: 1 }] } },
   describe_resources: { use_case: 'Discover code fields before editing source.',
-    input: { story_id, resource: 'code' }, output: { resources: [] } },
+    input: { story_id, resource: 'code' }, output: { resources: (() => {
+      const spec = nativeRegistry.find(row => row.table_name === 'code');
+      const identity_keys = spec.keys.filter(key => key !== 'story_id');
+      const writable_fields = spec.columns.filter(column =>
+        !column.generated && !['story_id', 'revision', ...identity_keys]
+          .includes(column.name)).map(column => column.name);
+      return [{ resource: 'code', identity_keys, writable_fields,
+        required_on_create: spec.columns.filter(column =>
+          !column.nullable && !column.has_default && !column.generated &&
+          !column.generated_on_insert &&
+          writable_fields.includes(column.name)).map(column => column.name),
+        fields: spec.columns }];
+    })() } },
   get_resources: { use_case: 'Read a decorator source by exact identity.',
     input: { story_id, resource: 'code', identities: [{ id: id(90) }] },
     output: { resource: 'code', records: [{ identity: { id: id(90) },
-      revision: 1, complete: true, omitted_fields: [], data: { id: id(90),
+      revision: 1, complete: true, omitted_fields: [], data: { id: id(90), story_id, revision: 1, detached: false,
         resource_table: 'content', resource_id: id(20), language: 'gdscript',
         script: 'extends RefCounted\n', metadata: {} } }],
       story_revision: 42, next_after: null } },

@@ -352,7 +352,7 @@ order.
     "editing_revision": 43,
     "request_id": "edit-arrival-001",
     "updated_ids": [
-      "00000000-0000-4000-8000-000000000020"
+      "00000000-0000-4000-8000-000000000021"
     ],
     "deleted_ids": [],
     "affected_block_ids": [
@@ -916,7 +916,100 @@ their purpose and relationships.
     "resource": "code"
   },
   "output": {
-    "resources": []
+    "resources": [
+      {
+        "resource": "code",
+        "identity_keys": [
+          "id"
+        ],
+        "writable_fields": [
+          "detached",
+          "resource_table",
+          "resource_id",
+          "script",
+          "language",
+          "metadata"
+        ],
+        "required_on_create": [
+          "resource_table",
+          "resource_id"
+        ],
+        "fields": [
+          {
+            "name": "detached",
+            "nullable": false,
+            "udt_name": "bool",
+            "data_type": "boolean",
+            "has_default": true,
+            "generated": false
+          },
+          {
+            "name": "story_id",
+            "nullable": false,
+            "udt_name": "uuid",
+            "data_type": "uuid",
+            "has_default": false,
+            "generated": false
+          },
+          {
+            "name": "id",
+            "nullable": false,
+            "udt_name": "uuid",
+            "data_type": "uuid",
+            "has_default": false,
+            "generated": false
+          },
+          {
+            "name": "resource_table",
+            "nullable": false,
+            "udt_name": "text",
+            "data_type": "text",
+            "has_default": false,
+            "generated": false
+          },
+          {
+            "name": "resource_id",
+            "nullable": false,
+            "udt_name": "text",
+            "data_type": "text",
+            "has_default": false,
+            "generated": false
+          },
+          {
+            "name": "script",
+            "nullable": false,
+            "udt_name": "text",
+            "data_type": "text",
+            "has_default": true,
+            "generated": false
+          },
+          {
+            "name": "language",
+            "nullable": false,
+            "udt_name": "text",
+            "data_type": "text",
+            "has_default": true,
+            "generated": false
+          },
+          {
+            "name": "metadata",
+            "nullable": true,
+            "udt_name": "jsonb",
+            "data_type": "jsonb",
+            "has_default": true,
+            "generated": false
+          },
+          {
+            "name": "revision",
+            "nullable": false,
+            "udt_name": "int4",
+            "data_type": "integer",
+            "has_default": true,
+            "generated": false
+          }
+        ]
+      }
+    ]
   }
 }
 ```
@@ -961,6 +1054,9 @@ existing MCP block/art tools.
         "omitted_fields": [],
         "data": {
           "id": "00000000-0000-4000-8000-000000000090",
+          "story_id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "detached": false,
           "resource_table": "content",
           "resource_id": "00000000-0000-4000-8000-000000000020",
           "language": "gdscript",
