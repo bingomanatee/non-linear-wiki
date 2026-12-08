@@ -1,0 +1,41 @@
+{
+  "source_commit": "fe57d724dd79b05aab901fe80f0d707f5913931e",
+  "site": "https://wiki.nonlinearstory.com/",
+  "content": "Current guides, API and MCP documentation only; no legacy import",
+  "hosting": {
+    "service": "Amplify Hosting",
+    "app_id": "dad16wo1emx5k",
+    "region": "us-east-2",
+    "branch": "main",
+    "job_id": "7",
+    "status": "SUCCEED",
+    "started_at": "2026-12-08T00:51:35.536Z",
+    "completed_at": "2026-12-08T00:51:48.728Z"
+  },
+  "archive": {
+    "sha256": "51bb042d188bda36545bba43d7ce60d67497af7f10f4bd283b0e9a3d28dc4c8d",
+    "bytes": 3415056
+  },
+  "verification": {
+    "files": 344,
+    "all_public_responses": 200,
+    "all_sha256_match": true,
+    "manifest_sha256": "779ec1b5c6b2ce0d79f746950812307a485874352b6c5effb9f696e5d79aae99",
+    "live_results_sha256": "a0f8e7665d9adb312115eeb8051754cdacd779bbc7a683343ea58eaba4a45de0",
+    "source_and_generated_documents_have_no_localhost_urls": true,
+    "local_checks": {
+      "pages": 74,
+      "http_operations": 256,
+      "mcp_examples": 21,
+      "typescript_modules": 45,
+      "static_build": "passed"
+    },
+    "manual_visual_review": "open; browser inspection was not authorized"
+  },
+  "wikijs_retirement": {
+    "database_backup": "Restored in isolation: 265 pages and 32 tables",
+    "upload_backup": "Data volume and nested content archive retained",
+    "runtime": "Stopped; automatic restart disabled",
+    "source_and_backups": "Retained privately; not uploaded to the public wiki"
+  }
+}

@@ -41,5 +41,24 @@ The public repository is the canonical source:
 https://github.com/bingomanatee/non-linear-wiki
 
 Every accepted documentation update should be committed and pushed. A local
-working tree alone is not a completed backup. The old Wiki.js service and its
-content remain untouched until a separately authorized retirement.
+working tree alone is not a completed backup. The retired Wiki.js service is
+stopped with automatic restart disabled. Its database and uploaded content
+remain in private backups; the database backup was restored in isolation
+and verified before retirement. These backups are not public site files.
+
+
+## Current publication
+
+The December 7, 2026 release publishes the current editor guides, API and MCP
+content from `fe57d724dd79b05aab901fe80f0d707f5913931e`. It does not import the
+older Wiki.js articles. The public wiki remains a read-only static site at
+<https://wiki.nonlinearstory.com/>.
+
+Amplify job 7 succeeded, and all 344 deployed files returned HTTP 200 with
+SHA-256 hashes matching the built output. Source and generated documents
+were checked for local host URLs. Local content, API and example checks and
+the static build passed. Manual desktop and narrow-screen visual review
+remains open; no browser inspection was authorized for this release.
+
+See [the release receipt](verification/current-static-release.json) for the
+source revision, archive checksum and verification manifest hashes.
