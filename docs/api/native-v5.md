@@ -791,3 +791,10 @@ The [rendered catalog](./native-resources) lists every declared field, key,
 nullability and default. Illustrative rows above may omit optional newer
 columns; omissions never authorize erasing audio, artwork or decorator data.
 Use the authenticated `/schema` route to confirm the selected deployment.
+
+## Private story Wiki
+
+[The Wiki API](./story-wiki) exposes files, previews, raw downloads, history
+and polling under `/v5/stories/{story_id}/wiki`, with standard login or author
+token authorization. It shares persistent memory and references with MCP and
+the human Wiki editor. Wiki content lives outside native record/edition data.

@@ -86,7 +86,8 @@ Example creation; replace the example story UUID with the connected story ID:
   "story_id": "11111111-1111-4111-8111-111111111111",
   "name": "Memory.md",
   "mime_type": "text/markdown",
-  "text": "# Continuity\n\nDecision: Use Mara as narrator.\nNext: Review scene 2.\n",
+  "text":
+    "# Continuity\n\nDecision: Use Mara as narrator.\nNext: Review scene 2.\n",
   "expected_revision": null
 }
 ```
@@ -134,7 +135,16 @@ The editor displays history but has no one-click restore control.
 - HTML and SVG are downloads rather than active embedded documents. Uploading
   a file never authorizes executing its contents.
 
-## REST access
+## Native story API
+
+The same Wiki is available through
+`https://nonlinearstory.com/v5/stories/{story_id}/wiki`, using the normal login
+or author token. It supports file CRUD, previews, downloads, history and
+conditional polling without generating a Wiki URL. Cookie writes require a
+trusted Origin. See [the native Wiki API reference](../api/story-wiki) for
+routes, bodies, types and error handling.
+
+## Lambda REST access
 
 Exchange a token with `POST https://nonlinearstory.com/v5/wiki/access`, using
 `Authorization: Bearer <author-token>` and no body. The JSON response contains

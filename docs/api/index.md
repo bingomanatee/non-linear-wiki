@@ -8,6 +8,8 @@ authentication and story permissions still determine access.
 - [Native resource catalog](./native-resources): every declared table, key,
   column, nullability and default.
 - [Authoring MCP](./mcp): discovered tools, schemas, source readback and wiki.
+- [Native Wiki API](./story-wiki): normal v5 authentication, file CRUD,
+  previews, history and polling.
 - [Private wiki and memory](../guide/story-wiki): human editing, AI continuity,
   persistent references, revisions, history and REST access.
 - [Test the draft through MCP](./test-player): source-implemented simulated

@@ -19,6 +19,16 @@ Live storage, CRUD, previews, revocation and history were verified in the
 December 15 Wiki release. This instruction/documentation update requires its
 own deployment verification; source checks alone do not establish deployment.
 
+## December 16: native Wiki API
+
+The standard v5 API now exposes the same Wiki store through authenticated
+story routes. The route contract, TypeScript declarations and human guide
+were checked against the owning source identified in
+`verification/native-wiki-source.json`. Checks cover owner cookies, scoped
+bearer tokens, revocation, conflicts, full-size file requests, previews,
+historical reads, read-only history, safe downloads and conditional polls.
+Native record/edition storage and the Lambda access URLs remain separate.
+
 ## Reviewed documentation
 
 - Every Markdown page was inventoried for version, API and MCP drift.
