@@ -49,16 +49,17 @@ and verified before retirement. These backups are not public site files.
 
 ## Current publication
 
-The December 7, 2026 release publishes the current editor guides, API and MCP
-content from `fe57d724dd79b05aab901fe80f0d707f5913931e`. It does not import the
-older Wiki.js articles. The public wiki remains a read-only static site at
-<https://wiki.nonlinearstory.com/>.
+The December 16, 2026 release publishes private story Wiki instructions for
+humans and MCP clients, proactive AI continuity guidance, and exact schemas,
+TypeScript declarations and examples for all four private Wiki tools.
+Source: `893c3eb94609943dca6a031e5d78e211d7f8d3f1`.
 
-Amplify job 7 succeeded, and all 344 deployed files returned HTTP 200 with
-SHA-256 hashes matching the built output. Source and generated documents
-were checked for local host URLs. Local content, API and example checks and
-the static build passed. Manual desktop and narrow-screen visual review
-remains open; no browser inspection was authorized for this release.
+Amplify job 8 succeeded. All 355 deployed files returned HTTP 200 with SHA-256
+hashes matching the built output. Local links, schema examples, TypeScript
+checks and the static build passed. No theme or navigation changes were made;
+browser inspection was not requested. Prior manual layout review remains open.
 
-See [the release receipt](verification/current-static-release.json) for the
-source revision, archive checksum and verification manifest hashes.
+See [the release receipt](verification/wiki-memory-release.json) for checksums
+and [the earlier receipt](verification/current-static-release.json) for the
+original static publication and Wiki.js retirement checks. Private backups
+remain retained; no legacy article import or database migration was performed.

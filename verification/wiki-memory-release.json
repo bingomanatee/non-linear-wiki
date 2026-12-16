@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-16",
+  "source_commit": "893c3eb94609943dca6a031e5d78e211d7f8d3f1",
+  "site": "https://wiki.nonlinearstory.com/",
+  "guide": "https://wiki.nonlinearstory.com/guide/story-wiki",
+  "hosting": {
+    "service": "Amplify Hosting",
+    "app_id": "dad16wo1emx5k",
+    "region": "us-east-2",
+    "branch": "main",
+    "job_id": "8",
+    "status": "SUCCEED"
+  },
+  "archive": {
+    "sha256": "2131dc1ae5954a5e7efc1d1067d68d05054bafd7b187144d037f1201ebf73d3b",
+    "bytes": 3442073
+  },
+  "verification": {
+    "files": 355,
+    "all_public_responses": 200,
+    "all_sha256_match": true,
+    "manifest_sha256": "f0cf3915d5a38c0e0a9b2041222ee8a89a7f33bce0a6ea3997a5d91f3bf74d8e",
+    "live_results_sha256": "a2869a4dc2b859fdc5f7ae18d0af10eb669b2f4db0f1e2c9b94a3e6745444f61",
+    "local_links_pages": 75,
+    "mcp_schema_checked_examples": 24,
+    "typescript_modules": 53,
+    "manual_visual_review": "not performed; no theme or navigation changes"
+  },
+  "mcp_source_commit": "7a5d020ccf6963b2283cc65babdd9cac65a96e8d"
+}
