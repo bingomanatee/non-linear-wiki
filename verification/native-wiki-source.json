@@ -1,11 +1,11 @@
 {
-  "commit": "eff9d86e96a6c9f92a209435966bec1f36b762b3",
+  "commit": "e66b555d58a84b614237c38c35430f54b08ee2a6",
   "working_tree": false,
   "types": "Wiki declarations from the owning api-types.d.ts private Wiki section",
   "files": {
     "apps/story-api-v5/api-types.d.ts": "72b33b038831f554d59639689ff625263223da38adc6c17e122aff3705ce90dc",
     "apps/story-api-v5/src/story-wiki/routes.mjs": "4a1ab22dc90ebeea8785975933d9045556cd0abf30e8f54bcd712cfc2da0799d",
-    "apps/story-api-v5/src/story-wiki/response.mjs": "eb4e361aaa7bc410d399b195b73b9cc74944a3d4c21c12d839c8159299caf84a",
+    "apps/story-api-v5/src/story-wiki/response.mjs": "807f8cd84ae90d42ed0e48d972a63bd5517807c7a442a7331791e540e2bd235d",
     "apps/story-api-v5/src/story-wiki/constants.mjs": "b44b3f92ded944b246d8b5185ea6b4abbb5eb4d468141c45f329294d9ab75df7"
   }
 }
