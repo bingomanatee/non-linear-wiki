@@ -8,6 +8,8 @@ authentication and story permissions still determine access.
 - [Native resource catalog](./native-resources): every declared table, key,
   column, nullability and default.
 - [Authoring MCP](./mcp): discovered tools, schemas, source readback and wiki.
+- [Private wiki and memory](../guide/story-wiki): human editing, AI continuity,
+  persistent references, revisions, history and REST access.
 - [Test the draft through MCP](./test-player): source-implemented simulated
   reading, choices and state checks; production rollout pending.
 - [Authoring recipes](./authoring-v5): reader choices, remembered facts,

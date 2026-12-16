@@ -49,8 +49,10 @@ function declarations(code) {
       .map((s) => [s.name.text, s.getText(source)]),
   );
 }
-const results = [];
-for (const profile of ['main', 'compatible']) {
+const mcp_only = process.argv.includes('--mcp-only');
+const previous = read('verification/api-example-checks.json');
+const results = mcp_only ? previous.http : [];
+for (const profile of (mcp_only ? [] : ['main', 'compatible'])) {
   const spec = read(
     'docs/public/specifications/http-' + profile + '.openapi.json',
   );
@@ -312,7 +314,8 @@ for (const profile of ['main', 'compatible']) {
   );
   console.log(profile + ': typed and checked ' + entries.length + ' examples');
 }
-for (const [file, text] of pages) write(file, text);
+if (!mcp_only)
+  for (const [file, text] of pages) write(file, text);
 const mcp = read('docs/public/specifications/mcp-tools.json');
 let guide = readFileSync('docs/api/mcp.md', 'utf8').split('\n## `')[0];
 const wrap = value => value.match(/.{1,78}(?:\s|$)|\S+?(?:\s|$)/g)
@@ -385,7 +388,8 @@ for (const tool of mcp.tools) {
     wrap(tool.description) + '\n' + block;
 }
 write('docs/api/mcp.md', guide.trimEnd() + '\n');
-write('docs/public/specifications/mcp.examples.json', cases);
+write('docs/public/specifications/mcp.examples.json',
+  Object.fromEntries(mcp.tools.map(tool => [tool.name, cases[tool.name]])));
 write('verification/api-example-checks.json', {
   http: results,
   mcp: mcp.tools.map((t) => t.name),

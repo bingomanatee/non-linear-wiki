@@ -339,24 +339,33 @@
       "next_cursor": null
     }
   },
-  "get_art_subjects": {
-    "use_case": "Find characters and their artwork collections.",
+  "update_art": {
+    "use_case": "Rename existing catalog art while retaining its bytes.",
     "input": {
       "story_id": "00000000-0000-4000-8000-000000000001",
-      "version": "editing",
-      "subject_type": "character"
+      "base_revision": 42,
+      "request_id": "edit-arrival-001",
+      "changes": [
+        {
+          "operation": "update_image",
+          "image_id": "00000000-0000-4000-8000-000000000030",
+          "expected_revision": 7,
+          "catalog": {
+            "name": "Wireframe stegosaur"
+          }
+        }
+      ]
     },
     "output": {
       "story_id": "00000000-0000-4000-8000-000000000001",
-      "resolved_version": {
-        "requested": "editing",
-        "edition_id": null,
-        "editing_revision": 42
-      },
-      "schema_profile": "studio-containment-v5",
-      "editing_revision": 42,
-      "subjects": [],
-      "next_cursor": null
+      "editing_revision": 43,
+      "request_id": "edit-arrival-001",
+      "updated_ids": [
+        "00000000-0000-4000-8000-000000000030"
+      ],
+      "deleted_ids": [],
+      "affected_block_ids": [],
+      "warnings": []
     }
   },
   "get_story_cover": {
@@ -393,33 +402,24 @@
       }
     }
   },
-  "update_art": {
-    "use_case": "Rename existing catalog art while retaining its bytes.",
+  "get_art_subjects": {
+    "use_case": "Find characters and their artwork collections.",
     "input": {
       "story_id": "00000000-0000-4000-8000-000000000001",
-      "base_revision": 42,
-      "request_id": "edit-arrival-001",
-      "changes": [
-        {
-          "operation": "update_image",
-          "image_id": "00000000-0000-4000-8000-000000000030",
-          "expected_revision": 7,
-          "catalog": {
-            "name": "Wireframe stegosaur"
-          }
-        }
-      ]
+      "version": "editing",
+      "subject_type": "character"
     },
     "output": {
       "story_id": "00000000-0000-4000-8000-000000000001",
-      "editing_revision": 43,
-      "request_id": "edit-arrival-001",
-      "updated_ids": [
-        "00000000-0000-4000-8000-000000000030"
-      ],
-      "deleted_ids": [],
-      "affected_block_ids": [],
-      "warnings": []
+      "resolved_version": {
+        "requested": "editing",
+        "edition_id": null,
+        "editing_revision": 42
+      },
+      "schema_profile": "studio-containment-v5",
+      "editing_revision": 42,
+      "subjects": [],
+      "next_cursor": null
     }
   },
   "mutate_resources": {
@@ -621,33 +621,95 @@
       "story_title": "The line",
       "editing_revision": 42,
       "root_node_id": "00000000-0000-4000-8000-000000000002",
-      "wiki_topic": "index"
+      "wiki_topic": "index",
+      "wiki_available": true
     }
   },
-  "test_player": {
-    "use_case": "Start a simulated read of the current draft without publishing.",
+  "list_wiki": {
+    "use_case": "Discover persistent memory before starting a story session.",
     "input": {
       "story_id": "00000000-0000-4000-8000-000000000001",
-      "action": "start",
-      "count": 5
+      "limit": 100
     },
     "output": {
-      "story_id": "00000000-0000-4000-8000-000000000001",
-      "editing_revision": 42,
-      "session_token": "opaque-simulation-session-token",
-      "expires_at": "2026-12-06T23:15:00.000Z",
-      "status": "reading",
-      "has_more": true,
-      "choices": [],
-      "events": [
+      "files": [
         {
-          "type": "page",
-          "step": 1,
-          "id": "00000000-0000-4000-8000-000000000020",
-          "title": "The line",
-          "text": "A line is a fundamental idea with endless possibilities."
+          "name": "Memory.md",
+          "mime_type": "text/markdown",
+          "bytes": 46,
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
         }
-      ]
+      ],
+      "usage": {
+        "story_bytes": 46,
+        "user_bytes": 46
+      },
+      "limits": {
+        "file_bytes": 2000000,
+        "story_bytes": 40000000,
+        "user_bytes": 100000000
+      },
+      "next_after": null
+    }
+  },
+  "read_wiki_file": {
+    "use_case": "Read saved decisions and the revision needed for a safe update.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "name": "Memory.md"
+    },
+    "output": {
+      "name": "Memory.md",
+      "mime_type": "text/markdown",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "# Continuity\n\nDecision: Use Mara as narrator.\n"
+    }
+  },
+  "write_wiki_file": {
+    "use_case": "Create verified continuity notes without a separate reminder.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "name": "Memory.md",
+      "mime_type": "text/markdown",
+      "text": "# Continuity\n\nDecision: Use Mara as narrator.\n",
+      "expected_revision": null
+    },
+    "output": {
+      "file": {
+        "name": "Memory.md",
+        "mime_type": "text/markdown",
+        "bytes": 46,
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "usage": {
+        "story_bytes": 46,
+        "user_bytes": 46
+      },
+      "limits": {
+        "file_bytes": 2000000,
+        "story_bytes": 40000000,
+        "user_bytes": 100000000
+      }
+    }
+  },
+  "delete_wiki_file": {
+    "use_case": "Remove a current note when authorized; retained history remains.",
+    "input": {
+      "story_id": "00000000-0000-4000-8000-000000000001",
+      "name": "Memory.md",
+      "expected_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "deleted": true,
+      "usage": {
+        "story_bytes": 0,
+        "user_bytes": 0
+      },
+      "limits": {
+        "file_bytes": 2000000,
+        "story_bytes": 40000000,
+        "user_bytes": 100000000
+      }
     }
   }
 }

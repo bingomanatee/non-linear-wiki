@@ -1814,6 +1814,9 @@
     "get_resources",
     "read_wiki",
     "get_authoring_context",
-    "test_player"
+    "list_wiki",
+    "read_wiki_file",
+    "write_wiki_file",
+    "delete_wiki_file"
   ]
 }

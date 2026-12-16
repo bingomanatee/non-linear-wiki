@@ -4,7 +4,8 @@
 native v5 story engine and returns what a simulated reader encounters. Use it
 to check the story you just edited, rather than inferring behavior from its
 outline or a prose preview. Discover the tool on the connected server before
-using it; the currently verified production release has 18 authoring tools.
+using it; the current production release has 22 authoring tools and does not register
+`test_player`. This page describes the separate unreleased implementation.
 
 This test run does not publish content, create public reader progress, or
 change the story's authored starting facts. Choices update only the simulated

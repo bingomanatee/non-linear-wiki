@@ -2,12 +2,10 @@
   "commit": "7366542b06d5129e2677b2617438ebe2280a0eff",
   "working_tree": false,
   "files": {
-    "projects/story-mcp/specification.json": "verification/api-sources/mcp.json",
     "apps/story-api-v5/src/model/resources.json": "verification/api-sources/native-v5-resources.json",
     "apps/story-api-v5/api-types.d.ts": "docs/public/specifications/native-v5.d.ts"
   },
   "sha256": {
-    "projects/story-mcp/specification.json": "3f50ea011e7d103fb939292afada72ab6628058cac2bf754ebcd0baab5e2aec5",
     "apps/story-api-v5/src/model/resources.json": "5af513f446310e83b226d9570a40ca523bcc0d65b3249a167da4278f780679d9",
     "apps/story-api-v5/api-types.d.ts": "6d15ab5ca65f0be4e0a309fe9a167c00e333fbc8436c2d4276cfb92e2061c583"
   }

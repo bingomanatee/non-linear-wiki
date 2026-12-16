@@ -1,7 +1,7 @@
 {
   "contract_version": "5.0.0",
   "status": "implemented-v5",
-  "description": "Nineteen authoring tools for native v5 resources, collections, choice and state branching, opaque script decorators, self-contained wiki guidance, and real-runtime author test reading. Native JSON mutations only. Deployment evidence is recorded separately.",
+  "description": "Native story authoring and private wiki files.",
   "tools": [
     {
       "name": "get_story_structure",
@@ -2178,7 +2178,7 @@
     {
       "name": "update_blocks",
       "title": "Update selected blocks",
-      "description": "Apply 1–50 native JSON field patches atomically to editing only. Require story and resource revisions. Reject edition/version targets, protected identity fields, invalid native content, and dangling references. Page, conversation and statement audio_collection_id/audio_playlist_id links address existing story-owned containers; unrelated edits preserve memberships and playback order.",
+      "description": "Apply 1\u201350 native JSON field patches atomically to editing only. Require story and resource revisions. Reject edition/version targets, protected identity fields, invalid native content, and dangling references. Page, conversation and statement audio_collection_id/audio_playlist_id links address existing story-owned containers; unrelated edits preserve memberships and playback order.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3796,7 +3796,7 @@
     {
       "name": "delete_blocks",
       "title": "Soft-delete selected blocks",
-      "description": "Soft-delete 1–50 editing placements atomically. Preserve the journal and historical editions. Reject dangling incoming jumps; do not cascade-delete shared conversations or payloads.",
+      "description": "Soft-delete 1\u201350 editing placements atomically. Preserve the journal and historical editions. Reject dangling incoming jumps; do not cascade-delete shared conversations or payloads.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7591,6 +7591,9 @@
           },
           "wiki_topic": {
             "const": "index"
+          },
+          "wiki_available": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -7598,7 +7601,8 @@
           "story_title",
           "editing_revision",
           "root_node_id",
-          "wiki_topic"
+          "wiki_topic",
+          "wiki_available"
         ],
         "additionalProperties": false
       },
@@ -7611,9 +7615,9 @@
       "x-status": "implemented-core"
     },
     {
-      "name": "test_player",
-      "title": "Test-read the current draft",
-      "description": "Run the actual native v5 player for this authorized editing story. Start to read scenes and dialogue; show returned event text and speakers. Follow has_more with read, retaining the latest opaque session_token. Present returned choices and choose only an exact returned choice_id after has_more is false. Facts, inventory and checkpoints remain in an encrypted, actor/story/revision-bound client-carried token for 15 minutes. Restart resets that state. Editing changes invalidate prior tokens; start a new run. Returns up to five events per call and image_ref IDs for get_images with version editing. Uses read scope; never writes authoring content or public reader progress and never publishes. Source decorators remain opaque.",
+      "name": "list_wiki",
+      "title": "List private story wiki files",
+      "description": "Discover persistent story memory and reference files.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7621,234 +7625,108 @@
             "type": "string",
             "format": "uuid"
           },
-          "action": {
-            "enum": [
-              "start",
-              "read",
-              "choose",
-              "restart"
-            ],
-            "default": "start"
+          "after": {
+            "type": "string"
           },
-          "session_token": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 65536
-          },
-          "choice_id": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 512
-          },
-          "count": {
+          "limit": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 5,
-            "default": 5
+            "maximum": 100
           }
         },
         "required": [
           "story_id"
         ],
-        "additionalProperties": false,
-        "allOf": [
-          {
-            "if": {
-              "properties": {
-                "action": {
-                  "enum": [
-                    "read",
-                    "choose"
-                  ]
-                }
-              },
-              "required": [
-                "action"
-              ]
-            },
-            "then": {
-              "required": [
-                "session_token"
-              ]
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "action": {
-                  "const": "choose"
-                }
-              },
-              "required": [
-                "action"
-              ]
-            },
-            "then": {
-              "required": [
-                "choice_id"
-              ]
-            },
-            "else": {
-              "not": {
-                "required": [
-                  "choice_id"
-                ]
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "action": {
-                  "const": "start"
-                }
-              }
-            },
-            "then": {
-              "not": {
-                "required": [
-                  "session_token"
-                ]
-              }
-            }
-          }
-        ]
+        "additionalProperties": false
       },
       "outputSchema": {
         "type": "object",
         "properties": {
-          "story_id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "editing_revision": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "session_token": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 65536
-          },
-          "expires_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "status": {
-            "enum": [
-              "reading",
-              "choice",
-              "end",
-              "error"
-            ]
-          },
-          "has_more": {
-            "type": "boolean"
-          },
-          "events": {
+          "files": {
             "type": "array",
-            "minItems": 1,
-            "maxItems": 5,
             "items": {
               "type": "object",
               "properties": {
-                "type": {
-                  "enum": [
-                    "page",
-                    "conversation",
-                    "choice",
-                    "end",
-                    "error"
-                  ]
+                "name": {
+                  "type": "string"
                 },
-                "step": {
+                "mime_type": {
+                  "type": "string"
+                },
+                "bytes": {
                   "type": "integer",
-                  "minimum": 1
+                  "minimum": 0
                 },
-                "id": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                },
-                "title": {
-                  "type": "string"
-                },
-                "text": {
-                  "type": "string"
-                },
-                "speaker": {
-                  "type": "string"
-                },
-                "statement_id": {
-                  "type": "string"
-                },
-                "image_ref": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string",
-                      "format": "uuid"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
-                  "additionalProperties": false
+                "revision": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
                 }
               },
               "required": [
-                "type",
-                "step",
-                "id",
-                "title",
-                "text"
+                "name",
+                "mime_type",
+                "bytes",
+                "revision"
               ],
               "additionalProperties": false
             }
           },
-          "choices": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string"
-                },
-                "text": {
-                  "type": "string"
-                },
-                "image_ref": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string",
-                      "format": "uuid"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
-                  "additionalProperties": false
-                }
+          "usage": {
+            "type": "object",
+            "properties": {
+              "story_bytes": {
+                "type": "integer",
+                "minimum": 0
               },
-              "required": [
-                "id",
-                "text"
-              ],
-              "additionalProperties": false
-            }
+              "user_bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "story_bytes",
+              "user_bytes"
+            ],
+            "additionalProperties": false
+          },
+          "limits": {
+            "type": "object",
+            "properties": {
+              "file_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "story_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "user_bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "file_bytes",
+              "story_bytes",
+              "user_bytes"
+            ],
+            "additionalProperties": false
+          },
+          "next_after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
-          "story_id",
-          "editing_revision",
-          "session_token",
-          "expires_at",
-          "status",
-          "has_more",
-          "events",
-          "choices"
+          "files",
+          "usage",
+          "limits"
         ],
         "additionalProperties": false
       },
@@ -7856,6 +7734,364 @@
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "x-status": "implemented-core"
+    },
+    {
+      "name": "read_wiki_file",
+      "title": "Read a private story wiki file",
+      "description": "Read story memory, reference files or version history.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "preview": {
+            "type": "boolean",
+            "default": false
+          },
+          "version_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Native S3 index version from _history.yml; reads the file at that snapshot."
+          },
+          "after": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "Opaque next_after cursor when reading _history.yml."
+          }
+        },
+        "required": [
+          "story_id",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "mime_type": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "data_base64": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "text_truncated": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "name",
+              "mime_type",
+              "revision"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "text",
+                  "image",
+                  "pdf",
+                  "file"
+                ]
+              },
+              "text": {
+                "type": "string"
+              },
+              "mime_type": {
+                "type": "string"
+              },
+              "data_base64": {
+                "type": "string"
+              },
+              "truncated": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "x-status": "implemented-core"
+    },
+    {
+      "name": "write_wiki_file",
+      "title": "Write a private story wiki file",
+      "description": "Save story memory or references with a revision check.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "mime_type": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "data_base64": {
+            "type": "string"
+          },
+          "expected_revision": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "story_id",
+          "name",
+          "mime_type",
+          "expected_revision"
+        ],
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "text"
+            ],
+            "not": {
+              "required": [
+                "data_base64"
+              ]
+            }
+          },
+          {
+            "required": [
+              "data_base64"
+            ],
+            "not": {
+              "required": [
+                "text"
+              ]
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "mime_type": {
+                "type": "string"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "revision": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "name",
+              "mime_type",
+              "bytes",
+              "revision"
+            ],
+            "additionalProperties": false
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "story_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "user_bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "story_bytes",
+              "user_bytes"
+            ],
+            "additionalProperties": false
+          },
+          "limits": {
+            "type": "object",
+            "properties": {
+              "file_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "story_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "user_bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "file_bytes",
+              "story_bytes",
+              "user_bytes"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "file",
+          "usage",
+          "limits"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "x-status": "implemented-core"
+    },
+    {
+      "name": "delete_wiki_file",
+      "title": "Delete a private story wiki file",
+      "description": "Delete an authorized wiki file with its current revision.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "story_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "expected_revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "story_id",
+          "name",
+          "expected_revision"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean",
+            "const": true
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "story_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "user_bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "story_bytes",
+              "user_bytes"
+            ],
+            "additionalProperties": false
+          },
+          "limits": {
+            "type": "object",
+            "properties": {
+              "file_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "story_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "user_bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "file_bytes",
+              "story_bytes",
+              "user_bytes"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "deleted",
+          "usage",
+          "limits"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
         "openWorldHint": false
       },
       "x-status": "implemented-core"

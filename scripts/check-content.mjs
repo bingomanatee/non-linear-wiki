@@ -15,7 +15,8 @@ const errors = [];
 const pages = await files(root);
 for (const page of pages) {
   const source = await readFile(page, 'utf8');
-  for (const match of source.matchAll(/\]\(([^)]+)\)/g)) {
+  for (const match of source.replace(/```[\s\S]*?```|`[^`\n]*`/g, '')
+    .matchAll(/\]\(([^)]+)\)/g)) {
     const link = match[1].split('#')[0];
     if (!link || /^(https?:|mailto:)/.test(link)) continue;
     const base = link.startsWith('/')

@@ -38,3 +38,10 @@ See [author tokens](../api/author-tokens) and [MCP](../api/mcp).
 
 Domain restrictions and CORS are supplementary controls. They do not prove that
 a caller is the original browser player or stop another server making requests.
+
+## Private wiki access
+
+The same author token can open [the private story wiki](./story-wiki) for
+human or AI editing. Its generated URL grants CRUD access to all wiki files;
+keep it private. Revoking or expiring its source token disables that URL.
+Memory survives expiry and is available after authorized sign-in again.

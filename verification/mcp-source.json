@@ -1,0 +1,10 @@
+{
+  "commit": "7a5d020ccf6963b2283cc65babdd9cac65a96e8d",
+  "working_tree": false,
+  "files": {
+    "projects/story-mcp/specification.json": "verification/api-sources/mcp.json"
+  },
+  "sha256": {
+    "projects/story-mcp/specification.json": "9d51441e1b785b02d919773b8e745d054b5955465fa12df6d8e1f65157199101"
+  }
+}

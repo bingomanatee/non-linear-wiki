@@ -37,3 +37,8 @@ Do not assume an edit is saved after a network failure. Preserve your draft,
 check the error, and reload only when you know which version was saved.
 
 Next: [Story Flow](./story-flow) and [Preview and editions](./preview-and-editions).
+
+## Keep story references and AI memory
+
+Use [the private story wiki](./story-wiki) for shared notes, reference files
+and persistent AI continuity. Humans and MCP clients edit the same files.

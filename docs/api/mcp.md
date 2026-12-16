@@ -20,6 +20,20 @@ own read/edit/readback check.
 snapshots of the owning application contract, not an independently invented
 wiki API. Tool discovery on the connected server identifies its actual surface.
 
+## Private wiki and continuity
+
+The four private wiki tools are deployed: `list_wiki`, `read_wiki_file`,
+`write_wiki_file` and `delete_wiki_file`. They share persistent storage with
+[the human wiki editor](../guide/story-wiki). Read that guide for memory
+maintenance, revisions, history, quotas, previews and REST access.
+
+On connection, server instructions direct AI clients to read existing notes
+and save verified decisions, progress and next steps without a separate
+reminder. This is guidance during authorized sessions, not a background job.
+Read-only scope and explicit author opt-outs take precedence. Reconnect old
+clients to receive the updated instructions. `read_wiki` remains public help;
+`read_wiki_file` retrieves private story content.
+
 ## Why use these tools
 
 Use a small map read to decide what matters before fetching prose or media.
@@ -42,7 +56,9 @@ See [authoring recipes](./authoring-v5), [collections](./collections), and
    put it in their private HTTP `Authorization` header.
 3. Initialize and call `get_authoring_context` with `{}`. It discovers the
    story attached to your authenticated connection, with no previous chat
-   history or story ID needed. Call `read_wiki` without a topic for the
+   history or story ID needed. Call `list_wiki` with its story ID and read
+   `Home.md`, `Memory.md` and relevant private references. Then call
+   `read_wiki` without a topic for the
    documentation index, then read `api/authoring-v5` or the relevant guide.
 4. Inspect the authorized story with `get_story_structure`, explicitly choosing
    `editing` before changing the working draft.
@@ -169,8 +185,7 @@ Exclude prose, image bytes, image URLs, and descriptions. Default to live.
 
 
 <!-- generated-mcp:get_story_structure -->
-**JSON use case:** Inspect the live story map without downloading prose or
-images.
+**JSON use case:** Inspect the live story map without downloading prose or images.
 
 ```json
 {
@@ -217,8 +232,7 @@ images.
 }
 ```
 
-Full [input types](/specifications/mcp-get_story_structure-input.d.ts) · [output
-types](/specifications/mcp-get_story_structure-output.d.ts).
+Full [input types](/specifications/mcp-get_story_structure-input.d.ts) · [output types](/specifications/mcp-get_story_structure-output.d.ts).
 <!-- /generated-mcp:get_story_structure -->
 
 ## `get_images`
@@ -264,8 +278,7 @@ UUID or up to 50 UUIDs. No base64 or full-size image bytes in JSON.
 }
 ```
 
-Full [input types](/specifications/mcp-get_images-input.d.ts) · [output
-types](/specifications/mcp-get_images-output.d.ts).
+Full [input types](/specifications/mcp-get_images-input.d.ts) · [output types](/specifications/mcp-get_images-output.d.ts).
 <!-- /generated-mcp:get_images -->
 
 ## `get_blocks`
@@ -329,8 +342,7 @@ are explicit; projections must never replace whole records.
 }
 ```
 
-Full [input types](/specifications/mcp-get_blocks-input.d.ts) · [output
-types](/specifications/mcp-get_blocks-output.d.ts).
+Full [input types](/specifications/mcp-get_blocks-input.d.ts) · [output types](/specifications/mcp-get_blocks-output.d.ts).
 <!-- /generated-mcp:get_blocks -->
 
 ## `update_blocks`
@@ -382,8 +394,7 @@ order.
 }
 ```
 
-Full [input types](/specifications/mcp-update_blocks-input.d.ts) · [output
-types](/specifications/mcp-update_blocks-output.d.ts).
+Full [input types](/specifications/mcp-update_blocks-input.d.ts) · [output types](/specifications/mcp-update_blocks-output.d.ts).
 <!-- /generated-mcp:update_blocks -->
 
 ## `delete_blocks`
@@ -427,8 +438,7 @@ shared conversations or payloads.
 }
 ```
 
-Full [input types](/specifications/mcp-delete_blocks-input.d.ts) · [output
-types](/specifications/mcp-delete_blocks-output.d.ts).
+Full [input types](/specifications/mcp-delete_blocks-input.d.ts) · [output types](/specifications/mcp-delete_blocks-output.d.ts).
 <!-- /generated-mcp:delete_blocks -->
 
 ## `create_branch_edition`
@@ -466,8 +476,7 @@ workspace. Do not publish it or change live.
 }
 ```
 
-Full [input types](/specifications/mcp-create_branch_edition-input.d.ts) ·
-[output types](/specifications/mcp-create_branch_edition-output.d.ts).
+Full [input types](/specifications/mcp-create_branch_edition-input.d.ts) · [output types](/specifications/mcp-create_branch_edition-output.d.ts).
 <!-- /generated-mcp:create_branch_edition -->
 
 ## `list_editions`
@@ -514,8 +523,7 @@ past editions. Report editing separately because it is mutable.
 }
 ```
 
-Full [input types](/specifications/mcp-list_editions-input.d.ts) · [output
-types](/specifications/mcp-list_editions-output.d.ts).
+Full [input types](/specifications/mcp-list_editions-input.d.ts) · [output types](/specifications/mcp-list_editions-output.d.ts).
 <!-- /generated-mcp:list_editions -->
 
 ## `preview_flow`
@@ -557,8 +565,7 @@ same edition/revision.
 }
 ```
 
-Full [input types](/specifications/mcp-preview_flow-input.d.ts) · [output
-types](/specifications/mcp-preview_flow-output.d.ts).
+Full [input types](/specifications/mcp-preview_flow-input.d.ts) · [output types](/specifications/mcp-preview_flow-output.d.ts).
 <!-- /generated-mcp:preview_flow -->
 
 ## `create_blocks`
@@ -609,8 +616,7 @@ client references for IDs assigned within the atomic batch.
 }
 ```
 
-Full [input types](/specifications/mcp-create_blocks-input.d.ts) · [output
-types](/specifications/mcp-create_blocks-output.d.ts).
+Full [input types](/specifications/mcp-create_blocks-input.d.ts) · [output types](/specifications/mcp-create_blocks-output.d.ts).
 <!-- /generated-mcp:create_blocks -->
 
 ## `move_blocks`
@@ -655,8 +661,7 @@ cycles, incompatible parents, stale order, and invalid positions.
 }
 ```
 
-Full [input types](/specifications/mcp-move_blocks-input.d.ts) · [output
-types](/specifications/mcp-move_blocks-output.d.ts).
+Full [input types](/specifications/mcp-move_blocks-input.d.ts) · [output types](/specifications/mcp-move_blocks-output.d.ts).
 <!-- /generated-mcp:move_blocks -->
 
 ## `get_art`
@@ -694,8 +699,7 @@ collection_id for collection-scoped tags and ordered membership metadata.
 }
 ```
 
-Full [input types](/specifications/mcp-get_art-input.d.ts) · [output
-types](/specifications/mcp-get_art-output.d.ts).
+Full [input types](/specifications/mcp-get_art-input.d.ts) · [output types](/specifications/mcp-get_art-output.d.ts).
 <!-- /generated-mcp:get_art -->
 
 ## `update_art`
@@ -751,8 +755,7 @@ their 5 MiB budget.
 }
 ```
 
-Full [input types](/specifications/mcp-update_art-input.d.ts) · [output
-types](/specifications/mcp-update_art-output.d.ts).
+Full [input types](/specifications/mcp-update_art-input.d.ts) · [output types](/specifications/mcp-update_art-output.d.ts).
 <!-- /generated-mcp:update_art -->
 
 ## `get_story_cover`
@@ -785,8 +788,7 @@ capability URL for private administrative covers.
 }
 ```
 
-Full [input types](/specifications/mcp-get_story_cover-input.d.ts) · [output
-types](/specifications/mcp-get_story_cover-output.d.ts).
+Full [input types](/specifications/mcp-get_story_cover-input.d.ts) · [output types](/specifications/mcp-get_story_cover-output.d.ts).
 <!-- /generated-mcp:get_story_cover -->
 
 ## `set_story_cover`
@@ -823,8 +825,7 @@ Preserves prior image assets and does not publish.
 }
 ```
 
-Full [input types](/specifications/mcp-set_story_cover-input.d.ts) · [output
-types](/specifications/mcp-set_story_cover-output.d.ts).
+Full [input types](/specifications/mcp-set_story_cover-input.d.ts) · [output types](/specifications/mcp-set_story_cover-output.d.ts).
 <!-- /generated-mcp:set_story_cover -->
 
 ## `get_art_subjects`
@@ -862,8 +863,7 @@ artwork discovery.
 }
 ```
 
-Full [input types](/specifications/mcp-get_art_subjects-input.d.ts) · [output
-types](/specifications/mcp-get_art_subjects-output.d.ts).
+Full [input types](/specifications/mcp-get_art_subjects-input.d.ts) · [output types](/specifications/mcp-get_art_subjects-output.d.ts).
 <!-- /generated-mcp:get_art_subjects -->
 
 ## `mutate_resources`
@@ -925,8 +925,7 @@ executed by this MCP. Use update_art for large artwork/Rive uploads.
 }
 ```
 
-Full [input types](/specifications/mcp-mutate_resources-input.d.ts) · [output
-types](/specifications/mcp-mutate_resources-output.d.ts).
+Full [input types](/specifications/mcp-mutate_resources-input.d.ts) · [output types](/specifications/mcp-mutate_resources-output.d.ts).
 <!-- /generated-mcp:mutate_resources -->
 
 ## `describe_resources`
@@ -1046,8 +1045,7 @@ their purpose and relationships.
 }
 ```
 
-Full [input types](/specifications/mcp-describe_resources-input.d.ts) · [output
-types](/specifications/mcp-describe_resources-output.d.ts).
+Full [input types](/specifications/mcp-describe_resources-input.d.ts) · [output types](/specifications/mcp-describe_resources-output.d.ts).
 <!-- /generated-mcp:describe_resources -->
 
 ## `get_resources`
@@ -1104,8 +1102,7 @@ existing MCP block/art tools.
 }
 ```
 
-Full [input types](/specifications/mcp-get_resources-input.d.ts) · [output
-types](/specifications/mcp-get_resources-output.d.ts).
+Full [input types](/specifications/mcp-get_resources-input.d.ts) · [output types](/specifications/mcp-get_resources-output.d.ts).
 <!-- /generated-mcp:get_resources -->
 
 ## `read_wiki`
@@ -1137,8 +1134,7 @@ change scope.
 }
 ```
 
-Full [input types](/specifications/mcp-read_wiki-input.d.ts) · [output
-types](/specifications/mcp-read_wiki-output.d.ts).
+Full [input types](/specifications/mcp-read_wiki-input.d.ts) · [output types](/specifications/mcp-read_wiki-output.d.ts).
 <!-- /generated-mcp:read_wiki -->
 
 ## `get_authoring_context`
@@ -1161,63 +1157,158 @@ Requires no story ID or prior project knowledge.
     "story_title": "The line",
     "editing_revision": 42,
     "root_node_id": "00000000-0000-4000-8000-000000000002",
-    "wiki_topic": "index"
+    "wiki_topic": "index",
+    "wiki_available": true
   }
 }
 ```
 
-Full [input types](/specifications/mcp-get_authoring_context-input.d.ts) ·
-[output types](/specifications/mcp-get_authoring_context-output.d.ts).
+Full [input types](/specifications/mcp-get_authoring_context-input.d.ts) · [output types](/specifications/mcp-get_authoring_context-output.d.ts).
 <!-- /generated-mcp:get_authoring_context -->
 
-## `test_player`
+## `list_wiki`
 
-Implemented in source; production rollout pending.
+Implemented tool.
 
-Run the actual native v5 player for this authorized editing story. Start to
-read scenes and dialogue; show returned event text and speakers. Follow
-has_more with read, retaining the latest opaque session_token. Present
-returned choices and choose only an exact returned choice_id after has_more is
-false. Facts, inventory and checkpoints remain in an encrypted,
-actor/story/revision-bound client-carried token for 15 minutes. Restart resets
-that state. Editing changes invalidate prior tokens; start a new run. Returns
-up to five events per call and image_ref IDs for get_images with version
-editing. Uses read scope; never writes authoring content or public reader
-progress and never publishes. Source decorators remain opaque.
+Discover persistent story memory and reference files.
 
 
-<!-- generated-mcp:test_player -->
-**JSON use case:** Start a simulated read of the current draft without
-publishing.
+<!-- generated-mcp:list_wiki -->
+**JSON use case:** Discover persistent memory before starting a story session.
 
 ```json
 {
   "input": {
     "story_id": "00000000-0000-4000-8000-000000000001",
-    "action": "start",
-    "count": 5
+    "limit": 100
   },
   "output": {
-    "story_id": "00000000-0000-4000-8000-000000000001",
-    "editing_revision": 42,
-    "session_token": "opaque-simulation-session-token",
-    "expires_at": "2026-12-06T23:15:00.000Z",
-    "status": "reading",
-    "has_more": true,
-    "choices": [],
-    "events": [
+    "files": [
       {
-        "type": "page",
-        "step": 1,
-        "id": "00000000-0000-4000-8000-000000000020",
-        "title": "The line",
-        "text": "A line is a fundamental idea with endless possibilities."
+        "name": "Memory.md",
+        "mime_type": "text/markdown",
+        "bytes": 46,
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
       }
-    ]
+    ],
+    "usage": {
+      "story_bytes": 46,
+      "user_bytes": 46
+    },
+    "limits": {
+      "file_bytes": 2000000,
+      "story_bytes": 40000000,
+      "user_bytes": 100000000
+    },
+    "next_after": null
   }
 }
 ```
 
-Full [input types](/specifications/mcp-test_player-input.d.ts) · [output
-types](/specifications/mcp-test_player-output.d.ts).
-<!-- /generated-mcp:test_player -->
+Full [input types](/specifications/mcp-list_wiki-input.d.ts) · [output types](/specifications/mcp-list_wiki-output.d.ts).
+<!-- /generated-mcp:list_wiki -->
+
+## `read_wiki_file`
+
+Implemented tool.
+
+Read story memory, reference files or version history.
+
+
+<!-- generated-mcp:read_wiki_file -->
+**JSON use case:** Read saved decisions and the revision needed for a safe update.
+
+```json
+{
+  "input": {
+    "story_id": "00000000-0000-4000-8000-000000000001",
+    "name": "Memory.md"
+  },
+  "output": {
+    "name": "Memory.md",
+    "mime_type": "text/markdown",
+    "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "text": "# Continuity\n\nDecision: Use Mara as narrator.\n"
+  }
+}
+```
+
+Full [input types](/specifications/mcp-read_wiki_file-input.d.ts) · [output types](/specifications/mcp-read_wiki_file-output.d.ts).
+<!-- /generated-mcp:read_wiki_file -->
+
+## `write_wiki_file`
+
+Implemented tool.
+
+Save story memory or references with a revision check.
+
+
+<!-- generated-mcp:write_wiki_file -->
+**JSON use case:** Create verified continuity notes without a separate reminder.
+
+```json
+{
+  "input": {
+    "story_id": "00000000-0000-4000-8000-000000000001",
+    "name": "Memory.md",
+    "mime_type": "text/markdown",
+    "text": "# Continuity\n\nDecision: Use Mara as narrator.\n",
+    "expected_revision": null
+  },
+  "output": {
+    "file": {
+      "name": "Memory.md",
+      "mime_type": "text/markdown",
+      "bytes": 46,
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "usage": {
+      "story_bytes": 46,
+      "user_bytes": 46
+    },
+    "limits": {
+      "file_bytes": 2000000,
+      "story_bytes": 40000000,
+      "user_bytes": 100000000
+    }
+  }
+}
+```
+
+Full [input types](/specifications/mcp-write_wiki_file-input.d.ts) · [output types](/specifications/mcp-write_wiki_file-output.d.ts).
+<!-- /generated-mcp:write_wiki_file -->
+
+## `delete_wiki_file`
+
+Implemented tool.
+
+Delete an authorized wiki file with its current revision.
+
+
+<!-- generated-mcp:delete_wiki_file -->
+**JSON use case:** Remove a current note when authorized; retained history remains.
+
+```json
+{
+  "input": {
+    "story_id": "00000000-0000-4000-8000-000000000001",
+    "name": "Memory.md",
+    "expected_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "output": {
+    "deleted": true,
+    "usage": {
+      "story_bytes": 0,
+      "user_bytes": 0
+    },
+    "limits": {
+      "file_bytes": 2000000,
+      "story_bytes": 40000000,
+      "user_bytes": 100000000
+    }
+  }
+}
+```
+
+Full [input types](/specifications/mcp-delete_wiki_file-input.d.ts) · [output types](/specifications/mcp-delete_wiki_file-output.d.ts).
+<!-- /generated-mcp:delete_wiki_file -->

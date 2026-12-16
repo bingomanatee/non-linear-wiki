@@ -322,3 +322,41 @@ Object.assign(cases, {
     },
   },
 });
+
+// The private wiki shares file revisions with the human editor.
+const memory = '# Continuity\n\nDecision: Use Mara as narrator.\n';
+const memory_revision = 'a'.repeat(64);
+const memory_file = { name: 'Memory.md', mime_type: 'text/markdown',
+  bytes: Buffer.byteLength(memory), revision: memory_revision };
+const wiki_usage = { story_bytes: memory_file.bytes,
+  user_bytes: memory_file.bytes };
+const wiki_limits = { file_bytes: 2000000, story_bytes: 40000000,
+  user_bytes: 100000000 };
+Object.assign(cases, {
+  list_wiki: {
+    use_case: 'Discover persistent memory before starting a story session.',
+    input: { story_id, limit: 100 },
+    output: { files: [memory_file], usage: wiki_usage, limits: wiki_limits,
+      next_after: null },
+  },
+  read_wiki_file: {
+    use_case: 'Read saved decisions and the revision needed for a safe update.',
+    input: { story_id, name: memory_file.name },
+    output: { name: memory_file.name, mime_type: memory_file.mime_type,
+      revision: memory_revision, text: memory },
+  },
+  write_wiki_file: {
+    use_case: 'Create verified continuity notes without a separate reminder.',
+    input: { story_id, name: memory_file.name,
+      mime_type: memory_file.mime_type, text: memory, expected_revision: null },
+    output: { file: memory_file, usage: wiki_usage, limits: wiki_limits },
+  },
+  delete_wiki_file: {
+    use_case: 'Remove a current note when authorized; retained history remains.',
+    input: { story_id, name: memory_file.name,
+      expected_revision: memory_revision },
+    output: { deleted: true, usage: { story_bytes: 0, user_bytes: 0 },
+      limits: wiki_limits },
+  },
+});
+cases.get_authoring_context.output.wiki_available = true;

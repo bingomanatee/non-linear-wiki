@@ -5,6 +5,20 @@ contract and normalized resource registry on **December 6, 2026**. The
 [API overview](./api/) now distinguishes current `/v5/` authoring from the
 retained controller compatibility references.
 
+## December 16: private wiki and continuity
+
+The private Wiki guide and the four wiki tool contracts were checked against
+application commit `7a5d020ccf6963b2283cc65babdd9cac65a96e8d`. Public schemas
+now match the 22 implemented tools plus two explicitly unregistered proposals.
+The separate test-player implementation remains unreleased on this endpoint.
+The guide covers human editing, MCP and REST access, proactive memory handoffs,
+conflict handling, retained history, limits and preview behavior. Examples and
+TypeScript declarations are regenerated from the owning MCP contract.
+
+Live storage, CRUD, previews, revocation and history were verified in the
+December 15 Wiki release. This instruction/documentation update requires its
+own deployment verification; source checks alone do not establish deployment.
+
 ## Reviewed documentation
 
 - Every Markdown page was inventoried for version, API and MCP drift.

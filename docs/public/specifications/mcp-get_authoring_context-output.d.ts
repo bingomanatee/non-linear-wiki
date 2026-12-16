@@ -4,4 +4,5 @@ export interface GetAuthoringContextOutput {
   editing_revision: number;
   root_node_id: string;
   wiki_topic: "index";
+  wiki_available: boolean;
 }
