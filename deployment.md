@@ -49,17 +49,18 @@ and verified before retirement. These backups are not public site files.
 
 ## Current publication
 
-The December 16, 2026 release publishes private story Wiki instructions for
-humans and MCP clients, proactive AI continuity guidance, and exact schemas,
-TypeScript declarations and examples for all four private Wiki tools.
-Source: `893c3eb94609943dca6a031e5d78e211d7f8d3f1`.
+The December 16, 2026 release publishes the native story Wiki API reference,
+public TypeScript declarations and updated human/AI guide, including the
+normal login/author-token routes for file CRUD, previews, history and polling.
+Source: `4b796e36701f5f1e2d633b9a6c7da835171fc34a`.
 
-Amplify job 8 succeeded. All 355 deployed files returned HTTP 200 with SHA-256
+Amplify job 9 succeeded. All 359 deployed files returned HTTP 200 with SHA-256
 hashes matching the built output. Local links, schema examples, TypeScript
 checks and the static build passed. No theme or navigation changes were made;
 browser inspection was not requested. Prior manual layout review remains open.
 
-See [the release receipt](verification/wiki-memory-release.json) for checksums
-and [the earlier receipt](verification/current-static-release.json) for the
-original static publication and Wiki.js retirement checks. Private backups
-remain retained; no legacy article import or database migration was performed.
+See [the release receipt](verification/native-wiki-release.json),
+[the continuity guide release](verification/wiki-memory-release.json), and
+[the original static publication](verification/current-static-release.json).
+Wiki.js backups remain retained; no legacy import or database migration was
+performed. Application API deployment is recorded in its owning repository.
