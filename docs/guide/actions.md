@@ -30,3 +30,37 @@ changes during play.
 
 Keep actions small enough that you can explain their effect in one sentence.
 Test both the ordinary inputs and boundary values.
+
+## Structured facts
+
+Reach into a [structured fact](./facts#structured-facts) with a path that
+starts at the fact's code name:
+
+```text
+<engine_room/door/open> = true
+add("engine_room/robots", "{name='Zed', charge=5}")
+remove("engine_room/robots/{broken=true}", 1)
+```
+
+`add` puts an item in an array, and keys you leave out take their start values.
+`remove` takes out matching items, up to the number given.
+
+`has(path, value)` tells whether a value matches. `count(path, most)` tells how
+many do, and `most` stops the count early. Both accept tests in braces, where
+commas mean “and”:
+
+```text
+count("engine_room/robots/{name='Zed', charge>3}")
+```
+
+Array items are numbered from 0, as in `engine_room/robots/0/name`.
+
+`mutate(function, path)` replaces the value at a path with the result of a
+small JavaScript function. The function sees only its input:
+
+```text
+mutate("door => ({ ...door, open: !door.open })", "engine_room/door")
+```
+
+A value of the wrong type, or a path that does not exist, stops the action and
+changes nothing.

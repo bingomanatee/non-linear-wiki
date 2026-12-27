@@ -3,6 +3,16 @@
 This is a fresh documentation edition. No legacy wiki content was bulk imported.
 No story records, schemas, application code, or editions were changed.
 
+## December 27 structured facts
+
+The Facts and Actions guides now cover structures. Checked against the
+released application commit `0125dfaa`: its contract, in-app help and source.
+The action lines, the branch equation and the count and has tests shown were
+run through the application's own action and equation code. Studio's controls
+were read from source, and no new screenshot was captured. The native v5
+reference snapshot was not regenerated, so it does not list `fact_structure`
+yet.
+
 ## Evidence
 
 - Nine screenshots were captured from the live Studio for Story Flow,
