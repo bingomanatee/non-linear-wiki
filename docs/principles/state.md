@@ -34,8 +34,8 @@ combination must be reachable, but you should know which ones are allowed and
 which your routes produce.
 
 Use Story State to plan transitions and routes, Facts for actual definitions,
-and Actions for implemented updates. Story State's planned rules are not yet
-integrated into preview execution. Verify actual behavior in the player.
+and Actions for implemented updates. [Story State](../guide/story-state) is
+for planning only; nothing on it runs. Verify actual behavior in the player.
 
 
 For an implemented route, use a Story Flow fact update and state-driven Branch.
