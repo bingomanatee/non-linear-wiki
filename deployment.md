@@ -10,14 +10,28 @@ verification notes, and Git metadata are not uploaded as website files.
 1. Review current application behavior and update the content review record.
 2. Run `npm ci`, `npm run check`, and `npm run build`.
 3. Preview the built site and check desktop and phone-sized layouts.
-4. Commit and push the reviewed source to the GitHub repository.
-5. Zip the **contents** of `docs/.vitepress/dist`, not its parent directory.
+4. Merge the reviewed source to `main` on GitHub.
 
 ## Publish
 
-Use the authenticated AWS Amplify console's manual deployment for this wiki's
-`main` branch, or the supported CreateDeployment → upload ZIP → StartDeployment
-API sequence. Never put an AWS credential or pre-signed upload URL in the repo.
+A merge to `main` publishes the site. After the checks and build pass, the
+`publish` job in `.github/workflows/check.yml` runs `scripts/publish.sh`. It
+uploads that same build to Amplify, waits for the job, and confirms that the
+live site serves it. If a check, build or upload fails, the live site keeps
+its previous version. Rerun the failed job from the repository's Actions tab.
+
+The job uses GitHub's identity for this repository's `main` branch to get
+short-lived AWS credentials; no AWS key is stored. Its role may only publish
+to this app's `main` branch. The repository variable `AWS_PUBLISH_ROLE` holds
+the role's ARN. Deleting that variable turns publishing off.
+
+### By hand
+
+Use this only when the job cannot run. Build from a complete clone, because
+page dates come from Git history. Zip the **contents** of
+`docs/.vitepress/dist`, not its parent directory. Then use the authenticated
+AWS Amplify console's manual deployment for this wiki's `main` branch. Never
+put an AWS credential or pre-signed upload URL in the repo.
 
 Wait for the job to succeed. Check the homepage, a guide, API code examples,
 search, screenshots, and a direct deep link at the actual HTTPS website.
@@ -30,8 +44,8 @@ DNS records must remain unchanged.
 
 ## Rollback
 
-Rebuild the selected prior verified Git commit and redeploy its static output
-as a new manual release. Do not restore or migrate a database. Generated local
+Revert the unwanted commits on `main`; the merge publishes the earlier content
+again. Do not restore or migrate a database. Generated local
 deployment archives may be removed after live verification; source and release
 checks remain in Git.
 

@@ -22,5 +22,5 @@ for a screenshot.
 ## Verify locally
 
 Run `npm run check` and `npm run build`. Inspect the result on desktop and a
-narrow viewport. Check navigation, search, images, and code examples. Preview is
-not an automatic production deployment.
+narrow viewport. Check navigation, search, images, and code examples. Merging to
+`main` publishes the site after the checks and build pass.
