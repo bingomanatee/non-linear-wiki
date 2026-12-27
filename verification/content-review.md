@@ -138,3 +138,12 @@ default desktop viewport and collections at 390x844; local GDScript search
 returned and opened the decorator guide. Existing fonts, branding, responsive
 menu and readable text were retained. No new Studio screenshot acceptance
 is claimed. Live publication and endpoint/client checks remain release evidence.
+
+
+## December 27 Story State purpose
+
+The Story State guide now says what the board is for, how it fits with Facts
+and Story Flow, and that nothing on it runs. Checked against application
+commit `1fafb3e1`: no player source reads Story State flows, stages or
+branches. The new wording, tab label and in-app help were viewed in a local
+Studio. The December 2 screenshot predates the "(planning)" tab label.
